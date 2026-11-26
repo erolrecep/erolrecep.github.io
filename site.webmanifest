@@ -1,6 +1,6 @@
 {
-    "name": "hugo-goa",
-    "short_name": "goa",
+    "name": "Recep's Technical Blog",
+    "short_name": "Recep Erol",
     "icons": [
         {
             "src": "/android-chrome-192x192.png",
@@ -13,7 +13,7 @@
             "type": "image/png"
         }
     ],
-    "theme_color": "#ffffff",
-    "background_color": "#ffffff",
+    "theme_color": "#0a0f1d",
+    "background_color": "#0a0f1d",
     "display": "standalone"
 }
