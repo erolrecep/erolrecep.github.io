@@ -1,0 +1,1626 @@
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="A Season-by-Season Systems Engineering, AI Alignment, Visual Semiotics, Showrunning, and Biographical Study of Person of Interest (2011–2016) & Harold Finch">
+      
+      
+        <meta name="author" content="Recep Erol">
+      
+      
+        <link rel="canonical" href="https://erolrecep.github.io/pofi/appendices/appendix04_multimedia_ai/">
+      
+      
+        <link rel="prev" href="../appendix03_linux_webcam_ai/">
+      
+      
+      
+        
+      
+      
+      <link rel="icon" href="../../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.0">
+    
+    
+      
+        <title>Appendix 04: Super-Resolution & Audio AI - Person of Interest — The Complete Technical & Philosophical Monograph</title>
+      
+    
+    
+      <link rel="stylesheet" href="../../assets/stylesheets/main.57a0d79d.min.css">
+      
+        
+        <link rel="stylesheet" href="../../assets/stylesheets/palette.fb2fffe2.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+      <link rel="stylesheet" href="../../stylesheets/extra.css">
+    
+    <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="slate" data-md-color-primary="custom" data-md-color-accent="amber">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#person-of-interest-20112016-technical-monograph" class="md-skip">
+          Skip to content
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href="https://erolrecep.github.io/pofi/" title="Person of Interest — The Complete Technical &amp; Philosophical Monograph" class="md-header__button md-logo" aria-label="Person of Interest — The Complete Technical & Philosophical Monograph" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 9a3 3 0 0 1 3 3 3 3 0 0 1-3 3 3 3 0 0 1-3-3 3 3 0 0 1 3-3m0-4.5c5 0 9.27 3.11 11 7.5-1.73 4.39-6 7.5-11 7.5S2.73 16.39 1 12c1.73-4.39 6-7.5 11-7.5M3.18 12a9.821 9.821 0 0 0 17.64 0 9.821 9.821 0 0 0-17.64 0"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            Person of Interest — The Complete Technical & Philosophical Monograph
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              Appendix 04: Super-Resolution & Audio AI
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="" data-md-color-scheme="slate" data-md-color-primary="custom" data-md-color-accent="amber"  aria-label="Switch to Daylight Library Mode"  type="radio" name="__palette" id="__palette_0">
+    
+      <label class="md-header__button md-icon" title="Switch to Daylight Library Mode" for="__palette_1" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 18c-.89 0-1.74-.2-2.5-.55C11.56 16.5 13 14.42 13 12s-1.44-4.5-3.5-5.45C10.26 6.2 11.11 6 12 6a6 6 0 0 1 6 6 6 6 0 0 1-6 6m8-9.31V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12z"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="" data-md-color-scheme="default" data-md-color-primary="custom" data-md-color-accent="amber"  aria-label="Switch to Dark MPOV Mode"  type="radio" name="__palette" id="__palette_1">
+    
+      <label class="md-header__button md-icon" title="Switch to Dark MPOV Mode" for="__palette_0" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a4 4 0 0 0-4 4 4 4 0 0 0 4 4 4 4 0 0 0 4-4 4 4 0 0 0-4-4m0 10a6 6 0 0 1-6-6 6 6 0 0 1 6-6 6 6 0 0 1 6 6 6 6 0 0 1-6 6m8-9.31V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12z"/></svg>
+      </label>
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Search">
+        
+          <a href="javascript:void(0)" class="md-search__icon md-icon" title="Share" aria-label="Share" data-clipboard data-clipboard-text="" data-md-component="search-share" tabindex="-1">
+            
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M18 16.08c-.76 0-1.44.3-1.96.77L8.91 12.7c.05-.23.09-.46.09-.7s-.04-.47-.09-.7l7.05-4.11c.54.5 1.25.81 2.04.81a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3c0 .24.04.47.09.7L8.04 9.81C7.5 9.31 6.79 9 6 9a3 3 0 0 0-3 3 3 3 0 0 0 3 3c.79 0 1.5-.31 2.04-.81l7.12 4.15c-.05.21-.08.43-.08.66 0 1.61 1.31 2.91 2.92 2.91s2.92-1.3 2.92-2.91A2.92 2.92 0 0 0 18 16.08"/></svg>
+          </a>
+        
+        <button type="reset" class="md-search__icon md-icon" title="Clear" aria-label="Clear" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+        <div class="md-search__suggest" data-md-component="search-suggest"></div>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initializing search
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+
+<nav class="md-nav md-nav--primary" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="https://erolrecep.github.io/pofi/" title="Person of Interest — The Complete Technical &amp; Philosophical Monograph" class="md-nav__button md-logo" aria-label="Person of Interest — The Complete Technical & Philosophical Monograph" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 9a3 3 0 0 1 3 3 3 3 0 0 1-3 3 3 3 0 0 1-3-3 3 3 0 0 1 3-3m0-4.5c5 0 9.27 3.11 11 7.5-1.73 4.39-6 7.5-11 7.5S2.73 16.39 1 12c1.73-4.39 6-7.5 11-7.5M3.18 12a9.821 9.821 0 0 0 17.64 0 9.821 9.821 0 0 0-17.64 0"/></svg>
+
+    </a>
+    Person of Interest — The Complete Technical & Philosophical Monograph
+  </label>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../.." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    MPOV Dossier Home
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+          
+        
+        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_2" >
+        
+          
+          <label class="md-nav__link" for="__nav_2" id="__nav_2_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Part I: Chronology & Seasons 1–5
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Part I: Chronology & Seasons 1–5
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../chapters/00_prologue/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Prologue (1958–2011): Harold Finch Origins
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../chapters/01_season1/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Season 1 (2011–2012): The Panopticon
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../chapters/02_season2/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Season 2 (2012–2013): Ghost in the Machine
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../chapters/03_season3/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Season 3 (2013–2014): Deus Ex Machina
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../chapters/04_season4/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Season 4 (2014–2015): Cold War of the Gods
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../chapters/05_season5/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Season 5 (2016): Endgame (return 0)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+          
+        
+        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_3" >
+        
+          
+          <label class="md-nav__link" for="__nav_3" id="__nav_3_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Part II: Synthesis & Visual Semiotics
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Part II: Synthesis & Visual Semiotics
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../chapters/06_synthesis/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Master Synthesis: Aliases, MPOV UI & Ciphers
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4" checked>
+        
+          
+          <label class="md-nav__link" for="__nav_4" id="__nav_4_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Part III: Systems & AI Appendices
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_4_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_4">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Part III: Systems & AI Appendices
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../appendix01_alignment_hpc/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Appendix 01: RLHF Alignment & HPC Substrates
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../appendix02_finch_arsenal/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Appendix 02: Finch's Computers, OS & Arsenal
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../appendix03_linux_webcam_ai/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Appendix 03: Gentoo/LFS Linux & Webcam ADMIN
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Appendix 04: Super-Resolution & Audio AI
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Appendix 04: Super-Resolution & Audio AI
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#appendix-04-multimedia-signal-processing-ai-enhancement-suite-super-resolution-speaker-discretization-transcription-acoustic-forensics" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Appendix 04: Multimedia Signal-Processing &amp; AI Enhancement Suite — Super-Resolution, Speaker Discretization, Transcription &amp; Acoustic Forensics
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#executive-thesis-why-finchs-signal-processing-beats-the-hollywood-enhance-cliche" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Executive Thesis: Why Finch's Signal Processing Beats the Hollywood "Enhance!" Cliché
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#section-1-did-harold-build-them-alone-or-did-the-government-already-have-them-20002005-historical-audit" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Section 1: Did Harold Build Them Alone, or Did the Government Already Have Them? (2000–2005 Historical Audit)
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Section 1: Did Harold Build Them Alone, or Did the Government Already Have Them? (2000–2005 Historical Audit)">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#11-what-the-us-government-defense-labs-already-used-in-20002004" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1.1 What the U.S. Government &amp; Defense Labs Already Used in 2000–2004
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#12-why-government-systems-failed-without-harold-finch" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1.2 Why Government Systems Failed Without Harold Finch
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#13-master-attribution-breakdown-harvested-vs-invented-by-finch" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1.3 Master Attribution Breakdown: Harvested vs. Invented by Finch
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#section-2-image-sharpening-video-super-resolution-optical-enhancement" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Section 2: Image Sharpening, Video Super-Resolution &amp; Optical Enhancement
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Section 2: Image Sharpening, Video Super-Resolution &amp; Optical Enhancement">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#21-multi-frame-video-super-resolution-beating-352-times-240-cctv-limits" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2.1 Multi-Frame Video Super-Resolution (Beating \(352 \times 240\) CCTV Limits)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#22-blind-motion-blur-deconvolution-low-light-denoising" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2.2 Blind Motion-Blur Deconvolution &amp; Low-Light Denoising
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#23-planar-homography-unwarping-multi-view-3d-reconstruction" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2.3 Planar Homography Unwarping &amp; Multi-View 3D Reconstruction
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#section-3-audio-speaker-discretization-blind-source-separation-the-cocktail-party-engine" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Section 3: Audio Speaker Discretization &amp; Blind Source Separation ("The Cocktail Party Engine")
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Section 3: Audio Speaker Discretization &amp; Blind Source Separation (&#34;The Cocktail Party Engine&#34;)">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#31-speaker-discretization-pipeline-determining-who-spoke-when" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3.1 Speaker Discretization Pipeline: Determining "Who Spoke When"
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#32-finchs-masterstroke-ad-hoc-smartphone-phased-array-separation" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3.2 Finch's Masterstroke: Ad-Hoc Smartphone Phased-Array Separation
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#section-4-real-time-audio-transcription-silent-lip-reading-voice-splicing" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Section 4: Real-Time Audio Transcription, Silent Lip-Reading &amp; Voice Splicing
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Section 4: Real-Time Audio Transcription, Silent Lip-Reading &amp; Voice Splicing">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#41-sovereign-speech-to-text-asr-beyond-nsa-sibilance" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4.1 Sovereign Speech-to-Text (ASR) Beyond NSA Sibilance
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#42-when-cameras-have-no-microphones-automated-lip-reading-vibrometry" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4.2 When Cameras Have No Microphones: Automated Lip-Reading &amp; Vibrometry
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#43-the-machines-iconic-voice-seasons-14-dynamic-unit-selection-synthesis" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4.3 The Machine's Iconic Voice (Seasons 1–4): Dynamic Unit-Selection Synthesis
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#section-5-master-realism-attribution-scorecard" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Section 5: Master Realism &amp; Attribution Scorecard
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="https://erolrecep.github.io/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ← Back to Technical Blog
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#appendix-04-multimedia-signal-processing-ai-enhancement-suite-super-resolution-speaker-discretization-transcription-acoustic-forensics" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Appendix 04: Multimedia Signal-Processing &amp; AI Enhancement Suite — Super-Resolution, Speaker Discretization, Transcription &amp; Acoustic Forensics
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#executive-thesis-why-finchs-signal-processing-beats-the-hollywood-enhance-cliche" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Executive Thesis: Why Finch's Signal Processing Beats the Hollywood "Enhance!" Cliché
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#section-1-did-harold-build-them-alone-or-did-the-government-already-have-them-20002005-historical-audit" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Section 1: Did Harold Build Them Alone, or Did the Government Already Have Them? (2000–2005 Historical Audit)
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Section 1: Did Harold Build Them Alone, or Did the Government Already Have Them? (2000–2005 Historical Audit)">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#11-what-the-us-government-defense-labs-already-used-in-20002004" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1.1 What the U.S. Government &amp; Defense Labs Already Used in 2000–2004
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#12-why-government-systems-failed-without-harold-finch" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1.2 Why Government Systems Failed Without Harold Finch
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#13-master-attribution-breakdown-harvested-vs-invented-by-finch" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1.3 Master Attribution Breakdown: Harvested vs. Invented by Finch
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#section-2-image-sharpening-video-super-resolution-optical-enhancement" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Section 2: Image Sharpening, Video Super-Resolution &amp; Optical Enhancement
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Section 2: Image Sharpening, Video Super-Resolution &amp; Optical Enhancement">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#21-multi-frame-video-super-resolution-beating-352-times-240-cctv-limits" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2.1 Multi-Frame Video Super-Resolution (Beating \(352 \times 240\) CCTV Limits)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#22-blind-motion-blur-deconvolution-low-light-denoising" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2.2 Blind Motion-Blur Deconvolution &amp; Low-Light Denoising
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#23-planar-homography-unwarping-multi-view-3d-reconstruction" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2.3 Planar Homography Unwarping &amp; Multi-View 3D Reconstruction
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#section-3-audio-speaker-discretization-blind-source-separation-the-cocktail-party-engine" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Section 3: Audio Speaker Discretization &amp; Blind Source Separation ("The Cocktail Party Engine")
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Section 3: Audio Speaker Discretization &amp; Blind Source Separation (&#34;The Cocktail Party Engine&#34;)">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#31-speaker-discretization-pipeline-determining-who-spoke-when" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3.1 Speaker Discretization Pipeline: Determining "Who Spoke When"
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#32-finchs-masterstroke-ad-hoc-smartphone-phased-array-separation" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3.2 Finch's Masterstroke: Ad-Hoc Smartphone Phased-Array Separation
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#section-4-real-time-audio-transcription-silent-lip-reading-voice-splicing" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Section 4: Real-Time Audio Transcription, Silent Lip-Reading &amp; Voice Splicing
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Section 4: Real-Time Audio Transcription, Silent Lip-Reading &amp; Voice Splicing">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#41-sovereign-speech-to-text-asr-beyond-nsa-sibilance" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4.1 Sovereign Speech-to-Text (ASR) Beyond NSA Sibilance
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#42-when-cameras-have-no-microphones-automated-lip-reading-vibrometry" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4.2 When Cameras Have No Microphones: Automated Lip-Reading &amp; Vibrometry
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#43-the-machines-iconic-voice-seasons-14-dynamic-unit-selection-synthesis" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4.3 The Machine's Iconic Voice (Seasons 1–4): Dynamic Unit-Selection Synthesis
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#section-5-master-realism-attribution-scorecard" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Section 5: Master Realism &amp; Attribution Scorecard
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+
+<h1 id="person-of-interest-20112016-technical-monograph"><em>Person of Interest</em> (2011–2016) — Technical Monograph<a class="headerlink" href="#person-of-interest-20112016-technical-monograph" title="Permanent link">&para;</a></h1>
+<h2 id="appendix-04-multimedia-signal-processing-ai-enhancement-suite-super-resolution-speaker-discretization-transcription-acoustic-forensics">Appendix 04: Multimedia Signal-Processing &amp; AI Enhancement Suite — Super-Resolution, Speaker Discretization, Transcription &amp; Acoustic Forensics<a class="headerlink" href="#appendix-04-multimedia-signal-processing-ai-enhancement-suite-super-resolution-speaker-discretization-transcription-acoustic-forensics" title="Permanent link">&para;</a></h2>
+<p><strong>Document ID:</strong> <code>POI-TECH-APPX-04</code><br />
+<strong>Companion Files:</strong> <a href="../appendix01_alignment_hpc/">PofI_appendix01.md</a> | <a href="../appendix02_finch_arsenal/">PofI_appendix_tech.md</a> | <a href="../appendix03_linux_webcam_ai/">PofI_appendix_linux_ai.md</a> | <a href="../../chapters/06_synthesis/">PofI_06_Master_Synthesis_Dossier.md</a><br />
+<strong>Scope:</strong> Image &amp; Video Sharpening (Multi-Frame Super-Resolution &amp; Deconvolution), Audio Speaker Discretization (Diarization &amp; Blind Source Separation), Real-Time Speech-to-Text Transcription, Lip-Reading, and Historical Attribution (U.S. Government / DARPA / NSA vs. IFT vs. Solo Harold Finch, 2000–2016)</p>
+<hr />
+<h2 id="executive-thesis-why-finchs-signal-processing-beats-the-hollywood-enhance-cliche">Executive Thesis: Why Finch's Signal Processing Beats the Hollywood "Enhance!" Cliché<a class="headerlink" href="#executive-thesis-why-finchs-signal-processing-beats-the-hollywood-enhance-cliche" title="Permanent link">&para;</a></h2>
+<p>Television crime procedurals of the 2000s (<em>CSI</em>, <em>NCIS</em>) became notorious among engineers for the impossible <strong>"Zoom and Enhance!"</strong> trope—taking a single <span class="arithmatex">\(8 \times 8\)</span> pixel square in a static JPEG photograph and magically inventing a razor-sharp license plate or human iris, violating <strong>Claude Shannon's Information Theory</strong> and the <strong>Nyquist–Shannon optical sampling limit</strong>.</p>
+<p><em>Person of Interest</em> operates on a fundamentally superior physical premise: <strong>The Machine almost never looks at a single static photograph or listens through a single isolated microphone.</strong> Instead, Harold Finch engineered a <strong>spatio-temporal multi-sensor fusion engine</strong>:</p>
+<ul>
+<li>When sharpening a blurry subway image, it fuses <strong>60 consecutive sub-pixel-shifted video frames</strong> across overlapping camera angles.</li>
+<li>When discretizing a whispered threat inside a deafening Manhattan restaurant, it turns <strong>four strangers' idle smartphones on neighboring tables into a synchronized phased microphone array</strong>.</li>
+<li>When a traffic camera lacks a microphone altogether, it pairs <strong>3D facial wireframe lip-reading</strong> with statistical language models.</li>
+</ul>
+<p>Even more remarkably, historical declassifications confirm that <strong>between 2000 and 2004—the exact window when Harold built The Machine—DARPA, the NSA, the FBI, and MIT Lincoln Laboratory were actively deploying first-generation versions of every single one of these technologies.</strong> What separated Harold Finch from Washington's defense contractors was not magic physics, but <strong>autonomous, real-time cross-modal integration.</strong></p>
+<hr />
+<h2 id="section-1-did-harold-build-them-alone-or-did-the-government-already-have-them-20002005-historical-audit">Section 1: Did Harold Build Them Alone, or Did the Government Already Have Them? (2000–2005 Historical Audit)<a class="headerlink" href="#section-1-did-harold-build-them-alone-or-did-the-government-already-have-them-20002005-historical-audit" title="Permanent link">&para;</a></h2>
+<p>To answer whether Harold invented these multimedia tools from scratch or built atop contemporaneous military/academic breakthroughs, we can compare Harold's <strong>January 2002 – February 2005</strong> development timeline against what <strong>actually existed inside U.S. intelligence and defense laboratories at that exact moment</strong>:</p>
+<h3 id="11-what-the-us-government-defense-labs-already-used-in-20002004">1.1 What the U.S. Government &amp; Defense Labs <em>Already</em> Used in 2000–2004<a class="headerlink" href="#11-what-the-us-government-defense-labs-already-used-in-20002004" title="Permanent link">&para;</a></h3>
+<p>In <strong>January 2002</strong>—the <em>exact same month</em> (<code>January 1, 2002</code>) that Harold Finch booted Iteration #43 in <em>Person of Interest</em>—the Pentagon's <strong>DARPA</strong> formally established the <strong>Information Awareness Office (IAO)</strong> under Rear Admiral John Poindexter. Alongside the NSA, NRO, and FBI, the U.S. government was already funding four real-world pillars of Finch's multimedia stack:</p>
+<ol>
+<li><strong>DARPA <em>Combat Zones That See (CZTS)</em> (2002–2003):</strong> An urban computer-vision initiative designed to network citywide CCTV cameras to track vehicles and individuals continuously across camera blind spots and flag anomalous trajectories.</li>
+<li><strong>DARPA <em>EARS (Effective, Affordable, Reusable Speech-to-Text)</em> (2002–2005) &amp; <em>GALE</em> (2005–2010):</strong> Multi-million-dollar defense contracts awarded to BBN Technologies (<em>Byblos</em>), SRI International (<em>DECIPHER</em>), IBM, and university labs specifically to transcribe noisy, multi-speaker telephone intercepts and foreign radio broadcasts in real time.</li>
+<li><strong>NSA Signals Intelligence &amp; MIT Lincoln Laboratory (<code>GMM-UBM</code>, 2000):</strong> Funded directly by <strong>NSA and DARPA</strong>, researchers Douglas Reynolds, Thomas Quatieri, and Robert Dunn at <strong>MIT Lincoln Laboratory</strong> published the landmark <strong>Gaussian Mixture Model – Universal Background Model (<code>GMM-UBM</code>)</strong> algorithm in <strong>2000</strong>—allowing intelligence agencies to discretize and verify individual target voices across degraded, tapped telephone trunks (<em>NIST Speaker Recognition Evaluations</em>).</li>
+<li><strong>NRO Spy-Satellite Deconvolution &amp; FBI <em>Cognitech</em> Video Forensics (1990s–2004):</strong> Optical Point-Spread Function (PSF) deblurring had been used for decades by the <strong>National Reconnaissance Office (NRO)</strong> on <strong>KH-11 Kennan</strong> electro-optical spy satellites, while the <strong>FBI Forensic Audio, Video, and Image Analysis Unit (FAVIAU)</strong> deployed commercial multi-frame restoration suites like <strong>Cognitech <em>VideoInvestigator</em></strong> (built on Michal Irani's and Sina Farsiu's 1991–2004 multi-frame super-resolution math) to pull license plates out of grainy VHS/CCTV surveillance.</li>
+</ol>
+<p><em>(Historical Irony:</em> When Congress publicly defunded DARPA's overarching <strong>Total Information Awareness (TIA)</strong> program in late 2003—whose real-world official seal was literally an <strong>All-Seeing Pyramid Eye</strong> scanning Earth, uncannily foreshadowing <strong>Samaritan's</strong> triangular UI!—its core surveillance sub-programs were quietly transferred into classified <strong>NSA black budgets</strong>, directly mirroring how <em>Northern Lights</em> and <em>Sibilance</em> operate in <em>Person of Interest</em>!)*</p>
+<h3 id="12-why-government-systems-failed-without-harold-finch">1.2 Why Government Systems Failed Without Harold Finch<a class="headerlink" href="#12-why-government-systems-failed-without-harold-finch" title="Permanent link">&para;</a></h3>
+<p>If DARPA, the NSA, and the FBI already had super-resolution, speaker verification, and speech-to-text in 2002, why did the U.S. government desperately need Harold Finch's Machine? <strong>Because government tools suffered from catastrophic human-in-the-loop siloing:</strong></p>
+<ul>
+<li><strong>Latency:</strong> In 2003, enhancing 3 seconds of blurry CCTV video at an FBI lab using <em>Cognitech</em> took a forensic analyst <strong>four to eight hours of manual region-of-interest alignment</strong>. Finch needed it done <strong>autonomously in 40 milliseconds</strong>.</li>
+<li><strong>Brittle Keyword Traps:</strong> As shown in <em>No Good Deed</em> (S01E22) with NSA analyst Henry Peck and <strong><code>Sibilance</code></strong>, NSA transcription engines hunted rigid keyword lists (<em>"fertilizer"</em>, <em>"detonator"</em>), drowning analysts in millions of false positives while completely missing coded criminal intent.</li>
+<li><strong>Single-Sensor Blindness:</strong> NSA audio tools couldn't see CCTV cameras; FBI video tools couldn't hear tapped cell phones; FinCEN banking tools couldn't read lips.</li>
+</ul>
+<h3 id="13-master-attribution-breakdown-harvested-vs-invented-by-finch">1.3 Master Attribution Breakdown: Harvested vs. Invented by Finch<a class="headerlink" href="#13-master-attribution-breakdown-harvested-vs-invented-by-finch" title="Permanent link">&para;</a></h3>
+<pre class="mermaid"><code>flowchart TD
+    Root["Finch's Multimedia AI Stack (2001–2005)"]
+
+    Root --&gt; Lit["1. Academic &amp; MIT Foundations (Adopted Math)"]
+    Root --&gt; IFT["2. IFT Enterprise Codebase (Harvested C/C++ Modules)"]
+    Root --&gt; Solo["3. Harold Finch's Solo Breakthroughs (Proprietary Glue &amp; Fusion)"]
+
+    Lit --&gt; L1["Irani/Farsiu Multi-Frame Super-Resolution &amp; Wiener Deblurring"]
+    Lit --&gt; L2["MIT Lincoln Lab GMM-UBM Voiceprints &amp; FastICA Source Separation"]
+    Lit --&gt; L3["HMM-GMM / WFST Speech Decoders (DARPA EARS Era)"]
+
+    IFT --&gt; I1["Enterprise OCR, VoIP Codec Unpackers &amp; Telecom Demuxers"]
+    IFT --&gt; I2["High-Throughput SIMD DSP Libraries (FFTW / Intel IPP Equivalents)"]
+
+    Solo --&gt; S1["Zero-Human Autonomous ROI Super-Resolution Pipeline"]
+    Solo --&gt; S2["Ad-Hoc Hacked Smartphone Phased-Array Beamforming"]
+    Solo --&gt; S3["Cross-Modal Semantic Fusion (Lip-Reading + Audio + Graph Intent)"]</code></pre>
+<hr />
+<h2 id="section-2-image-sharpening-video-super-resolution-optical-enhancement">Section 2: Image Sharpening, Video Super-Resolution &amp; Optical Enhancement<a class="headerlink" href="#section-2-image-sharpening-video-super-resolution-optical-enhancement" title="Permanent link">&para;</a></h2>
+<p>Whenever Finch sharpens a smeared license plate on a rain-slicked Queens expressway, clarifies a suspect's face in a dark bodega mirror, or reconstructs a crime scene across four street cameras, three distinct mathematical pipelines execute beneath his dark Linux GUI:</p>
+<h3 id="21-multi-frame-video-super-resolution-beating-352-times-240-cctv-limits">2.1 Multi-Frame Video Super-Resolution (Beating <span class="arithmatex">\(352 \times 240\)</span> CCTV Limits)<a class="headerlink" href="#21-multi-frame-video-super-resolution-beating-352-times-240-cctv-limits" title="Permanent link">&para;</a></h3>
+<p>Early-2000s municipal traffic and subway cameras recorded in <strong>CIF (<span class="arithmatex">\(352 \times 240\)</span>)</strong> or <strong>D1 (<span class="arithmatex">\(720 \times 480\)</span> interlaced)</strong> resolution with heavy MPEG-2/H.264 macroblock compression. Zooming into a single frame yields unreadable pixel blocks.</p>
+<ul>
+<li><strong>The Physics Finch Exploited:</strong> A video stream at <span class="arithmatex">\(30\text{ fps}\)</span> captures <strong>30 slightly shifted views per second</strong> as a vehicle moves or wind vibrates the camera pole by sub-pixel fractions (<span class="arithmatex">\(\Delta x = 0.17\text{ px}, \Delta y = 0.42\text{ px}\)</span>). Each frame samples a slightly different phase of the continuous optical wavefront!</li>
+<li><strong>The Mathematical Solver:</strong> Finch modeled each low-resolution CCTV frame <span class="arithmatex">\(\mathbf{y}_k\)</span> (<span class="arithmatex">\(k = 1 \dots N\)</span>) as a degraded observation of the unknown true high-resolution image <span class="arithmatex">\(\mathbf{x}\)</span>:
+  $<span class="arithmatex">\(\mathbf{y}_k = \mathbf{D} \, \mathbf{B} \, \mathbf{M}_k \, \mathbf{x} + \mathbf{n}_k\)</span>$
+  where <span class="arithmatex">\(\mathbf{M}_k\)</span> is the sub-pixel optical-flow warp matrix, <span class="arithmatex">\(\mathbf{B}\)</span> is the camera lens Point-Spread Function (blur), <span class="arithmatex">\(\mathbf{D}\)</span> is the pixel-grid downsampling operator, and <span class="arithmatex">\(\mathbf{n}_k\)</span> is compression/thermal noise.</li>
+<li>Implementing <strong>Fast and Robust <span class="arithmatex">\(\ell_1\)</span>-Norm Multi-Frame Super-Resolution with Bilateral Total Variation (BTV)</strong> (formalized in 2004 by Farsiu, Elad, Milanfar &amp; Robinson):
+  $<span class="arithmatex">\(\hat{\mathbf{x}} = \arg\min_{\mathbf{x}} \sum_{k=1}^{N} \| \mathbf{D}\mathbf{B}\mathbf{M}_k \mathbf{x} - \mathbf{y}_k \|_1 + \lambda \sum_{l=-P}^{P} \sum_{m=0}^{P} \alpha^{|m|+|l|} \| \mathbf{x} - S_x^l S_y^m \mathbf{x} \|_1\)</span>$
+  allows Finch's C++/SIMD code to fuse 30–90 consecutive video frames in milliseconds—rejecting raindrop outliers via the <span class="arithmatex">\(\ell_1\)</span> norm while recovering genuine sharp typography and facial edges <strong>2x to 4x finer than the physical CCTV sensor grid!</strong></li>
+</ul>
+<h3 id="22-blind-motion-blur-deconvolution-low-light-denoising">2.2 Blind Motion-Blur Deconvolution &amp; Low-Light Denoising<a class="headerlink" href="#22-blind-motion-blur-deconvolution-low-light-denoising" title="Permanent link">&para;</a></h3>
+<ul>
+<li><strong>Speeding Getaway Vehicles (Blind Deconvolution):</strong> When a van speeds past a slow-shutter night camera (<span class="arithmatex">\(1/15\text{ s}\)</span> exposure), its license plate smears into a horizontal streak. Finch's pipeline estimates the velocity vector <span class="arithmatex">\(\vec{v}\)</span> directly from optical flow, constructs the linear motion-blur kernel <span class="arithmatex">\(h(x,y)\)</span> in the Fourier frequency domain, and applies <strong>Regularized Wiener / Richardson–Lucy Deconvolution</strong> (<span class="arithmatex">\(X(\omega) = \frac{H^*(\omega)}{|H(\omega)|^2 + \text{NSR}} Y(\omega)\)</span>) to collapse the streak back into crisp alphanumeric characters.</li>
+<li><strong>Extreme Low-Light Enhancement:</strong> Nighttime NYC alley feeds suffer from severe <strong>Poisson photon shot noise</strong> and <strong>Gaussian read noise</strong>. Prior to modern diffusion/CNN enhancers, Finch's stack utilized <strong>3D Spatio-Temporal Patch Collaborative Filtering</strong> (the lineage of <strong>Non-Local Means, 2005</strong> and <strong><code>BM3D</code> / <code>V-BM4D</code>, 2007</strong>), stacking matching patches across consecutive frames to boost effective signal-to-noise ratio by <span class="arithmatex">\(+12\text{ to }+18\text{ dB}\)</span> without washing out edges—later upgraded autonomously by The Machine post-2012 with deep convolutional autoencoders.</li>
+</ul>
+<h3 id="23-planar-homography-unwarping-multi-view-3d-reconstruction">2.3 Planar Homography Unwarping &amp; Multi-View 3D Reconstruction<a class="headerlink" href="#23-planar-homography-unwarping-multi-view-3d-reconstruction" title="Permanent link">&para;</a></h3>
+<ul>
+<li><strong>Reflection &amp; Skew Unwarping:</strong> When Finch reads a document lying flat on a desk or catches a face reflected at an oblique angle in a storefront window, his tool computes a 4-point <strong>Projective Homography Matrix</strong> <span class="arithmatex">\(\mathbf{H} \in \mathbb{R}^{3 \times 3}\)</span> (Hartley &amp; Zisserman, <em>Multiple View Geometry</em>, 2000), rectifying foreshortened text into a flat orthogonal scan (taking minor television liberty only when reflections come off curved low-pixel surfaces like distant sunglasses).</li>
+<li><strong>Real-Time 3D Point-Cloud Fusion (<em>God Mode</em>):</strong> By calibrating intrinsic/extrinsic camera matrices across overlapping lobby cameras, The Machine computes <strong>epipolar depth triangulation</strong>—building a live 3D occupancy map of guards, walls, and trajectories so it can whisper exact knee-cap firing angles to Reese and Root through smoke or drywall!</li>
+</ul>
+<hr />
+<h2 id="section-3-audio-speaker-discretization-blind-source-separation-the-cocktail-party-engine">Section 3: Audio Speaker Discretization &amp; Blind Source Separation ("The Cocktail Party Engine")<a class="headerlink" href="#section-3-audio-speaker-discretization-blind-source-separation-the-cocktail-party-engine" title="Permanent link">&para;</a></h2>
+<p>One of the user-highlighted pillars of Finch's craft—<strong>audio speaker discretization</strong> (known formally in signal processing as <strong>Speaker Diarization</strong>, <strong>Speaker Verification</strong>, and <strong>Blind Source Separation</strong>)—is used in nearly every episode whenever Finch or The Machine isolates a target's voice out of overlapping city chaos or matches a disguised caller across burner phones.</p>
+<pre class="mermaid"><code>flowchart LR
+    Mics["Raw Audio Streams (Tapped POTS/GSM OR 4x Hot-Micked Nearby Smartphones)"] --&gt; Pre["1. STFT + Spectral Noise Subtraction + TDOA Sync"]
+    Pre --&gt; BSS["2. Blind Source Separation (MVDR Beamforming + FastICA)"]
+    BSS --&gt; Streams["Clean Separated Individual Voice Channels s_1(t), s_2(t)..."]
+    Streams --&gt; Diar["3. Speaker Discretization (VAD -&gt; BIC Change-Points -&gt; GMM-UBM / i-Vector Clustering)"]
+    Diar --&gt; Out["Speaker-Tagged Transcript + Biometric Voiceprint ID Match"]</code></pre>
+<h3 id="31-speaker-discretization-pipeline-determining-who-spoke-when">3.1 Speaker Discretization Pipeline: Determining <em>"Who Spoke When"</em><a class="headerlink" href="#31-speaker-discretization-pipeline-determining-who-spoke-when" title="Permanent link">&para;</a></h3>
+<p>When intercepting a room bug or multi-party conference call where five gang members talk over one another, Finch's audio engine executes four sequential discretization stages:</p>
+<ol>
+<li><strong>Acoustic Feature Extraction (<code>MFCC</code> + Spectral Flux):</strong> Slicing raw PCM audio into overlapping <span class="arithmatex">\(25\text{ ms}\)</span> frames (<span class="arithmatex">\(10\text{ ms}\)</span> hop), applying Fast Fourier Transforms (<code>FFTW</code> in C), and computing <strong>13–39 Mel-Frequency Cepstral Coefficients (MFCCs)</strong> plus pitch (<span class="arithmatex">\(F_0\)</span>) harmonics—applying <strong>Cepstral Mean and Variance Normalization (CMVN)</strong> so a voice sounds mathematically identical whether recorded over a $20 prepaid Nokia burner or a luxury hotel landline.</li>
+<li><strong>Acoustic Change-Point Segmentation (<code>BIC</code>):</strong> Scanning adjacent sliding windows using the <strong>Bayesian Information Criterion (<span class="arithmatex">\(\Delta\text{BIC}\)</span>)</strong> (Chen &amp; Gopalakrishnan, IBM, 1998) to detect the exact millisecond Speaker A stops talking and Speaker B interrupts.</li>
+<li><strong>Speaker Embedding &amp; Agglomerative Clustering (<code>GMM-UBM</code> <span class="arithmatex">\(\rightarrow\)</span> <code>i-vectors</code>):</strong></li>
+<li>In 2001–2008, Finch built directly atop <strong>MIT Lincoln Laboratory's <code>GMM-UBM</code></strong> (Reynolds et al., 2000)—adapting a 2,048-component Universal Background Gaussian Mixture Model to each speaker segment via Maximum A Posteriori (MAP) adaptation.</li>
+<li>By 2010–2016 (Seasons 1–5), this evolved into <strong>MIT CSAIL's <code>i-vector</code> (Identity Vector) Total Variability Subspace</strong> (Dehak et al., 2010): compressing any 3-second voice snippet into a compact 400-dimensional biometric vector <span class="arithmatex">\(\mathbf{w}\)</span> where channel noise is factored out via <strong>Probabilistic Linear Discriminant Analysis (PLDA)</strong>.</li>
+<li>Even if <strong>Carl Elias</strong>, <strong>Root</strong>, or <strong>Control</strong> switches burner phones every hour, within three spoken syllables The Machine matches their vocal-tract formants against its global <code>i-vector</code> index!</li>
+</ol>
+<h3 id="32-finchs-masterstroke-ad-hoc-smartphone-phased-array-separation">3.2 Finch's Masterstroke: Ad-Hoc Smartphone Phased-Array Separation<a class="headerlink" href="#32-finchs-masterstroke-ad-hoc-smartphone-phased-array-separation" title="Permanent link">&para;</a></h3>
+<p>How does Finch isolate two conspirators whispering at a corner booth inside a roaring Grand Central oyster bar? With a <em>single</em> distant microphone, reverberation and <span class="arithmatex">\(85\text{ dB}\)</span> babble mathematically bury a <span class="arithmatex">\(45\text{ dB}\)</span> whisper.</p>
+<ul>
+<li><strong>Finch's Multi-Device Solution:</strong> Because Finch and The Machine can silently <strong>hot-mic nearby civilian cell phones</strong> via baseband/Bluejacking exploits, they turn <strong>three to six strangers' phones lying on surrounding tables into a synchronized distributed microphone array</strong>!</li>
+<li><strong>The Math (<code>MVDR</code> Beamforming + <code>FastICA</code>):</strong></li>
+<li>Using cellular tower timing advance and cross-correlation <strong>Time-Difference-of-Arrival (TDOA)</strong>—the exact acoustic physics spotlighted in Season 5's <strong><em>ShotSeeker</em></strong> (S05E05, modeled on NYPD's real 2015 <strong>ShotSpotter</strong> gunshot array)—Finch aligns the <span class="arithmatex">\(M\)</span> smartphone streams to microsecond phase accuracy.</li>
+<li>An <strong>MVDR (Minimum Variance Distortionless Response) Spatial Beamformer</strong> steers an acoustic "null" toward the noisy bar and a high-gain listening lobe directly onto the target booth's <span class="arithmatex">\((x, y, z)\)</span> coordinates.</li>
+<li><strong>Independent Component Analysis (<code>FastICA</code>, Hyvärinen, 1999)</strong> solves <span class="arithmatex">\(\mathbf{s}(t) = \mathbf{W}\mathbf{x}(t)\)</span> by maximizing statistical non-Gaussianity (kurtosis/negentropy), followed by <strong>Ephraim–Malah MMSE Spectral Noise Suppression</strong>—delivering a studio-clean isolated voice stem of each speaker!</li>
+</ul>
+<p><em>(Chilling Postscript in S05E05 <em>ShotSeeker</em>:</em> At the end of that episode, Samaritan hijacks NYPD's citywide <em>ShotSeeker</em> rooftop gunshot microphones, re-tasking public-safety impulse sensors into a permanent outdoor phased-array eavesdropping grid over every sidewalk in New York.)*</p>
+<hr />
+<h2 id="section-4-real-time-audio-transcription-silent-lip-reading-voice-splicing">Section 4: Real-Time Audio Transcription, Silent Lip-Reading &amp; Voice Splicing<a class="headerlink" href="#section-4-real-time-audio-transcription-silent-lip-reading-voice-splicing" title="Permanent link">&para;</a></h2>
+<h3 id="41-sovereign-speech-to-text-asr-beyond-nsa-sibilance">4.1 Sovereign Speech-to-Text (<code>ASR</code>) Beyond NSA <em>Sibilance</em><a class="headerlink" href="#41-sovereign-speech-to-text-asr-beyond-nsa-sibilance" title="Permanent link">&para;</a></h3>
+<p>To monitor an entire nation's phone calls in real time, Finch had to build an <strong>Automated Speech Recognition (ASR)</strong> engine orders of magnitude faster than commercial 2002 dictation software (<em>Dragon NaturallySpeaking</em>):</p>
+<ul>
+<li><strong>2001–2010 Architecture (<code>HMM-GMM</code> + <code>WFST</code>):</strong> Finch combined IFT's commercial telecom demultiplexers with a compiled C++ <strong>Weighted Finite-State Transducer (<code>WFST</code>)</strong> Viterbi decoder (pioneered by AT&amp;T Labs Research, Mohri, Pereira &amp; Riley, 2002)—fusing acoustic <strong>Hidden Markov Models (<code>HMM</code>)</strong>, phonetic pronunciation lexicons (handling NYC boroughs, Russian/Italian/Mandarin underworld slang, and high-frequency <strong>sibilant</strong> consonants referenced in S01E22 <em>No Good Deed</em>'s <strong><code>Sibilance</code></strong>!), and <strong>trigram statistical language models</strong> into a single memory-mapped search graph running at <strong>100x faster than real-time</strong> across SIMD CPU blades.</li>
+<li><strong>2011–2016 Self-Upgrade (<code>DNN-HMM</code> / Recurrent CTC):</strong> Mirroring the real-world <strong>2011–2012 Deep Neural Network ASR revolution</strong> (Hinton, Deng, Yu at Microsoft/Google/IBM), an emancipated Machine replaced Gaussian mixtures with deep neural acoustic scorers, cutting word-error rates in noisy street audio below human parity.</li>
+<li><strong>Why Finch Beat the NSA:</strong> Instead of flagging isolated keywords, Finch piped uncertain phonetic lattices (<strong>word confusion networks</strong>) directly into The Machine's <strong>Bayesian Entity-Intent Graph</strong>. Even if audio dropped out on a crucial word, knowing <em>who</em> was calling <em>whom</em> right after withdrawing $50,000 in cash resolved the semantic meaning automatically.</li>
+</ul>
+<h3 id="42-when-cameras-have-no-microphones-automated-lip-reading-vibrometry">4.2 When Cameras Have No Microphones: Automated Lip-Reading &amp; Vibrometry<a class="headerlink" href="#42-when-cameras-have-no-microphones-automated-lip-reading-vibrometry" title="Permanent link">&para;</a></h3>
+<p>Over 90% of municipal traffic domes, elevator cams, and bank ATMs record <strong>silent video only</strong>. Whenever Finch or The Machine "hears" a conversation through a mute CCTV feed, it relies on <strong>Audio-Visual Speech Recognition (AVSR)</strong>:</p>
+<ul>
+<li>Using the <strong>68-point Active Appearance Model (AAM) wireframe mesh</strong> (<code>Appendix 03</code>), the tracker isolates inner- and outer-lip contour kinematics (mouth height, width, teeth visibility, jaw drop) at <span class="arithmatex">\(30\text{ fps}\)</span>, classifying frames into <strong>visemes</strong> (the visual equivalents of phonemes—where <code>/p/</code>, <code>/b/</code>, and <code>/m/</code> share one bilabial viseme).</li>
+<li>Because pure lip-reading is ambiguous at the syllable level (~35% raw viseme accuracy), constraining the viseme lattice with a <strong>domain-conditioned language model</strong> (primed with the suspects' names, locations, and recent text messages!) boosts sentence reconstruction into actionable intelligence. <em>(And remarkably, in 2014—during Season 4's production—researchers at Finch's alma mater <strong>MIT CSAIL</strong> unveiled <strong>"The Visual Microphone,"</strong> recovering intelligible human speech purely from high-speed video of microscopic sound vibrations on an indoor plant leaf or potato-chip bag through soundproof glass!)</em></li>
+</ul>
+<h3 id="43-the-machines-iconic-voice-seasons-14-dynamic-unit-selection-synthesis">4.3 The Machine's Iconic Voice (Seasons 1–4): Dynamic Unit-Selection Synthesis<a class="headerlink" href="#43-the-machines-iconic-voice-seasons-14-dynamic-unit-selection-synthesis" title="Permanent link">&para;</a></h3>
+<p>Why does The Machine sound so hauntingly distinct on payphones before adopting Root's voice in Season 5—speaking in clipped, mismatched fragments where every word comes from a different radio DJ, weather forecaster, or automated operator?</p>
+<ul>
+<li>Because Finch refused to grant Iteration #43 a synthetic persona or vocal identity! Forced to communicate through numeric codes and stripped syllables, The Machine implemented <strong>Real-Time Unit-Selection Concatenative Speech Synthesis</strong> (Hunt &amp; Black, 1996): indexing live broadcast radio/TV buffers into phonetic word units and minimizing an acoustic <strong>target + concatenation cost</strong> on the fly—literally assembling speech out of humanity's own ambient airwaves.</li>
+</ul>
+<hr />
+<h2 id="section-5-master-realism-attribution-scorecard">Section 5: Master Realism &amp; Attribution Scorecard<a class="headerlink" href="#section-5-master-realism-attribution-scorecard" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Multimedia Capability</th>
+<th style="text-align: center;">Existed in Gov / Labs (2001–05)?</th>
+<th style="text-align: left;">Real-World Counterpart</th>
+<th style="text-align: left;">What Harold Finch Added</th>
+<th style="text-align: center;">Realism Score</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><strong>Multi-Frame Video Sharpening</strong></td>
+<td style="text-align: center;"><strong>Yes</strong> (Slow/Manual)</td>
+<td style="text-align: left;">FBI <strong>Cognitech <em>VideoInvestigator</em></strong> &amp; Farsiu <span class="arithmatex">\(\ell_1\)</span>-BTV Super-Resolution (2004)</td>
+<td style="text-align: left;">Fully autonomous ROI tracking &amp; sub-50 ms SIMD GPU/CPU frame fusion</td>
+<td style="text-align: center;"><strong>9.0 / 10</strong></td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Motion-Blur &amp; Night Enhancement</strong></td>
+<td style="text-align: center;"><strong>Yes</strong> (Classified NRO)</td>
+<td style="text-align: left;"><strong>KH-11</strong> Wiener/Richardson–Lucy Deconvolution + <code>BM3D</code> Spatio-Temporal Denoising</td>
+<td style="text-align: left;">Real-time optical-flow PSF estimation across urban traffic feeds</td>
+<td style="text-align: center;"><strong>8.5 / 10</strong></td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Speaker Discretization (Diarization)</strong></td>
+<td style="text-align: center;"><strong>Yes</strong> (NSA / DARPA)</td>
+<td style="text-align: left;"><strong>MIT Lincoln Lab <code>GMM-UBM</code> (2000)</strong> &amp; <strong>MIT CSAIL <code>i-vectors</code> (2010)</strong></td>
+<td style="text-align: left;">Global real-time burner-phone re-identification across millions of trunks</td>
+<td style="text-align: center;"><strong>9.5 / 10</strong></td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Crowded-Room Voice Isolation</strong></td>
+<td style="text-align: center;"><strong>Partial</strong> (Lab Arrays)</td>
+<td style="text-align: left;"><strong>MVDR Beamforming</strong> + <strong><code>FastICA</code> (1999)</strong> + <strong>NYPD <em>ShotSpotter</em> TDOA</strong></td>
+<td style="text-align: left;"><strong>Ad-hoc hijacking of multiple nearby civilian smartphones</strong> as a phased array</td>
+<td style="text-align: center;"><strong>9.0 / 10</strong></td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Mass Call Transcription (<code>ASR</code>)</strong></td>
+<td style="text-align: center;"><strong>Yes</strong> (Early/Noisy)</td>
+<td style="text-align: left;"><strong>DARPA <em>EARS</em> (2002)</strong>, <strong>NSA <em>ECHELON</em></strong>, AT&amp;T <strong><code>WFST</code></strong> &amp; <strong>2011 <code>DNN-HMM</code></strong></td>
+<td style="text-align: left;">Coupling phonetic lattices directly to a causal <strong>behavioral-intent graph</strong></td>
+<td style="text-align: center;"><strong>9.5 / 10</strong></td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Silent-CCTV Lip-Reading &amp; Reflection Zoom</strong></td>
+<td style="text-align: center;"><strong>Experimental</strong></td>
+<td style="text-align: left;">IBM/Intel <strong>AVSR Viseme Models</strong> + <strong>MIT <em>Visual Microphone</em> (2014)</strong></td>
+<td style="text-align: left;">Context-primed language decoding (occasional TV exaggeration on tiny/distant angles)</td>
+<td style="text-align: center;"><strong>7.5 / 10</strong></td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Payphone Spliced Voice</strong></td>
+<td style="text-align: center;"><strong>Yes</strong> (Commercial TTS)</td>
+<td style="text-align: left;"><strong>Hunt &amp; Black (1996) Unit-Selection Concatenative TTS</strong></td>
+<td style="text-align: left;">Live harvesting from real-time broadcast radio/TV buffers</td>
+<td style="text-align: center;"><strong>10 / 10</strong></td>
+</tr>
+</tbody>
+</table>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+  <script>var tabs=__md_get("__tabs");if(Array.isArray(tabs))e:for(var set of document.querySelectorAll(".tabbed-set")){var labels=set.querySelector(".tabbed-labels");for(var tab of tabs)for(var label of labels.getElementsByTagName("label"))if(label.innerText.trim()===tab){var input=document.getElementById(label.htmlFor);input.checked=!0;continue e}}</script>
+
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+  Back to top
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+    
+      
+      <nav class="md-footer__inner md-grid" aria-label="Footer" >
+        
+          
+          <a href="../appendix03_linux_webcam_ai/" class="md-footer__link md-footer__link--prev" aria-label="Previous: Appendix 03: Gentoo/LFS Linux &amp; Webcam ADMIN">
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+            </div>
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                Previous
+              </span>
+              <div class="md-ellipsis">
+                Appendix 03: Gentoo/LFS Linux & Webcam ADMIN
+              </div>
+            </div>
+          </a>
+        
+        
+      </nav>
+    
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+    <div class="md-copyright__highlight">
+      © 2026 Recep Erol · Hosted at <a href='https://erolrecep.github.io/pofi/'>erolrecep.github.io/pofi</a>
+    </div>
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+        
+<div class="md-social">
+  
+    
+    
+    
+    
+    <a href="https://erolrecep.github.io/" target="_blank" rel="noopener" title="Recep&#39;s Technical Blog" class="md-social__link">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M351.9 280H161c2.9 64.5 17.2 123.9 37.5 167.4 11.4 24.5 23.7 41.8 35.1 52.4 11.2 10.5 18.9 12.2 22.9 12.2s11.7-1.7 22.9-12.2c11.4-10.6 23.7-28 35.1-52.4 20.3-43.5 34.6-102.9 37.5-167.4zm-191-48h190.9c-2.8-64.5-17.1-123.9-37.4-167.4-11.4-24.4-23.7-41.8-35.1-52.4C268.1 1.7 260.4 0 256.4 0s-11.7 1.7-22.9 12.2c-11.4 10.6-23.7 28-35.1 52.4-20.3 43.5-34.6 102.9-37.5 167.4m-48 0c3.5-85.6 25.6-165.1 57.9-217.3C78.7 47.3 10.9 131.2 1.5 232zM1.5 280c9.4 100.8 77.2 184.7 169.3 217.3-32.3-52.2-54.4-131.7-57.9-217.3zm398.4 0c-3.5 85.6-25.6 165.1-57.9 217.3 92.1-32.7 159.9-116.5 169.3-217.3zm111.4-48C501.9 131.2 434.1 47.3 342 14.7c32.3 52.2 54.4 131.7 57.9 217.3z"/></svg>
+    </a>
+  
+    
+    
+    
+    
+    <a href="https://github.com/erolrecep" target="_blank" rel="noopener" title="GitHub (@erolrecep)" class="md-social__link">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M173.9 397.4c0 2-2.3 3.6-5.2 3.6-3.3.3-5.6-1.3-5.6-3.6 0-2 2.3-3.6 5.2-3.6 3-.3 5.6 1.3 5.6 3.6m-31.1-4.5c-.7 2 1.3 4.3 4.3 4.9 2.6 1 5.6 0 6.2-2s-1.3-4.3-4.3-5.2c-2.6-.7-5.5.3-6.2 2.3m44.2-1.7c-2.9.7-4.9 2.6-4.6 4.9.3 2 2.9 3.3 5.9 2.6 2.9-.7 4.9-2.6 4.6-4.6-.3-1.9-3-3.2-5.9-2.9M252.8 8C114.1 8 8 113.3 8 252c0 110.9 69.8 205.8 169.5 239.2 12.8 2.3 17.3-5.6 17.3-12.1 0-6.2-.3-40.4-.3-61.4 0 0-70 15-84.7-29.8 0 0-11.4-29.1-27.8-36.6 0 0-22.9-15.7 1.6-15.4 0 0 24.9 2 38.6 25.8 21.9 38.6 58.6 27.5 72.9 20.9 2.3-16 8.8-27.1 16-33.7-55.9-6.2-112.3-14.3-112.3-110.5 0-27.5 7.6-41.3 23.6-58.9-2.6-6.5-11.1-33.3 2.6-67.9 20.9-6.5 69 27 69 27 20-5.6 41.5-8.5 62.8-8.5s42.8 2.9 62.8 8.5c0 0 48.1-33.6 69-27 13.7 34.7 5.2 61.4 2.6 67.9 16 17.7 25.8 31.5 25.8 58.9 0 96.5-58.9 104.2-114.8 110.5 9.2 7.9 17 22.9 17 46.4 0 33.7-.3 75.4-.3 83.6 0 6.5 4.6 14.4 17.3 12.1C436.2 457.8 504 362.9 504 252 504 113.3 391.5 8 252.8 8M105.2 352.9c-1.3 1-1 3.3.7 5.2 1.6 1.6 3.9 2.3 5.2 1 1.3-1 1-3.3-.7-5.2-1.6-1.6-3.9-2.3-5.2-1m-10.8-8.1c-.7 1.3.3 2.9 2.3 3.9 1.6 1 3.6.7 4.3-.7.7-1.3-.3-2.9-2.3-3.9-2-.6-3.6-.3-4.3.7m32.4 35.6c-1.6 1.3-1 4.3 1.3 6.2 2.3 2.3 5.2 2.6 6.5 1 1.3-1.3.7-4.3-1.3-6.2-2.2-2.3-5.2-2.6-6.5-1m-11.4-14.7c-1.6 1-1.6 3.6 0 5.9s4.3 3.3 5.6 2.3c1.6-1.3 1.6-3.9 0-6.2-1.4-2.3-4-3.3-5.6-2"/></svg>
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["navigation.instant", "navigation.tracking", "navigation.sections", "navigation.expand", "navigation.top", "navigation.footer", "toc.follow", "search.suggest", "search.highlight", "search.share", "content.code.copy", "content.tabs.link"], "search": "../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+    
+    
+      <script src="../../assets/javascripts/bundle.c21346df.min.js"></script>
+      
+        <script src="../../javascripts/mathjax.js"></script>
+      
+        <script src="https://unpkg.com/mathjax@3/es5/tex-mml-chtml.js"></script>
+      
+    
+  </body>
+</html>

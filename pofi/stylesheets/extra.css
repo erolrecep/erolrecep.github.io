@@ -1,0 +1,167 @@
+/* Person of Interest — MPOV ("The Machine") & Library Custom Theme */
+
+:root {
+  --md-primary-fg-color:        #0f172a;
+  --md-primary-fg-color--light:  #1e293b;
+  --md-primary-fg-color--dark:   #020617;
+  --md-accent-fg-color:         #b45309;
+  --mpov-yellow:                #eab308;
+  --mpov-red:                   #ef4444;
+  --mpov-blue:                  #38bdf8;
+  --mpov-border:                rgba(15, 23, 42, 0.14);
+  --mpov-card-bg:               #f8fafc;
+}
+
+[data-md-color-scheme="slate"] {
+  --md-default-bg-color:        #070b14;
+  --md-default-bg-color--light:  #0d1424;
+  --md-primary-fg-color:        #050811;
+  --md-primary-fg-color--light:  #0f172a;
+  --md-primary-fg-color--dark:   #02040a;
+  --md-accent-fg-color:         #facc15;
+  --mpov-yellow:                #facc15;
+  --mpov-red:                   #f87171;
+  --mpov-blue:                  #38bdf8;
+  --mpov-border:                rgba(250, 204, 21, 0.26);
+  --mpov-card-bg:               rgba(15, 23, 42, 0.72);
+}
+
+/* Subtle Admin Gold hairline on top header in dark MPOV mode */
+[data-md-color-scheme="slate"] .md-header {
+  border-bottom: 1px solid rgba(250, 204, 21, 0.32);
+  box-shadow: 0 2px 18px rgba(0, 0, 0, 0.65);
+}
+
+/* MPOV Hero Reticle Banner */
+.mpov-hero {
+  position: relative;
+  padding: 1.8rem 2rem;
+  margin: 0.5rem 0 2rem 0;
+  background: var(--mpov-card-bg);
+  border: 1px solid var(--mpov-border);
+  border-radius: 6px;
+}
+
+.mpov-hero::before,
+.mpov-hero::after {
+  content: "";
+  position: absolute;
+  width: 18px;
+  height: 18px;
+  border-color: var(--mpov-yellow);
+  border-style: solid;
+  pointer-events: none;
+}
+
+.mpov-hero::before {
+  top: -2px;
+  left: -2px;
+  border-width: 3px 0 0 3px;
+}
+
+.mpov-hero::after {
+  bottom: -2px;
+  right: -2px;
+  border-width: 0 3px 3px 0;
+}
+
+.mpov-telemetry {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  font-size: 0.76rem;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+  color: var(--mpov-yellow);
+  margin-bottom: 0.6rem;
+  display: block;
+}
+
+/* Reticle Legend Pills */
+.reticle-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 0.85rem;
+  margin: 1.2rem 0 1.8rem 0;
+}
+
+.reticle-card {
+  padding: 0.85rem 1rem;
+  border-radius: 4px;
+  background: var(--mpov-card-bg);
+  font-size: 0.82rem;
+  line-height: 1.45;
+}
+
+.reticle-admin {
+  border: 2px solid #facc15;
+}
+
+.reticle-analog {
+  border: 2px dashed #facc15;
+}
+
+.reticle-irrelevant {
+  border: 2px solid #94a3b8;
+  box-shadow: inset 0 0 0 2px rgba(239, 68, 68, 0.55);
+}
+
+.reticle-relevant {
+  border: 2px solid #ef4444;
+}
+
+.reticle-gov {
+  border: 2px solid #38bdf8;
+}
+
+.reticle-samaritan {
+  border: 2px solid #dc2626;
+  background: rgba(220, 38, 38, 0.07);
+}
+
+/* Module Grid Cards */
+.pofi-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(265px, 1fr));
+  gap: 1rem;
+  margin: 1.25rem 0 2rem 0;
+}
+
+.pofi-card {
+  padding: 1.15rem 1.25rem;
+  border: 1px solid var(--mpov-border);
+  border-radius: 6px;
+  background: var(--mpov-card-bg);
+  transition: transform 0.15s ease, border-color 0.15s ease;
+}
+
+.pofi-card:hover {
+  transform: translateY(-2px);
+  border-color: var(--mpov-yellow);
+}
+
+.pofi-card h3 {
+  margin-top: 0 !important;
+  margin-bottom: 0.45rem !important;
+  font-size: 1rem !important;
+}
+
+.pofi-card p {
+  margin: 0;
+  font-size: 0.84rem;
+  opacity: 0.9;
+}
+
+/* MathJax & Table Readability */
+mjx-container {
+  font-size: 105% !important;
+  color: inherit !important;
+}
+
+.md-typeset table:not([class]) {
+  font-size: 0.78rem;
+}
+
+.md-typeset pre > code {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace;
+  font-size: 0.84em;
+  line-height: 1.5;
+}

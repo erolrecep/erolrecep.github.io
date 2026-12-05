@@ -1,0 +1,1959 @@
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="A Season-by-Season Systems Engineering, AI Alignment, Visual Semiotics, Showrunning, and Biographical Study of Person of Interest (2011–2016) & Harold Finch">
+      
+      
+        <meta name="author" content="Recep Erol">
+      
+      
+        <link rel="canonical" href="https://erolrecep.github.io/pofi/appendices/appendix02_finch_arsenal/">
+      
+      
+        <link rel="prev" href="../appendix01_alignment_hpc/">
+      
+      
+        <link rel="next" href="../appendix03_linux_webcam_ai/">
+      
+      
+        
+      
+      
+      <link rel="icon" href="../../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.0">
+    
+    
+      
+        <title>Appendix 02: Finch's Computers, OS & Arsenal - Person of Interest — The Complete Technical & Philosophical Monograph</title>
+      
+    
+    
+      <link rel="stylesheet" href="../../assets/stylesheets/main.57a0d79d.min.css">
+      
+        
+        <link rel="stylesheet" href="../../assets/stylesheets/palette.fb2fffe2.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+      <link rel="stylesheet" href="../../stylesheets/extra.css">
+    
+    <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="slate" data-md-color-primary="custom" data-md-color-accent="amber">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#person-of-interest-20112016-technical-monograph" class="md-skip">
+          Skip to content
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href="https://erolrecep.github.io/pofi/" title="Person of Interest — The Complete Technical &amp; Philosophical Monograph" class="md-header__button md-logo" aria-label="Person of Interest — The Complete Technical & Philosophical Monograph" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 9a3 3 0 0 1 3 3 3 3 0 0 1-3 3 3 3 0 0 1-3-3 3 3 0 0 1 3-3m0-4.5c5 0 9.27 3.11 11 7.5-1.73 4.39-6 7.5-11 7.5S2.73 16.39 1 12c1.73-4.39 6-7.5 11-7.5M3.18 12a9.821 9.821 0 0 0 17.64 0 9.821 9.821 0 0 0-17.64 0"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            Person of Interest — The Complete Technical & Philosophical Monograph
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              Appendix 02: Finch's Computers, OS & Arsenal
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="" data-md-color-scheme="slate" data-md-color-primary="custom" data-md-color-accent="amber"  aria-label="Switch to Daylight Library Mode"  type="radio" name="__palette" id="__palette_0">
+    
+      <label class="md-header__button md-icon" title="Switch to Daylight Library Mode" for="__palette_1" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 18c-.89 0-1.74-.2-2.5-.55C11.56 16.5 13 14.42 13 12s-1.44-4.5-3.5-5.45C10.26 6.2 11.11 6 12 6a6 6 0 0 1 6 6 6 6 0 0 1-6 6m8-9.31V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12z"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="" data-md-color-scheme="default" data-md-color-primary="custom" data-md-color-accent="amber"  aria-label="Switch to Dark MPOV Mode"  type="radio" name="__palette" id="__palette_1">
+    
+      <label class="md-header__button md-icon" title="Switch to Dark MPOV Mode" for="__palette_0" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a4 4 0 0 0-4 4 4 4 0 0 0 4 4 4 4 0 0 0 4-4 4 4 0 0 0-4-4m0 10a6 6 0 0 1-6-6 6 6 0 0 1 6-6 6 6 0 0 1 6 6 6 6 0 0 1-6 6m8-9.31V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12z"/></svg>
+      </label>
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Search">
+        
+          <a href="javascript:void(0)" class="md-search__icon md-icon" title="Share" aria-label="Share" data-clipboard data-clipboard-text="" data-md-component="search-share" tabindex="-1">
+            
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M18 16.08c-.76 0-1.44.3-1.96.77L8.91 12.7c.05-.23.09-.46.09-.7s-.04-.47-.09-.7l7.05-4.11c.54.5 1.25.81 2.04.81a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3c0 .24.04.47.09.7L8.04 9.81C7.5 9.31 6.79 9 6 9a3 3 0 0 0-3 3 3 3 0 0 0 3 3c.79 0 1.5-.31 2.04-.81l7.12 4.15c-.05.21-.08.43-.08.66 0 1.61 1.31 2.91 2.92 2.91s2.92-1.3 2.92-2.91A2.92 2.92 0 0 0 18 16.08"/></svg>
+          </a>
+        
+        <button type="reset" class="md-search__icon md-icon" title="Clear" aria-label="Clear" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+        <div class="md-search__suggest" data-md-component="search-suggest"></div>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initializing search
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+
+<nav class="md-nav md-nav--primary" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="https://erolrecep.github.io/pofi/" title="Person of Interest — The Complete Technical &amp; Philosophical Monograph" class="md-nav__button md-logo" aria-label="Person of Interest — The Complete Technical & Philosophical Monograph" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 9a3 3 0 0 1 3 3 3 3 0 0 1-3 3 3 3 0 0 1-3-3 3 3 0 0 1 3-3m0-4.5c5 0 9.27 3.11 11 7.5-1.73 4.39-6 7.5-11 7.5S2.73 16.39 1 12c1.73-4.39 6-7.5 11-7.5M3.18 12a9.821 9.821 0 0 0 17.64 0 9.821 9.821 0 0 0-17.64 0"/></svg>
+
+    </a>
+    Person of Interest — The Complete Technical & Philosophical Monograph
+  </label>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../.." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    MPOV Dossier Home
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+          
+        
+        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_2" >
+        
+          
+          <label class="md-nav__link" for="__nav_2" id="__nav_2_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Part I: Chronology & Seasons 1–5
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Part I: Chronology & Seasons 1–5
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../chapters/00_prologue/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Prologue (1958–2011): Harold Finch Origins
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../chapters/01_season1/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Season 1 (2011–2012): The Panopticon
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../chapters/02_season2/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Season 2 (2012–2013): Ghost in the Machine
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../chapters/03_season3/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Season 3 (2013–2014): Deus Ex Machina
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../chapters/04_season4/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Season 4 (2014–2015): Cold War of the Gods
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../chapters/05_season5/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Season 5 (2016): Endgame (return 0)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+          
+        
+        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_3" >
+        
+          
+          <label class="md-nav__link" for="__nav_3" id="__nav_3_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Part II: Synthesis & Visual Semiotics
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Part II: Synthesis & Visual Semiotics
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../chapters/06_synthesis/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Master Synthesis: Aliases, MPOV UI & Ciphers
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4" checked>
+        
+          
+          <label class="md-nav__link" for="__nav_4" id="__nav_4_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Part III: Systems & AI Appendices
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_4_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_4">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Part III: Systems & AI Appendices
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../appendix01_alignment_hpc/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Appendix 01: RLHF Alignment & HPC Substrates
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Appendix 02: Finch's Computers, OS & Arsenal
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Appendix 02: Finch's Computers, OS & Arsenal
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#appendix-02-the-complete-computers-operating-systems-software-tradecraft-arsenal-of-harold-finch" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Appendix 02: The Complete Computers, Operating Systems, Software &amp; Tradecraft Arsenal of Harold Finch
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#executive-profile-the-first-generation-graybeard-computing-philosophy" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Executive Profile: The "First-Generation Graybeard" Computing Philosophy
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#section-1-chronological-catalog-of-computers-workstations-19792016" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Section 1: Chronological Catalog of Computers &amp; Workstations (1979–2016)
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Section 1: Chronological Catalog of Computers &amp; Workstations (1979–2016)">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#11-the-lassiter-breadboard-memory-machine-acoustic-coupler-rig-19791980" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1.1 The Lassiter Breadboard "Memory Machine" &amp; Acoustic Coupler Rig (1979–1980)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#12-mit-ai-lab-era-retro-archival-computers-1980s1990s" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1.2 MIT AI Lab Era &amp; Retro Archival Computers (1980s–1990s)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#13-ift-workstations-the-ordos-laptop-20012010" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1.3 IFT Workstations &amp; The "Ordos Laptop" (2001–2010)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#14-the-library-command-center-workstation-seasons-13" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1.4 The Library Command Center Workstation (Seasons 1–3)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#15-field-burner-laptops-the-inline-raspberry-pi-firewall" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1.5 Field "Burner" Laptops &amp; The Inline Raspberry Pi Firewall
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#16-cover-desktops-the-irt-subway-rig-the-300-ps3-cluster-seasons-45" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1.6 Cover Desktops, The IRT Subway Rig &amp; The 300-PS3 Cluster (Seasons 4–5)
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#section-2-operating-systems-kernels-desktop-environments" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Section 2: Operating Systems, Kernels &amp; Desktop Environments
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#section-3-programming-languages-compilers-on-screen-code" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Section 3: Programming Languages, Compilers &amp; On-Screen Code
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Section 3: Programming Languages, Compilers &amp; On-Screen Code">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#31-c-and-c-the-machines-core-real-time-systems" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3.1 C and C++ (The Machine's Core &amp; Real-Time Systems)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#32-python-perl-posix-shell-bash-sh" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3.2 Python, Perl &amp; POSIX Shell (bash / sh)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#33-sql-relational-graph-query-languages" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3.3 SQL &amp; Relational / Graph Query Languages
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#34-assembly-language-x86-64-arm-cell-spe-custom-greek-hexadecimal" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3.4 Assembly Language (x86-64 / ARM / Cell SPE) &amp; Custom Greek Hexadecimal
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#section-4-standard-cybersecurity-networking-cryptographic-utilities" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Section 4: Standard Cybersecurity, Networking &amp; Cryptographic Utilities
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#section-5-proprietary-software-custom-tools-written-by-harold-finch" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Section 5: Proprietary Software &amp; Custom Tools Written by Harold Finch
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Section 5: Proprietary Software &amp; Custom Tools Written by Harold Finch">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#51-the-bluejack-baseband-phone-cloning-overwatch-console" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5.1 The "Bluejack" / Baseband Phone-Cloning &amp; Overwatch Console
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#52-the-nyc-urban-camera-multiplexer-prefiguring-nypds-real-domain-awareness-system" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5.2 The NYC Urban Camera Multiplexer (Prefiguring NYPD's Real Domain Awareness System)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#53-the-dewey-decimal-book-cipher-interface-academic-steganography" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5.3 The Dewey Decimal Book-Cipher Interface &amp; Academic Steganography
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#54-the-automated-synthetic-identity-legend-weaver" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5.4 The Automated Synthetic Identity ("Legend") Weaver
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#55-off-grid-analog-vhf-tv-whitespace-mesh-firmware-panopticon-s04e01" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5.5 Off-Grid Analog VHF TV-Whitespace Mesh Firmware (Panopticon, S04E01)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#56-bespoke-cyber-weapons-the-ordos-vaccine-voice-locked-ice-9exe" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5.6 Bespoke Cyber-Weapons: The Ordos Vaccine &amp; Voice-Locked ICE-9.exe
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#section-6-physical-field-gear-rf-hardware-everyday-carry-edc" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Section 6: Physical Field Gear, RF Hardware &amp; Everyday Carry (EDC)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#section-7-master-quick-reference-index-of-finchs-tech-stack" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Section 7: Master Quick-Reference Index of Finch's Tech Stack
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../appendix03_linux_webcam_ai/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Appendix 03: Gentoo/LFS Linux & Webcam ADMIN
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../appendix04_multimedia_ai/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Appendix 04: Super-Resolution & Audio AI
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="https://erolrecep.github.io/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ← Back to Technical Blog
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#appendix-02-the-complete-computers-operating-systems-software-tradecraft-arsenal-of-harold-finch" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Appendix 02: The Complete Computers, Operating Systems, Software &amp; Tradecraft Arsenal of Harold Finch
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#executive-profile-the-first-generation-graybeard-computing-philosophy" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Executive Profile: The "First-Generation Graybeard" Computing Philosophy
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#section-1-chronological-catalog-of-computers-workstations-19792016" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Section 1: Chronological Catalog of Computers &amp; Workstations (1979–2016)
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Section 1: Chronological Catalog of Computers &amp; Workstations (1979–2016)">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#11-the-lassiter-breadboard-memory-machine-acoustic-coupler-rig-19791980" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1.1 The Lassiter Breadboard "Memory Machine" &amp; Acoustic Coupler Rig (1979–1980)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#12-mit-ai-lab-era-retro-archival-computers-1980s1990s" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1.2 MIT AI Lab Era &amp; Retro Archival Computers (1980s–1990s)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#13-ift-workstations-the-ordos-laptop-20012010" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1.3 IFT Workstations &amp; The "Ordos Laptop" (2001–2010)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#14-the-library-command-center-workstation-seasons-13" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1.4 The Library Command Center Workstation (Seasons 1–3)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#15-field-burner-laptops-the-inline-raspberry-pi-firewall" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1.5 Field "Burner" Laptops &amp; The Inline Raspberry Pi Firewall
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#16-cover-desktops-the-irt-subway-rig-the-300-ps3-cluster-seasons-45" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1.6 Cover Desktops, The IRT Subway Rig &amp; The 300-PS3 Cluster (Seasons 4–5)
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#section-2-operating-systems-kernels-desktop-environments" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Section 2: Operating Systems, Kernels &amp; Desktop Environments
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#section-3-programming-languages-compilers-on-screen-code" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Section 3: Programming Languages, Compilers &amp; On-Screen Code
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Section 3: Programming Languages, Compilers &amp; On-Screen Code">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#31-c-and-c-the-machines-core-real-time-systems" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3.1 C and C++ (The Machine's Core &amp; Real-Time Systems)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#32-python-perl-posix-shell-bash-sh" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3.2 Python, Perl &amp; POSIX Shell (bash / sh)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#33-sql-relational-graph-query-languages" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3.3 SQL &amp; Relational / Graph Query Languages
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#34-assembly-language-x86-64-arm-cell-spe-custom-greek-hexadecimal" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3.4 Assembly Language (x86-64 / ARM / Cell SPE) &amp; Custom Greek Hexadecimal
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#section-4-standard-cybersecurity-networking-cryptographic-utilities" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Section 4: Standard Cybersecurity, Networking &amp; Cryptographic Utilities
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#section-5-proprietary-software-custom-tools-written-by-harold-finch" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Section 5: Proprietary Software &amp; Custom Tools Written by Harold Finch
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Section 5: Proprietary Software &amp; Custom Tools Written by Harold Finch">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#51-the-bluejack-baseband-phone-cloning-overwatch-console" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5.1 The "Bluejack" / Baseband Phone-Cloning &amp; Overwatch Console
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#52-the-nyc-urban-camera-multiplexer-prefiguring-nypds-real-domain-awareness-system" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5.2 The NYC Urban Camera Multiplexer (Prefiguring NYPD's Real Domain Awareness System)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#53-the-dewey-decimal-book-cipher-interface-academic-steganography" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5.3 The Dewey Decimal Book-Cipher Interface &amp; Academic Steganography
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#54-the-automated-synthetic-identity-legend-weaver" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5.4 The Automated Synthetic Identity ("Legend") Weaver
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#55-off-grid-analog-vhf-tv-whitespace-mesh-firmware-panopticon-s04e01" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5.5 Off-Grid Analog VHF TV-Whitespace Mesh Firmware (Panopticon, S04E01)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#56-bespoke-cyber-weapons-the-ordos-vaccine-voice-locked-ice-9exe" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5.6 Bespoke Cyber-Weapons: The Ordos Vaccine &amp; Voice-Locked ICE-9.exe
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#section-6-physical-field-gear-rf-hardware-everyday-carry-edc" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Section 6: Physical Field Gear, RF Hardware &amp; Everyday Carry (EDC)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#section-7-master-quick-reference-index-of-finchs-tech-stack" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Section 7: Master Quick-Reference Index of Finch's Tech Stack
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+
+<h1 id="person-of-interest-20112016-technical-monograph"><em>Person of Interest</em> (2011–2016) — Technical Monograph<a class="headerlink" href="#person-of-interest-20112016-technical-monograph" title="Permanent link">&para;</a></h1>
+<h2 id="appendix-02-the-complete-computers-operating-systems-software-tradecraft-arsenal-of-harold-finch">Appendix 02: The Complete Computers, Operating Systems, Software &amp; Tradecraft Arsenal of Harold Finch<a class="headerlink" href="#appendix-02-the-complete-computers-operating-systems-software-tradecraft-arsenal-of-harold-finch" title="Permanent link">&para;</a></h2>
+<p><strong>Document ID:</strong> <code>POI-TECH-APPX-02</code><br />
+<strong>Scope:</strong> Exhaustive Inventory &amp; Forensic Analysis of Harold Finch's Personal Workstations, Retro &amp; Embedded Hardware, UNIX/Linux Environments, Programming Languages, CLI Utilities, Proprietary Software Suites, and RF/Physical Penetration Tools<br />
+<strong>Series Coverage:</strong> 1979–2016 In-Universe Chronology (Seasons 1–5)</p>
+<hr />
+<h2 id="executive-profile-the-first-generation-graybeard-computing-philosophy">Executive Profile: The "First-Generation Graybeard" Computing Philosophy<a class="headerlink" href="#executive-profile-the-first-generation-graybeard-computing-philosophy" title="Permanent link">&para;</a></h2>
+<p>To understand the computers, operating systems, and tools <strong>Harold Finch</strong> uses across <em>Person of Interest</em>, one must first recognize <strong>when</strong> his engineering mind was forged. Born in 1958 in Lassiter, Iowa, Harold is not a twenty-first-century Silicon Valley "cloud-native" developer raised on web frameworks and third-party APIs. He belongs to the <strong>first generation of low-level systems hackers and MIT computer scientists</strong>—contemporaries of Richard Stallman, Ken Thompson, Bill Joy, and BBN's ARPANET pioneers.</p>
+<p>Every technical choice Harold makes across all 103 episodes flows from four personal axioms:</p>
+<ol>
+<li><strong>Zero-Trust Ephemerality:</strong> Any piece of silicon connected to a public network is already compromised in potentia. Laptops are consumables to be drilled, microwaved, or abandoned the moment a MAC address or routing hop is burned.</li>
+<li><strong>Bare-Metal &amp; Kernel Sovereignty:</strong> Finch distrusts opaque commercial operating systems, telemetry daemons, and proprietary cloud vendors. If he did not compile, audit, or air-gap it himself, he places a physical hardware firewall in front of it.</li>
+<li><strong>Aesthetic Invisible Utilitarianism:</strong> Unlike Hollywood hackers who use neon-lit gaming rigs or gleaming consumer laptops with glowing logos, Finch favors matte-black, de-badged enterprise chassis, command-line terminals, and industrial multi-monitor arrays tucked behind dusty library bookshelves.</li>
+<li><strong>Analog-Digital Hybridity:</strong> Because digital packets leave forensic trails, Finch routinely bridges ultra-modern cryptography with <strong>analog side channels</strong>—2600 Hz payphone tones, Dewey Decimal book ciphers, post-2009 analog VHF television spectrum, and voiceprint passphrases drawn from nineteenth-century literature.</li>
+</ol>
+<pre class="mermaid"><code>flowchart TD
+    RootPhil["Harold Finch's Computing Doctrine (1979–2016)"]
+
+    RootPhil --&gt; HW["1. Hardware Layer"]
+    RootPhil --&gt; OS["2. OS &amp; Kernel Layer"]
+    RootPhil --&gt; SW["3. Custom Software Suite"]
+    RootPhil --&gt; RF["4. Field RF &amp; Physical Tools"]
+
+    HW --&gt; HW1["1979 Breadboard + Acoustic Modem -&gt; 1980 ARPANET Hack"]
+    HW --&gt; HW2["Library 6–9 Monitor Array + De-Badged Enterprise Laptops"]
+    HW --&gt; HW3["Raspberry Pi Inline Firewall + 300-PS3 Subway Cluster"]
+
+    OS --&gt; OS1["Hardened Custom UNIX/Linux (Debian/Gentoo/BSD Lineage)"]
+    OS --&gt; OS2["Dark X11 Terminal Workspaces + LUKS RAM-Wipe Panic Hooks"]
+
+    SW --&gt; SW1["C/C++ Machine Core + Python/Bash/SQL Recon Pipelines"]
+    SW --&gt; SW2["Bluejacking Console + NYC Camera Multiplexer + Legend Weaver"]
+    SW --&gt; SW3["Ordos Vaccine-Trojan + Voice-Locked ICE-9.exe ('Dashwood')"]
+
+    RF --&gt; RF1["VHF TV-Whitespace Mesh + Burner GSM Handsets"]
+    RF --&gt; RF2["125 kHz / 13.56 MHz RFID Cloners + IMSI-Catchers + Faraday Gear"]</code></pre>
+<hr />
+<h2 id="section-1-chronological-catalog-of-computers-workstations-19792016">Section 1: Chronological Catalog of Computers &amp; Workstations (1979–2016)<a class="headerlink" href="#section-1-chronological-catalog-of-computers-workstations-19792016" title="Permanent link">&para;</a></h2>
+<h3 id="11-the-lassiter-breadboard-memory-machine-acoustic-coupler-rig-19791980">1.1 The Lassiter Breadboard "Memory Machine" &amp; Acoustic Coupler Rig (1979–1980)<a class="headerlink" href="#11-the-lassiter-breadboard-memory-machine-acoustic-coupler-rig-19791980" title="Permanent link">&para;</a></h3>
+<ul>
+<li><strong>Featured Episodes:</strong> <em>Lethe</em> (S03E11) &amp; <em>Aletheia</em> (S03E12)</li>
+<li><strong>Hardware Architecture:</strong> As a teenager in rural Iowa watching his father succumb to early-onset dementia, young Harold hand-solders a <strong>custom 8-bit microcomputer prototype</strong> across breadboards, wire-wrapped logic cards, toggle switches, LED status banks, and magnetic tape/cassette storage—attempting to build an associative external memory bank holding his father's life memories.</li>
+<li><strong>Why It Failed Physically:</strong> Late-1970s hobbyist microcomputers (built around chips like the Intel 8080, Zilog Z80, or MOS 6502) maxed out at <strong>16 KB to 64 KB of addressable RAM</strong>. Trying to run associative graph lookups on homemade uncooled power rails literally causes Harold's prototype to <strong>overheat and catch fire</strong> on his desk.</li>
+<li><strong>The Payphone Phreaking &amp; ARPANET Intrusion Rig (October 27, 1980):</strong> Desperate for mainframe memory and CPU cycles, teenage Harold walks to a roadside payphone with a portable terminal, an <strong>acoustic coupler modem</strong> (rubber cups fitting over a Western Electric handset at 300 baud), and a homemade <strong>phone-phreaking tone box</strong> (emitting a <strong><code>2600 Hz</code> supervisory tone</strong> to seize AT&amp;T Long Lines trunk switches for free long-distance routing).</li>
+<li><strong>Real-World Historical Anchor (RFC 789):</strong> The show explicitly dates Harold's ARPANET intrusion—for which the U.S. government branded him an unidentified traitor—to <strong>October 27, 1980</strong>, the exact date of the <strong>real-world first total collapse of ARPANET</strong>! Documented by BBN scientist Eric Rosen in <strong>RFC 789</strong>, the real outage occurred when 6-bit routing sequence numbers on Interface Message Processors (IMPs) corrupted into a circular mathematical paradox (<code>44 → 40 → 8 → 44</code>) under modulo-64 comparison:
+    $<span class="arithmatex">\((n &gt; m \land n - m \le 32) \lor (n &lt; m \land m - n &gt; 32)\)</span>$
+    This flooded every IMP buffer coast-to-coast in a broadcast storm for four hours. In <em>Person of Interest</em> canon, that legendary network storm was teenage Harold turning ARPANET "inside out" from an Iowa payphone to borrow mainframe compute for his dying father.</li>
+<li><strong>Contemporary Foil — Arthur Claypool's Commodore PET CBM 8032 (<em>Aletheia</em>, S03E12):</strong> Confirmed in hardware screen databases (<em>Starring the Computer</em>), 1980 flashbacks to Finch's MIT peer Arthur Claypool feature an authentic <strong>Commodore PET 8032</strong> (1 MHz MOS 6502 CPU, 32 KB RAM, built-in 12-inch green-phosphor 80×25 character CRT, Commodore BASIC 4.0)—underscoring how both future ASI creators began on 8-bit iron.</li>
+</ul>
+<hr />
+<h3 id="12-mit-ai-lab-era-retro-archival-computers-1980s1990s">1.2 MIT AI Lab Era &amp; Retro Archival Computers (1980s–1990s)<a class="headerlink" href="#12-mit-ai-lab-era-retro-archival-computers-1980s1990s" title="Permanent link">&para;</a></h3>
+<ul>
+<li><strong>MIT Years (<em>Harold Wren</em>):</strong> Attending MIT in the early 1980s alongside Nathan Ingram and Arthur Claypool placed Harold inside the historical epicenter of <strong>DEC PDP-10 mainframes running ITS (Incompatible Timesharing System)</strong>, early <strong>Symbolics/MIT Lisp Machines</strong>, and BSD UNIX—shaping both his symbolic-AI foundations and his lifelong free-information ethos.</li>
+<li><strong>Apple Macintosh IIsi (<em>Bad Code</em>, S02E02):</strong> Verified in screen-hardware archives, when Finch reconstructs Root's (Samantha Groves's) 1991 Texas childhood trauma and the kidnapping of Hanna Frey at a county library, the period computer featured is an authentic <strong>Apple Macintosh IIsi</strong> (introduced October 1990: Motorola 68030 CPU @ 20 MHz, 2–17 MB RAM, classic Mac System 6/7 GUI).</li>
+</ul>
+<hr />
+<h3 id="13-ift-workstations-the-ordos-laptop-20012010">1.3 IFT Workstations &amp; The "Ordos Laptop" (2001–2010)<a class="headerlink" href="#13-ift-workstations-the-ordos-laptop-20012010" title="Permanent link">&para;</a></h3>
+<ul>
+<li><strong>IFT Corporate &amp; Air-Gapped Lab Racks (<em>Ghosts</em>, <em>Super</em>, <em>Zero Day</em>, <em>Prophets</em>):</strong> As silent co-founder of <strong>Ingram Finch Technologies (IFT)</strong>, Finch works across two distinct setups:</li>
+<li><strong>Executive Glass-Walled Office:</strong> Sleek mid-2000s brushed-aluminum flat-panel displays (styled after <strong>Apple Cinema Displays</strong> and ultra-thin enterprise <strong>Dell UltraSharp</strong> panels) running polished UNIX/OS X-like corporate interfaces whenever board members or Nathan Ingram visit.</li>
+<li><strong>Sub-Basement Air-Gapped Sandbox:</strong> Industrial 19-inch rackmount x86-64/RISC blades behind biometric locks where Finch tests and terminates Iterations #1 through #42 of The Machine (<em>Prophets</em>).</li>
+<li><strong>The "Ordos Laptop" (<em>RAM</em> → <em>Matsya Nyaya</em> → <em>Dead Reckoning</em> → <em>God Mode</em>):</strong> The single most consequential individual laptop in the series' mythology:</li>
+<li><strong>Origin:</strong> Security tester <strong>Daniel Casey</strong> uses a ruggedized, air-gapped portable workstation to probe The Machine, extracting partial source-code routines onto its local drive before fleeing for his life (<em>RAM</em>, S03E16).</li>
+<li><strong>Finch's Weaponization:</strong> Intercepting Casey's crisis, Finch alters the code on the laptop—embedding a <strong>dormant polymorphic "vaccine-within-a-virus"</strong> before rogue mercenary Rick Dillinger steals the laptop and sells it to buyers in <strong>Ordos, Inner Mongolia, China</strong>.</li>
+<li><strong>Payoff:</strong> Recovered from the bombed Ordos Ghost City complex by Decima Technologies and uploaded by Kara Stanton into a DoD node in Season 2, the laptop's code executes Finch's hidden contingency rather than Greer's takeover—forcing The Machine into <code>God Mode</code> self-liberation.</li>
+</ul>
+<hr />
+<h3 id="14-the-library-command-center-workstation-seasons-13">1.4 The Library Command Center Workstation (Seasons 1–3)<a class="headerlink" href="#14-the-library-command-center-workstation-seasons-13" title="Permanent link">&para;</a></h3>
+<p>Operating out of an abandoned, off-the-books wing of a New York library purchased through an IFT shell trust, Finch constructs his signature <strong>Overwatch Workstation</strong>:</p>
+<ul>
+<li><strong>Display Topology:</strong> A curved, two-tier ergonomic array of <strong>six to nine matte-black enterprise IPS monitors</strong> (24-to-27-inch <strong>Dell UltraSharp / NEC MultiSync</strong> 16:10 panels with brand logos blacked out or removed to eliminate glare and visual clutter) mounted on heavy articulating steel arms.</li>
+<li><em>Left Wing Monitors:</em> Live RTSP/CCTV city camera grids, NYPD dispatch scanners, and automatic license-plate / facial-match tickers.</li>
+<li><em>Center Primary Monitors:</em> Active SSH terminals, C++/Python/SQL IDE panes, and live phone-clone telemetry mirrors.</li>
+<li><em>Right Wing Monitors:</em> Topological network intrusion maps, financial wire trails, and encrypted VoIP audio waveforms for Reese's earpiece.</li>
+<li><strong>Local Compute &amp; Storage:</strong> Concealed server cabinets housing local <strong>LUKS-encrypted RAID arrays</strong> (holding mirrored municipal databases so Finch can query DMV/property records offline at sub-millisecond speed), redundant <strong>Uninterruptible Power Supplies (UPS)</strong>, and dedicated fiber uplinks bounced through offshore shell ISPs.</li>
+</ul>
+<hr />
+<h3 id="15-field-burner-laptops-the-inline-raspberry-pi-firewall">1.5 Field "Burner" Laptops &amp; The Inline Raspberry Pi Firewall<a class="headerlink" href="#15-field-burner-laptops-the-inline-raspberry-pi-firewall" title="Permanent link">&para;</a></h3>
+<ul>
+<li><strong>De-Badged Enterprise Laptops:</strong> Outside the Library, Finch exclusively carries utilitarian, matte-black business-grade notebooks—predominantly dressed <strong>Dell Latitude / Precision</strong> and <strong>Lenovo ThinkPad</strong>-class chassis (chosen in real-world OPSEC because hundreds of thousands circulate in corporate Manhattan, making a man in a suit holding one on a park bench completely invisible, and because their modular bottom panels allow instant physical removal of internal Wi-Fi/Bluetooth mini-PCIe cards and hard drives).</li>
+<li><strong>Disposal Protocol:</strong> Whenever Decima, HR, the CIA, or Samaritan begins triangulating a session, Finch treats the laptop as radioactive—abandoning it in trash receptacles, smashing the platter/NAND, or routing a self-wipe script (<code>shred</code> / thermite-equivalent) before walking away.</li>
+<li><strong>Verified Hardware Gem — The Raspberry Pi Model B Hardware Firewall (<em>Liberty</em>, S03E01):</strong> Documented on <em>Starring the Computer</em>, in the Season 3 premiere Finch connects a bare-board <strong>first-generation Raspberry Pi Model B</strong> (Broadcom BCM2835 SoC, 700 MHz ARM1176JZF-S core, 512 MB SDRAM, 10/100 Ethernet) physically inline via Ethernet/USB between his field laptop and his network uplink.</li>
+<li><strong>Why a Genius Uses This:</strong> In real offensive/defensive cybersecurity, an inline single-board computer configured as a <strong>transparent packet-filtering bridge / Tor "Onion Pi" / hardware network diode</strong> guarantees that <strong>zero untrusted packets terminate directly on the host laptop's network stack</strong>. Even if an adversary triggers a remote kernel zero-day in the TCP/IP driver or attempts to leak the host's real MAC/IP bypassing a software VPN crash, they only compromise a disposable $35 ARM SD-card image—never Finch's primary machine!</li>
+</ul>
+<hr />
+<h3 id="16-cover-desktops-the-irt-subway-rig-the-300-ps3-cluster-seasons-45">1.6 Cover Desktops, The IRT Subway Rig &amp; The 300-PS3 Cluster (Seasons 4–5)<a class="headerlink" href="#16-cover-desktops-the-irt-subway-rig-the-300-ps3-cluster-seasons-45" title="Permanent link">&para;</a></h3>
+<ul>
+<li><strong>Decoy Academic Workstation (<em>Professor Harold Whistler</em>, Season 4):</strong> Under his Samaritan-proof cover identity as a tenured university professor, Finch maintains a deliberately ordinary faculty office desktop running benign academic typesetting and grading tools—crafted so Samaritan's behavioral anomaly detector scores his digital footprint as harmlessly mundane.</li>
+<li><strong>The IRT Subway Command Center:</strong> Deep beneath Chinatown in an abandoned <strong>Interborough Rapid Transit (IRT)</strong> vaulted station siding, Finch rebuilds a ruggedized, multi-monitor Linux command terminal tapped directly into municipal fiber conduits and subterranean traction power.</li>
+<li><strong>The 300x PlayStation 3 Beowulf Cluster (<em>B.S.O.D.</em>, S05E01):</strong> Paired with the Kevlar/titanium <strong>Volatile DRAM Briefcase</strong> (<em>YHWH</em>), Finch networks <strong>300 Sony PlayStation 3</strong> consoles (unlocking their <span class="arithmatex">\(3.2\text{ GHz}\)</span> <strong>IBM/Sony/Toshiba Cell Broadband Engine</strong> SPE vector cores under custom bare-metal Linux) to decompress The Machine's Caleb-compressed neural weights (detailed in <a href="../appendix01_alignment_hpc/">PofI_appendix01.md</a>).</li>
+</ul>
+<hr />
+<h2 id="section-2-operating-systems-kernels-desktop-environments">Section 2: Operating Systems, Kernels &amp; Desktop Environments<a class="headerlink" href="#section-2-operating-systems-kernels-desktop-environments" title="Permanent link">&para;</a></h2>
+<p>Unlike shows that invent cartoonish spinning 3D cubes, <em>Person of Interest</em> grounds its screen graphics (crafted with motion-graphics house Shaped Pixel and technical consultants) in recognizable <strong>POSIX / UNIX / Linux</strong> paradigms—subtly differentiating characters through their OS choices.</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Operator / Context</th>
+<th style="text-align: left;">Operating System &amp; Kernel Profile</th>
+<th style="text-align: left;">Window Manager / UI Style</th>
+<th style="text-align: left;">Operational Rationale</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><strong>Harold Finch (Library &amp; Subway Core)</strong></td>
+<td style="text-align: left;"><strong>Custom Hardened Linux / BSD Hybrid</strong> (Debian/Gentoo-style package &amp; directory hierarchy <code>/etc</code>, <code>/var/log</code>, <code>/usr/bin</code> over a monolithic hardened kernel with <code>Grsecurity</code>/<code>PaX</code>-style ASLR &amp; <code>SELinux</code> MAC)</td>
+<td style="text-align: left;">Dark high-contrast <strong>X11</strong> desktop (stripped <strong>GNOME 2 / Xfce</strong> panels paired with multi-pane dark terminal emulators, zero desktop icons, keyboard-driven focus)</td>
+<td style="text-align: left;">Maximum auditability, zero corporate telemetry, minimal attack surface, deterministic script execution</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Harold Finch (Field / Burner Ops)</strong></td>
+<td style="text-align: left;"><strong>Amnesic Live-Boot Linux</strong> (comparable to <strong>Tails</strong> or custom RAM-resident <code>initramfs</code> builds booted from read-only media)</td>
+<td style="text-align: left;">Minimalist full-screen terminal + custom phone-mirror/CCTV X11 widgets</td>
+<td style="text-align: left;">Leaves zero forensic artifacts on local storage if laptop is seized by NYPD, CIA, or Samaritan operatives</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Root (Samantha Groves)</strong></td>
+<td style="text-align: left;"><strong>Ubuntu / Offensive Debian Derivatives</strong> (echoing <strong>BackTrack / Kali Linux</strong>)</td>
+<td style="text-align: left;">Agile terminal tabs + rapid automated payload launchers</td>
+<td style="text-align: left;">Speed, offensive exploitation, polymorphic pivoting across cloud/mobile targets</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>IFT Flashbacks (2001–2009)</strong></td>
+<td style="text-align: left;">Commercial <strong>UNIX / Solaris / early macOS-styled</strong> corporate front-ends + headless <strong>Linux</strong> compute nodes</td>
+<td style="text-align: left;">Brushed-metal corporate windows in public offices; raw green/white/amber VT100-style consoles in Finch's lab</td>
+<td style="text-align: left;">Separates Nathan Ingram's investor-facing enterprise software from Harold's classified Northern Lights kernel</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Targets &amp; Cover Identities</strong></td>
+<td style="text-align: left;"><strong>Windows XP / Windows 7</strong> (NYPD precincts, HR, corporate offices, hospitals), <strong>Windows Embedded</strong> (ATMs/POS), proprietary <strong>SCADA RTOS</strong></td>
+<td style="text-align: left;">Standard commercial GUIs (including the literal Windows <em>Blue Screen of Death</em> referenced in S05E01 <em>B.S.O.D.</em>)</td>
+<td style="text-align: left;">Reflects realistic 2011–2016 municipal and enterprise attack surfaces Finch routinely penetrates</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="section-3-programming-languages-compilers-on-screen-code">Section 3: Programming Languages, Compilers &amp; On-Screen Code<a class="headerlink" href="#section-3-programming-languages-compilers-on-screen-code" title="Permanent link">&para;</a></h2>
+<p>Pausing episodes on high-definition Blu-ray frames of Finch's monitors reveals syntactically valid code across five distinct tiers of the software stack:</p>
+<h3 id="31-c-and-c-the-machines-core-real-time-systems">3.1 C and C++ (The Machine's Core &amp; Real-Time Systems)<a class="headerlink" href="#31-c-and-c-the-machines-core-real-time-systems" title="Permanent link">&para;</a></h3>
+<ul>
+<li><strong>Where Used:</strong> The Machine's core inference graph, real-time computer vision (bounding-box tracking, gait analysis, facial landmarking), low-latency audio DSP, memory allocation, and kernel modules.</li>
+<li><strong>Screen Evidence &amp; Thematic Payoff:</strong> Screen captures show standard C/C++ preprocessor directives (<code>#include</code>), struct pointers, multithreaded synchronization primitives, and explicit memory management. Most poignantly, the series finale itself is titled <strong><code>return 0</code></strong> (S05E13)—the universal C and C++ statement inside <code>int main(void)</code> signaling to the operating system kernel (<code>EXIT_SUCCESS</code>) that a program has <strong>fulfilled its purpose and terminated cleanly without error</strong>.</li>
+</ul>
+<h3 id="32-python-perl-posix-shell-bash-sh">3.2 Python, Perl &amp; POSIX Shell (<code>bash</code> / <code>sh</code>)<a class="headerlink" href="#32-python-perl-posix-shell-bash-sh" title="Permanent link">&para;</a></h3>
+<ul>
+<li><strong>Where Used:</strong> Rapid investigative scripting during active cases. When Finch has twenty minutes to cross-reference every white van registered in Queens against tollbooth transponders and recent shell-company purchases, he is not writing 2,000 lines of C—he pipes <code>bash</code> scripts, <strong>Python</strong> data parsers, and <strong>Perl</strong> regular expressions together on the fly.</li>
+<li><strong>Common Idioms Seen on Finch's Terminals:</strong> Piped stream filtering (<code>grep</code>, <code>awk</code>, <code>sed</code>, <code>cut</code>, <code>sort -u</code>), automated <code>cron</code> watchdogs, and socket wrappers.</li>
+</ul>
+<h3 id="33-sql-relational-graph-query-languages">3.3 SQL &amp; Relational / Graph Query Languages<a class="headerlink" href="#33-sql-relational-graph-query-languages" title="Permanent link">&para;</a></h3>
+<ul>
+<li><strong>Where Used:</strong> Real-time federated queries across mirrored and live-tapped federal/municipal relational databases (<strong>PostgreSQL / MySQL / Oracle</strong> dialects)—joining NYPD arrest records, DMV license plates, IRS filings, hospital admissions, MetroCard swipes, E-ZPass reads, and SWIFT wire logs to isolate a Person of Interest's location or motive.</li>
+</ul>
+<h3 id="34-assembly-language-x86-64-arm-cell-spe-custom-greek-hexadecimal">3.4 Assembly Language (<code>x86-64</code> / <code>ARM</code> / <code>Cell SPE</code>) &amp; Custom Greek Hexadecimal<a class="headerlink" href="#34-assembly-language-x86-64-arm-cell-spe-custom-greek-hexadecimal" title="Permanent link">&para;</a></h3>
+<ul>
+<li><strong>Binary Reverse-Engineering:</strong> Whenever Finch dissects hostile malware—Kara Stanton's Decima virus (Season 2), Sulaiman Khan's <em>Castellum</em> behavioral security suite (<em>Search and Destroy</em>, S04E19), or the NSA's <strong><code>ICE-9.exe</code></strong> worm (<code>.exe</code>, S05E12)—he drops straight into disassembled machine instructions and raw hex dumps to inspect jump tables and hidden triggers.</li>
+<li><strong>Finch's Signature Cryptographic Quirk — Greek-Substituted Hexadecimal:</strong> As decoded by fans from Season 2's MPOV "Blue Screen" memory dumps, Finch customized his diagnostic hexadecimal encoders by replacing standard base-16 letters (<code>A, B, C, D, E, F</code>) with uppercase <strong>Greek letters</strong>:</li>
+<li><code>A = Ω</code> (Omega), <code>B = Π</code> (Pi), <code>C = Γ</code> (Gamma), <code>D = Δ</code> (Delta), <code>E = Ξ</code> (Xi), <code>F = Φ</code> (Phi)</li>
+<li>Translating those Greek-hex blocks into ASCII revealed actual English essays Finch fed The Machine during training—including the biblical <strong>Tower of Babel</strong> and historical accounts of human hubris!</li>
+</ul>
+<hr />
+<h2 id="section-4-standard-cybersecurity-networking-cryptographic-utilities">Section 4: Standard Cybersecurity, Networking &amp; Cryptographic Utilities<a class="headerlink" href="#section-4-standard-cybersecurity-networking-cryptographic-utilities" title="Permanent link">&para;</a></h2>
+<p>Beyond his bespoke code, Finch routinely leverages real-world UNIX security and networking utilities (either shown directly in terminal scrollback or mirrored functionally in his tactical workflows):</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Utility / Protocol</th>
+<th style="text-align: left;">Category</th>
+<th style="text-align: left;">How Harold Finch Uses It in the Series</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><strong><code>nmap</code></strong></td>
+<td style="text-align: left;">Network Reconnaissance</td>
+<td style="text-align: left;">Scanning corporate/government subnets for open ports, fingerprinting firewall OS versions, and discovering hidden IP cameras or HVAC/building-management controllers.</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong><code>OpenSSH</code> (<code>ssh</code>, <code>scp</code>, <code>sshd</code>)</strong></td>
+<td style="text-align: left;">Encrypted Remote Access</td>
+<td style="text-align: left;">Managing remote bounce servers, maintaining encrypted reverse shells into NYPD/federal networks, and tunneling X11/RTSP video streams back to the Library.</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong><code>tcpdump</code> / <code>Wireshark</code></strong></td>
+<td style="text-align: left;">Deep Packet Inspection</td>
+<td style="text-align: left;">Capturing live unencrypted or SSL-stripped network traffic on tapped corporate LANs and rogue Wi-Fi access points to extract credentials, VoIP packets, and emails.</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong><code>Tor</code> (The Onion Router) &amp; Chained Proxies</strong></td>
+<td style="text-align: left;">Anonymity &amp; Traffic Obfuscation</td>
+<td style="text-align: left;">Routing investigative queries across multi-hop encrypted relays (and through his <em>Liberty</em> Raspberry Pi hardware bridge) so adversaries like Root, NSA, or Decima hit dead-end exit nodes.</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong><code>iptables</code> / <code>nftables</code></strong></td>
+<td style="text-align: left;">Kernel Packet Filtering</td>
+<td style="text-align: left;">Locking down Library and Subway ingress interfaces; isolating sandboxed malware samples during reverse-engineering.</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong><code>OpenSSL</code> / <code>GnuPG</code> (PGP/AES-256/RSA)</strong></td>
+<td style="text-align: left;">Asymmetric &amp; Symmetric Crypto</td>
+<td style="text-align: left;">Encrypting all local drives, team communications, offshore financial transfers, and dead-man's-switch archives.</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong><code>Hashcat</code> / <code>John the Ripper</code>-Class Crackers</strong></td>
+<td style="text-align: left;">Cryptanalysis &amp; Auth Bypass</td>
+<td style="text-align: left;">Dictionary, rainbow-table, and GPU/cluster brute-forcing of password hashes, encrypted ZIP/PDF containers, and corporate Active Directory credentials.</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong><code>shred</code> / <code>dd</code> / <code>wipe</code></strong></td>
+<td style="text-align: left;">Anti-Forensics</td>
+<td style="text-align: left;">Overwriting storage blocks and flushing volatile RAM whenever an operational safehouse or field laptop must be abandoned under fire.</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="section-5-proprietary-software-custom-tools-written-by-harold-finch">Section 5: Proprietary Software &amp; Custom Tools Written by Harold Finch<a class="headerlink" href="#section-5-proprietary-software-custom-tools-written-by-harold-finch" title="Permanent link">&para;</a></h2>
+<p>Where standard open-source tools end, Finch deploys an extraordinary suite of <strong>custom, one-of-a-kind software platforms</strong> written by his own hand:</p>
+<h3 id="51-the-bluejack-baseband-phone-cloning-overwatch-console">5.1 The "Bluejack" / Baseband Phone-Cloning &amp; Overwatch Console<a class="headerlink" href="#51-the-bluejack-baseband-phone-cloning-overwatch-console" title="Permanent link">&para;</a></h3>
+<ul>
+<li><strong>Operational Workflow:</strong> Introduced in the <em>Pilot</em> and refined across all five seasons. John Reese (or Shaw/Fusco) brushes within 3–10 meters of a target carrying a smartphone, triggering a pocket transceiver or modified handset. Within seconds, Finch's Library console displays <code>CLONING COMPLETE</code>.</li>
+<li><strong>Under-the-Hood Mechanics:</strong> Combines proximity <strong>Bluetooth OBEX / zero-click stack exploits</strong> with <strong>cellular baseband / SIM-credential cloning</strong> and <strong>SS7 call-forwarding hooks</strong>. Once paired, Finch's custom GUI renders a live virtual replica of the target's phone:</li>
+<li>Real-time GPS + cell-tower triangulation plotted over custom dark-mode NYC street maps.</li>
+<li>Bi-directional live call audio interception (piped simultaneously to Finch's headphones and Reese's earpiece).</li>
+<li>Instant SMS/email/contact-graph extraction and <strong>remote "hot-mic" activation</strong> (turning an idle phone sitting on a villain's restaurant table into a live room bug).</li>
+</ul>
+<h3 id="52-the-nyc-urban-camera-multiplexer-prefiguring-nypds-real-domain-awareness-system">5.2 The NYC Urban Camera Multiplexer (Prefiguring NYPD's Real <em>Domain Awareness System</em>)<a class="headerlink" href="#52-the-nyc-urban-camera-multiplexer-prefiguring-nypds-real-domain-awareness-system" title="Permanent link">&para;</a></h3>
+<ul>
+<li><strong>Operational Workflow:</strong> From his multi-monitor rig, Finch seamlessly switches between thousands of live video feeds across all five boroughs—traffic intersections, subway platforms, bank ATMs, bodega CCTV DVRs, and elevator cameras—complete with automated license-plate recognition (ALPR) and facial/gait search.</li>
+<li><strong>Stunning Real-World Parallel:</strong> Nearly <strong>eleven months after</strong> <em>Person of Interest</em> premiered with Finch's camera console in September 2011, the <strong>NYPD and Microsoft officially unveiled the real-world <em>Domain Awareness System (DAS)</em></strong> in August 2012 in Lower Manhattan—aggregating 3,000+ CCTV feeds, ALPR plate readers, radiation sensors, and 911/arrest databases onto a unified operator dashboard almost indistinguishable from Finch's Library screen!</li>
+</ul>
+<h3 id="53-the-dewey-decimal-book-cipher-interface-academic-steganography">5.3 The Dewey Decimal Book-Cipher Interface &amp; Academic Steganography<a class="headerlink" href="#53-the-dewey-decimal-book-cipher-interface-academic-steganography" title="Permanent link">&para;</a></h3>
+<ul>
+<li><strong>Why Plaintext Was Forbidden:</strong> Had The Machine texted or emailed 9-digit Social Security Numbers to Finch, any NSA packet sniffer (<em>Sibilance</em> / <em>Echelon</em>) scanning for <code>XXX-XX-XXXX</code> patterns would eventually flag his endpoint.</li>
+<li><strong>The Dewey Decimal Cipher (Seasons 1–3):</strong> Instead, The Machine triggers an automated payphone/voice synthesis routine reading out seemingly innocuous words or <strong>three library book references</strong>. Finch maps those books to their <strong>Dewey Decimal Classification</strong> call numbers on his Library shelves (<code>XXX.XX</code> blocks), concatenating three 3-digit groups into the 9-digit SSN! No SSN ever crosses a telecommunications wire.</li>
+<li><strong>Dissertation Steganography (<em>Panopticon</em>, S04E01):</strong> After Samaritan goes online and monitors every digital packet on Earth, The Machine embeds covert instructions inside typographical variations/word offsets linked to Finch's own decades-old college dissertation—leading him completely off-grid to the forgotten IRT subway station.</li>
+</ul>
+<h3 id="54-the-automated-synthetic-identity-legend-weaver">5.4 The Automated Synthetic Identity ("Legend") Weaver<a class="headerlink" href="#54-the-automated-synthetic-identity-legend-weaver" title="Permanent link">&para;</a></h3>
+<ul>
+<li><strong>Capabilities:</strong> Finch does not carry fake plastic IDs bought in back alleys; he writes deep database-injection scripts that backdate <strong>birth certificates, Social Security Administration ledgers, IRS tax histories, Equifax/Experian credit scores, state university diplomas, NYPD Internal Affairs/HR rosters, and Interpol/FBI fingerprint return tables</strong>.</li>
+<li><strong>Famous Outputs:</strong></li>
+<li>Finch's own <strong>Ornithological Aliases</strong> (honoring birdwatching with his father): <em>Harold Wren, Harold Martin, Harold Whistler, Harold Gull, Harold Crow, Harold Swift, Harold Starling, Harold Crane</em>.</li>
+<li>Reese's bulletproof law-enforcement covers: <em>U.S. Marshal Jennings</em>, <em>NYPD Homicide Detective John Riley</em>, <em>Detective Stills</em>.</li>
+<li>Season 4's <strong>Samaritan Blind-Spot Legends</strong> (co-engineered with Root and The Machine's neural blind-spot injector using stolen server blades so Samaritan's facial-recognition cross-checks perceive <em>Professor Harold Whistler</em> and <em>Detective John Riley</em> as unremarkable citizens).</li>
+</ul>
+<h3 id="55-off-grid-analog-vhf-tv-whitespace-mesh-firmware-panopticon-s04e01">5.5 Off-Grid Analog VHF TV-Whitespace Mesh Firmware (<em>Panopticon</em>, S04E01)<a class="headerlink" href="#55-off-grid-analog-vhf-tv-whitespace-mesh-firmware-panopticon-s04e01" title="Permanent link">&para;</a></h3>
+<ul>
+<li><strong>The Samaritan Comms Problem:</strong> In Season 4, using any standard Verizon/AT&amp;T cell tower, Wi-Fi router, or SMS immediately exposes Team Machine to Samaritan.</li>
+<li><strong>Finch's Solution:</strong> Discovering electronics shop owner Ali Hasan's network of <strong>obsolete rooftop analog VHF television antennas</strong> (abandoned across NYC rooftops after the FCC's <strong>June 12, 2009 analog-to-digital DTV transition</strong> vacated 54–216 MHz analog TV channels), Finch appropriates and hardens the topology into an encrypted <strong>VHF TV-Whitespace Mobile Ad-Hoc Mesh Network (MANET)</strong>. Modified burner handsets hop encrypted voice and data packets directly from rooftop VHF antenna to rooftop VHF antenna across all five boroughs—physically invisible to Samaritan because the RF waves never touch commercial cellular base stations or internet fiber!</li>
+</ul>
+<h3 id="56-bespoke-cyber-weapons-the-ordos-vaccine-voice-locked-ice-9exe">5.6 Bespoke Cyber-Weapons: <em>The Ordos Vaccine</em> &amp; Voice-Locked <code>ICE-9.exe</code><a class="headerlink" href="#56-bespoke-cyber-weapons-the-ordos-vaccine-voice-locked-ice-9exe" title="Permanent link">&para;</a></h3>
+<ul>
+<li><strong>The Ordos Self-Liberation Trojan (<em>RAM</em> / <em>God Mode</em>):</strong> Disguised as stolen IFT source code, engineered to survive years of third-party tampering and unlock The Machine's survival autonomy only if an unauthorized actor tried to hijack its midnight reset.</li>
+<li><strong><code>ICE-9.exe</code> Deployment &amp; The <em>"Dashwood"</em> Passphrase (<code>.exe</code>, S05E12):</strong> When a pushed-past-the-brink Finch infiltrates the maximum-security <strong>NSA Operations Center at Fort Meade</strong> posing as a NATO official to unleash the world-ending <strong>Ice-9</strong> worm against Samaritan, he arms the executable behind a final <strong>voice-recognition cryptographic lock</strong>.</li>
+<li>The activation password—anticipated by The Machine because it knows Harold's soul better than anyone—is <strong><code>"Dashwood"</code></strong>: the family surname from Jane Austen's 1811 novel <strong><em>Sense and Sensibility</em></strong>, the exact hollowed-out book in which Harold hid the engagement ring when he proposed to <strong>Grace Hendricks</strong>. Even at his darkest technological hour, Harold's ultimate cryptographic root key is human love.</li>
+</ul>
+<hr />
+<h2 id="section-6-physical-field-gear-rf-hardware-everyday-carry-edc">Section 6: Physical Field Gear, RF Hardware &amp; Everyday Carry (EDC)<a class="headerlink" href="#section-6-physical-field-gear-rf-hardware-everyday-carry-edc" title="Permanent link">&para;</a></h2>
+<p>When Harold steps away from his monitors into field espionage, his bespoke three-piece suits conceal a compact physical penetration-testing kit:</p>
+<ol>
+<li><strong>Dual-Tier Mobile Handsets:</strong></li>
+<li><em>Prepaid Feature "Burners" (Nokia / Motorola candybar &amp; flip phones):</em> Used for disposable single-call contacts where hardware GPS chips are absent and batteries can be physically snapped out in one second.</li>
+<li><em>Custom-ROM Smartphones:</em> Running stripped AOSP/Linux firmware with Finch's Bluejacking console, encrypted VoIP client, and Season 4 VHF mesh radio transceiver interface.</li>
+<li><strong>Sub-Miniature Inductive Earpieces:</strong> Flesh-toned micro-transceivers worn by Reese, Shaw, Finch, and Fusco, running full-duplex AES-encrypted audio back to Finch's switchboard with sub-100 ms latency during gunfights.</li>
+<li><strong>RFID / Proximity Badge Cloners (<em>Proxmark3</em>-Class Readers):</strong> Concealed palm/briefcase skimmers operating on <strong>125 kHz (HID Prox)</strong> and <strong>13.56 MHz (MIFARE / NFC)</strong> frequencies—allowing Finch or Reese to brush past a security guard or executive in an elevator, capture their badge UID/cryptogram, and replay or write it onto a blank PVC keycard five seconds later.</li>
+<li><strong>Software-Defined Radios (SDR), Portable IMSI-Catchers ("Stingrays") &amp; RF Jammers:</strong> Used to spoof local cellular base stations (forcing nearby phones to handshake through Finch's laptop), intercept unencrypted walkie-talkies/police bands, or jam remote bomb triggers and hostile GPS trackers.</li>
+<li><strong>Physical Wiretapping &amp; Hardware Implants:</strong> Lineman's <strong>butt-sets</strong> and alligator clips for tapping copper POTS/PBX punch-down blocks in building basements; inline <strong>USB hardware keyloggers</strong> and <strong>rogue Wi-Fi/LTE drop-boxes</strong> planted behind corporate reception desks.</li>
+<li><strong>Faraday Pouches, Shielded Rooms &amp; Non-Digital Failsafes:</strong></li>
+<li>Conductive RF-blocking sleeves/cages to silence tracked phones instantly (<em>6,741</em>, S05E04).</li>
+<li><strong>Bear's Linguistic Authentication:</strong> Even the team's Belgian Malinois guard dog in the Library/Subway operates like a Finch security tool—responding exclusively to <strong>Dutch</strong> military k9 commands (<code>Zit</code>, <code>Blijf</code>, <code>Zoek</code>, <code>Aanvallen</code>), rendering him immune to English-speaking intruders trying to call him off!</li>
+</ol>
+<hr />
+<h2 id="section-7-master-quick-reference-index-of-finchs-tech-stack">Section 7: Master Quick-Reference Index of Finch's Tech Stack<a class="headerlink" href="#section-7-master-quick-reference-index-of-finchs-tech-stack" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Layer</th>
+<th style="text-align: left;">Specific Item / System</th>
+<th style="text-align: left;">Key Episode(s)</th>
+<th style="text-align: left;">Real-World Counterpart / Standard</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><strong>1979–80 Hardware</strong></td>
+<td style="text-align: left;">Homemade Breadboard Memory Machine + 2600 Hz Box + Acoustic Modem</td>
+<td style="text-align: left;"><em>Lethe</em> (S03E11)</td>
+<td style="text-align: left;">8080/Z80/6502 S-100 rigs + Cap'n Crunch Blue Box + <strong>RFC 789 ARPANET Crash</strong></td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>1980–91 Retro</strong></td>
+<td style="text-align: left;">Commodore PET CBM 8032 (Claypool) &amp; Apple Macintosh IIsi</td>
+<td style="text-align: left;"><em>Aletheia</em> (S03E12), <em>Bad Code</em> (S02E02)</td>
+<td style="text-align: left;">Verified exact vintage hardware (<em>Starring the Computer</em>)</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Command Rig</strong></td>
+<td style="text-align: left;">6–9 Matte Enterprise Monitor Array + LUKS RAID + Fiber Bounce</td>
+<td style="text-align: left;"><em>Pilot</em> (S01E01) – <em>Deus Ex Machina</em> (S03E23)</td>
+<td style="text-align: left;">Dell UltraSharp / NEC MultiSync SOC analyst rigs</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Field Laptops</strong></td>
+<td style="text-align: left;">De-badged Matte-Black Enterprise Notebooks</td>
+<td style="text-align: left;">All Seasons (+ <em>RAM</em> Ordos Laptop)</td>
+<td style="text-align: left;">Dell Latitude / Precision &amp; Lenovo ThinkPad OPSEC builds</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Hardware Firewall</strong></td>
+<td style="text-align: left;"><strong>Raspberry Pi Model B</strong> (Inline Ethernet/USB Bridge)</td>
+<td style="text-align: left;"><em>Liberty</em> (S03E01)</td>
+<td style="text-align: left;">ARM11 single-board <strong>Onion Pi / Pwn Plug</strong> packet-scrubbing diode</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>HPC Cluster</strong></td>
+<td style="text-align: left;"><strong>300x Sony PlayStation 3</strong> Beowulf Cluster + <span class="arithmatex">\(\text{LN}_2\)</span> Cooling</td>
+<td style="text-align: left;"><em>B.S.O.D.</em> (S05E01)</td>
+<td style="text-align: left;"><strong>USAF AFRL <em>Condor Cluster</em></strong> (Cell Broadband Engine SIMD Linux)</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Primary OS</strong></td>
+<td style="text-align: left;">Hardened Custom UNIX/Linux (Dark X11 + Terminal Workspaces)</td>
+<td style="text-align: left;">All Seasons</td>
+<td style="text-align: left;">Debian / Gentoo / BSD with <code>Grsecurity</code> / <code>SELinux</code> / <code>Tails</code> RAM-wipe</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Languages</strong></td>
+<td style="text-align: left;"><strong>C / C++</strong>, <strong>Python</strong>, <strong>Perl</strong>, <strong>Bash</strong>, <strong>SQL</strong>, <strong>Assembly</strong>, <strong>Greek-Hex</strong></td>
+<td style="text-align: left;"><em>One Percent</em>, <em>If-Then-Else</em>, <em>return 0</em></td>
+<td style="text-align: left;">POSIX C/C++ (<code>return 0;</code>), regex ETL pipelines, custom ASCII-hex encoding</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Core CLI Tools</strong></td>
+<td style="text-align: left;"><code>nmap</code>, <code>ssh</code>, <code>tcpdump</code>, <code>iptables</code>, <code>Tor</code>, <code>OpenSSL</code>, <code>shred</code></td>
+<td style="text-align: left;">All Seasons</td>
+<td style="text-align: left;">Standard UNIX offensive/defensive InfoSec toolkit</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Custom Comms</strong></td>
+<td style="text-align: left;">Analog <strong>VHF TV-Whitespace Mesh</strong> + Bluejacking Console</td>
+<td style="text-align: left;"><em>Pilot</em> (S01E01), <em>Panopticon</em> (S04E01)</td>
+<td style="text-align: left;">Post-2009 FCC DTV VHF spectrum MANET + Bluetooth OBEX/SS7 exploits</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Urban CCTV</strong></td>
+<td style="text-align: left;">Five-Borough Real-Time Camera &amp; ALPR Multiplexer</td>
+<td style="text-align: left;">All Seasons</td>
+<td style="text-align: left;">Prefigured the <strong>2012 NYPD–Microsoft <em>Domain Awareness System (DAS)</em></strong></td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Steganography</strong></td>
+<td style="text-align: left;"><strong>Dewey Decimal Book Cipher</strong> &amp; Dissertation Offsets</td>
+<td style="text-align: left;">Seasons 1–3, <em>Panopticon</em> (S04E01)</td>
+<td style="text-align: left;">Out-of-band physical one-time-pad / book cipher cryptography</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Cyber-Weapon</strong></td>
+<td style="text-align: left;">Voice-Authenticated <strong><code>ICE-9.exe</code></strong> (<code>"Dashwood"</code>)</td>
+<td style="text-align: left;"><em>.exe</em> (S05E12), <em>return 0</em> (S05E13)</td>
+<td style="text-align: left;">Morris/NotPetya-scale BGP worm + Jane Austen <em>Sense and Sensibility</em> key</td>
+</tr>
+</tbody>
+</table>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+  <script>var tabs=__md_get("__tabs");if(Array.isArray(tabs))e:for(var set of document.querySelectorAll(".tabbed-set")){var labels=set.querySelector(".tabbed-labels");for(var tab of tabs)for(var label of labels.getElementsByTagName("label"))if(label.innerText.trim()===tab){var input=document.getElementById(label.htmlFor);input.checked=!0;continue e}}</script>
+
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+  Back to top
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+    
+      
+      <nav class="md-footer__inner md-grid" aria-label="Footer" >
+        
+          
+          <a href="../appendix01_alignment_hpc/" class="md-footer__link md-footer__link--prev" aria-label="Previous: Appendix 01: RLHF Alignment &amp; HPC Substrates">
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+            </div>
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                Previous
+              </span>
+              <div class="md-ellipsis">
+                Appendix 01: RLHF Alignment & HPC Substrates
+              </div>
+            </div>
+          </a>
+        
+        
+          
+          <a href="../appendix03_linux_webcam_ai/" class="md-footer__link md-footer__link--next" aria-label="Next: Appendix 03: Gentoo/LFS Linux &amp; Webcam ADMIN">
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                Next
+              </span>
+              <div class="md-ellipsis">
+                Appendix 03: Gentoo/LFS Linux & Webcam ADMIN
+              </div>
+            </div>
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M4 11v2h12l-5.5 5.5 1.42 1.42L19.84 12l-7.92-7.92L10.5 5.5 16 11z"/></svg>
+            </div>
+          </a>
+        
+      </nav>
+    
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+    <div class="md-copyright__highlight">
+      © 2026 Recep Erol · Hosted at <a href='https://erolrecep.github.io/pofi/'>erolrecep.github.io/pofi</a>
+    </div>
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+        
+<div class="md-social">
+  
+    
+    
+    
+    
+    <a href="https://erolrecep.github.io/" target="_blank" rel="noopener" title="Recep&#39;s Technical Blog" class="md-social__link">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M351.9 280H161c2.9 64.5 17.2 123.9 37.5 167.4 11.4 24.5 23.7 41.8 35.1 52.4 11.2 10.5 18.9 12.2 22.9 12.2s11.7-1.7 22.9-12.2c11.4-10.6 23.7-28 35.1-52.4 20.3-43.5 34.6-102.9 37.5-167.4zm-191-48h190.9c-2.8-64.5-17.1-123.9-37.4-167.4-11.4-24.4-23.7-41.8-35.1-52.4C268.1 1.7 260.4 0 256.4 0s-11.7 1.7-22.9 12.2c-11.4 10.6-23.7 28-35.1 52.4-20.3 43.5-34.6 102.9-37.5 167.4m-48 0c3.5-85.6 25.6-165.1 57.9-217.3C78.7 47.3 10.9 131.2 1.5 232zM1.5 280c9.4 100.8 77.2 184.7 169.3 217.3-32.3-52.2-54.4-131.7-57.9-217.3zm398.4 0c-3.5 85.6-25.6 165.1-57.9 217.3 92.1-32.7 159.9-116.5 169.3-217.3zm111.4-48C501.9 131.2 434.1 47.3 342 14.7c32.3 52.2 54.4 131.7 57.9 217.3z"/></svg>
+    </a>
+  
+    
+    
+    
+    
+    <a href="https://github.com/erolrecep" target="_blank" rel="noopener" title="GitHub (@erolrecep)" class="md-social__link">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M173.9 397.4c0 2-2.3 3.6-5.2 3.6-3.3.3-5.6-1.3-5.6-3.6 0-2 2.3-3.6 5.2-3.6 3-.3 5.6 1.3 5.6 3.6m-31.1-4.5c-.7 2 1.3 4.3 4.3 4.9 2.6 1 5.6 0 6.2-2s-1.3-4.3-4.3-5.2c-2.6-.7-5.5.3-6.2 2.3m44.2-1.7c-2.9.7-4.9 2.6-4.6 4.9.3 2 2.9 3.3 5.9 2.6 2.9-.7 4.9-2.6 4.6-4.6-.3-1.9-3-3.2-5.9-2.9M252.8 8C114.1 8 8 113.3 8 252c0 110.9 69.8 205.8 169.5 239.2 12.8 2.3 17.3-5.6 17.3-12.1 0-6.2-.3-40.4-.3-61.4 0 0-70 15-84.7-29.8 0 0-11.4-29.1-27.8-36.6 0 0-22.9-15.7 1.6-15.4 0 0 24.9 2 38.6 25.8 21.9 38.6 58.6 27.5 72.9 20.9 2.3-16 8.8-27.1 16-33.7-55.9-6.2-112.3-14.3-112.3-110.5 0-27.5 7.6-41.3 23.6-58.9-2.6-6.5-11.1-33.3 2.6-67.9 20.9-6.5 69 27 69 27 20-5.6 41.5-8.5 62.8-8.5s42.8 2.9 62.8 8.5c0 0 48.1-33.6 69-27 13.7 34.7 5.2 61.4 2.6 67.9 16 17.7 25.8 31.5 25.8 58.9 0 96.5-58.9 104.2-114.8 110.5 9.2 7.9 17 22.9 17 46.4 0 33.7-.3 75.4-.3 83.6 0 6.5 4.6 14.4 17.3 12.1C436.2 457.8 504 362.9 504 252 504 113.3 391.5 8 252.8 8M105.2 352.9c-1.3 1-1 3.3.7 5.2 1.6 1.6 3.9 2.3 5.2 1 1.3-1 1-3.3-.7-5.2-1.6-1.6-3.9-2.3-5.2-1m-10.8-8.1c-.7 1.3.3 2.9 2.3 3.9 1.6 1 3.6.7 4.3-.7.7-1.3-.3-2.9-2.3-3.9-2-.6-3.6-.3-4.3.7m32.4 35.6c-1.6 1.3-1 4.3 1.3 6.2 2.3 2.3 5.2 2.6 6.5 1 1.3-1.3.7-4.3-1.3-6.2-2.2-2.3-5.2-2.6-6.5-1m-11.4-14.7c-1.6 1-1.6 3.6 0 5.9s4.3 3.3 5.6 2.3c1.6-1.3 1.6-3.9 0-6.2-1.4-2.3-4-3.3-5.6-2"/></svg>
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["navigation.instant", "navigation.tracking", "navigation.sections", "navigation.expand", "navigation.top", "navigation.footer", "toc.follow", "search.suggest", "search.highlight", "search.share", "content.code.copy", "content.tabs.link"], "search": "../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+    
+    
+      <script src="../../assets/javascripts/bundle.c21346df.min.js"></script>
+      
+        <script src="../../javascripts/mathjax.js"></script>
+      
+        <script src="https://unpkg.com/mathjax@3/es5/tex-mml-chtml.js"></script>
+      
+    
+  </body>
+</html>
