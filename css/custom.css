@@ -150,7 +150,7 @@ div.content b {
 }
 
 div.content em,
-div.content i {
+div.content i:not([class*="fa-"]) {
   color: #09090b !important;
   font-weight: 500 !important;
   background-color: #fcfcfc;
@@ -290,22 +290,62 @@ pre:focus {
    About Me Profile Page (/aboutme/) — Tier 2 Layout (WCAG AAA)
    ========================================================================== */
 
-.aboutme-page {
-  margin-top: 0.75rem;
+div.content .aboutme-page {
+  margin-top: 0.25rem;
 }
 
-.aboutme-page p,
-.aboutme-page li,
-.aboutme-page em,
-.aboutme-page strong {
+div.content .aboutme-page p,
+div.content .aboutme-page li,
+div.content .aboutme-page em,
+div.content .aboutme-page strong {
   background-color: transparent !important;
+}
+
+div.content .aboutme-page i[class*="fa-"] {
+  background-color: transparent !important;
+  color: inherit !important;
+}
+
+div.content .aboutme-page i.fas,
+div.content .aboutme-page i.fa-solid {
+  font-weight: 900 !important;
+}
+
+div.content .aboutme-page i.far,
+div.content .aboutme-page i.fa-regular,
+div.content .aboutme-page i.fab,
+div.content .aboutme-page i.fa-brands {
+  font-weight: 400 !important;
+}
+
+.am-topnav {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.45rem 1.15rem;
+  margin-bottom: 1.1rem;
+  padding-bottom: 0.7rem;
+  border-bottom: 1px solid #e2e8f0;
+  font-size: 0.92rem;
+}
+
+div.content .aboutme-page .am-topnav a {
+  color: #475569 !important;
+  text-decoration: none !important;
+  font-weight: 600;
+}
+
+div.content .aboutme-page .am-topnav a:hover,
+div.content .aboutme-page .am-topnav a:focus {
+  color: #991b1b !important;
+  text-decoration: underline !important;
 }
 
 .am-hero {
   display: flex;
   align-items: center;
   gap: 1.5rem;
-  padding: 1.5rem;
+  padding: 1.4rem 1.5rem;
   background: #f8fafc;
   border: 1px solid #cbd5e1;
   border-radius: 14px;
@@ -317,6 +357,7 @@ pre:focus {
   height: 128px;
   border-radius: 50%;
   object-fit: cover;
+  object-position: center 25%;
   border: 3px solid #ffffff;
   box-shadow: 0 4px 14px rgba(15, 23, 42, 0.12);
   flex-shrink: 0;
@@ -334,9 +375,9 @@ pre:focus {
   color: #09090b !important;
 }
 
-.am-role {
-  margin: 0 0 0.75rem 0 !important;
-  font-size: 1.05rem !important;
+div.content .aboutme-page p.am-role {
+  margin: 0 0 0.7rem 0 !important;
+  font-size: 1.02rem !important;
   font-weight: 500 !important;
   color: #334155 !important;
 }
@@ -344,41 +385,50 @@ pre:focus {
 .am-badges {
   display: flex;
   flex-wrap: wrap;
-  gap: 0.45rem;
-  margin-bottom: 0.9rem;
+  gap: 0.4rem;
+  margin-bottom: 0.85rem;
 }
 
 .am-badge {
   display: inline-flex;
   align-items: center;
-  gap: 0.35rem;
-  padding: 0.25rem 0.65rem;
-  font-size: 0.82rem;
+  gap: 0.32rem;
+  padding: 0.2rem 0.52rem;
+  font-size: 0.76rem;
   font-weight: 600;
+  line-height: 1.3;
   color: #1e3a8a;
   background: #eff6ff;
   border: 1px solid #bfdbfe;
   border-radius: 999px;
+  white-space: nowrap;
+}
+
+div.content .aboutme-page .am-badge i {
+  color: #1e3a8a !important;
+  font-size: 0.74rem;
 }
 
 .am-actions {
   display: flex;
   flex-wrap: wrap;
-  gap: 0.5rem;
+  gap: 0.45rem;
 }
 
 div.content .aboutme-page a.am-btn {
   display: inline-flex;
   align-items: center;
-  gap: 0.4rem;
-  padding: 0.4rem 0.85rem;
-  font-size: 0.86rem;
+  gap: 0.38rem;
+  padding: 0.36rem 0.74rem;
+  font-size: 0.83rem;
   font-weight: 600;
+  line-height: 1.35;
   color: #0f172a !important;
   background: #ffffff;
   border: 1px solid #cbd5e1;
   border-radius: 8px;
   text-decoration: none !important;
+  white-space: nowrap;
   transition: border-color 0.15s ease, background-color 0.15s ease, transform 0.15s ease;
 }
 
@@ -394,6 +444,10 @@ div.content .aboutme-page a.am-btn:focus {
 div.content .aboutme-page a.am-btn-primary {
   background: #0f172a;
   border-color: #0f172a;
+  color: #ffffff !important;
+}
+
+div.content .aboutme-page a.am-btn-primary i {
   color: #ffffff !important;
 }
 
@@ -444,8 +498,8 @@ div.content .aboutme-page a.am-btn-primary:focus {
   margin-bottom: 0.45rem;
 }
 
-.am-card-title i {
-  color: #1e40af;
+div.content .aboutme-page .am-card-title i {
+  color: #1e40af !important;
 }
 
 .am-card p {
@@ -465,15 +519,21 @@ div.content .aboutme-page a.am-btn-primary:focus {
   line-height: 1.6;
 }
 
-.am-quote {
-  border-left: 4px solid #0284c7;
-  padding: 0.35rem 1rem;
-  margin: 0.5rem 0 1rem 0;
-  background: #f1f5f9 !important;
-  border-radius: 0 6px 6px 0;
+div.content .aboutme-page .am-highlight strong,
+div.content .aboutme-page .am-highlight em {
+  color: #1e3a8a !important;
 }
 
-.am-muted {
+div.content .aboutme-page p.am-quote {
+  border-left: 4px solid #0284c7;
+  padding: 0.7rem 1.1rem;
+  margin: 0.5rem 0 1.15rem 0;
+  background-color: #f1f5f9 !important;
+  border-radius: 0 8px 8px 0;
+  color: #0f172a !important;
+}
+
+div.content .aboutme-page p.am-muted {
   color: #475569 !important;
   font-size: 0.95rem !important;
   margin-bottom: 0.85rem !important;
@@ -542,6 +602,10 @@ div.content .aboutme-page a.am-btn-primary:focus {
   cursor: pointer;
 }
 
+div.content .aboutme-page button.am-copy-btn i {
+  color: #ffffff !important;
+}
+
 .am-copy-btn:hover,
 .am-copy-btn:focus {
   background: #1e293b;
@@ -595,9 +659,9 @@ div.content .aboutme-page a.am-connect-card:focus {
   text-decoration: none !important;
 }
 
-.am-connect-card i {
+div.content .aboutme-page a.am-connect-card i {
   font-size: 1.35rem;
-  color: #0f172a;
+  color: #0f172a !important;
   width: 24px;
   text-align: center;
 }
