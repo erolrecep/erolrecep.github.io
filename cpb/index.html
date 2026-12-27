@@ -1,0 +1,456 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>C Project Builder (CPB) v2.0 — RCRE-Powered ISO C23 Scaffolding</title>
+  <meta name="description" content="ISO C23 project scaffolding and unified build-system generator powered by RCRE v2.7.0. 12 compile-checked templates, hybrid vendored/system profiles, ASan/UBSan testing, and a 9-gate CI matrix.">
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header class="navbar">
+    <a href="#top" class="nav-brand">
+      <span class="brand-badge">cpb</span>
+      <span>C Project Builder</span>
+    </a>
+    <nav>
+      <ul class="nav-links">
+        <li><a href="#top" class="active">Overview</a></li>
+        <li><a href="#builder">Command Builder</a></li>
+        <li><a href="#templates">Templates</a></li>
+        <li><a href="#quickstart">Quick Start</a></li>
+        <li><a href="#reference">CLI Reference</a></li>
+        <li><a href="#architecture">Architecture</a></li>
+        <li><a href="/projects/">&larr; Projects</a></li>
+        <li><a href="https://github.com/erolrecep/c-project-builder" class="btn-cta">GitHub ↗</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main id="top">
+    <!-- Hero -->
+    <section class="hero">
+      <div class="hero-pill">v2.0.0 &middot; ISO C23 + RCRE v2.7.0 &middot; 12 Templates &middot; 9-Gate E2E</div>
+      <h1 class="hero-title">
+        Zero-Dependency C23 Projects.<br>
+        <span class="hero-gradient">Scaffolded in Milliseconds.</span>
+      </h1>
+      <p class="hero-subtitle">
+        <strong>C Project Builder (CPB) v2.0</strong> is an ISO C23 project generator and unified build-system engine powered by <strong><a href="https://github.com/erolrecep/rcre">RCRE</a></strong>. Generate ready-to-compile projects for Data Science, Image Processing, Computer Vision, NLP, and HPC—alongside classic OpenMP, MPI, SDL2/SDL3, and CUDA starters—with ASan/UBSan testing wired out of the box.
+      </p>
+      <div class="hero-actions">
+        <a href="#builder" class="btn btn-primary">Launch Command Builder &rarr;</a>
+        <a href="#templates" class="btn btn-secondary">Browse 12 Templates</a>
+        <a href="https://github.com/erolrecep/c-project-builder" class="btn btn-secondary">View Source on GitHub</a>
+      </div>
+    </section>
+
+    <!-- KPI Strip -->
+    <section class="container" style="padding-bottom: 1.5rem;">
+      <div class="grid-4">
+        <div class="card stat-card">
+          <div class="stat-value">12</div>
+          <div class="stat-label">Compile-Checked Templates</div>
+          <div class="stat-sub">6 RCRE Zero-Dep + 6 Classic C / GPU</div>
+        </div>
+        <div class="card stat-card">
+          <div class="stat-value">&lt;0.1s</div>
+          <div class="stat-label">Incremental Rebuilds</div>
+          <div class="stat-sub">Isolated <code>src/rcre_impl.c</code> TU</div>
+        </div>
+        <div class="card stat-card">
+          <div class="stat-value">4 Profiles</div>
+          <div class="stat-label">Tailored RCRE Headers</div>
+          <div class="stat-sub">568K core &middot; 987K cv &middot; 1.1M ds &middot; 2.6M full</div>
+        </div>
+        <div class="card stat-card">
+          <div class="stat-value">9 Gates</div>
+          <div class="stat-label">ASan + UBSan E2E Matrix</div>
+          <div class="stat-sub">Ubuntu (clang/gcc) &amp; macOS (clang)</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Interactive Command Builder -->
+    <section id="builder" class="section container">
+      <div class="section-header">
+        <h2>Interactive <code>cpb create</code> Command Builder</h2>
+        <p>Combine any templates, choose vendored vs. system RCRE delivery, pick your test runner, and preview the exact command, resolved header profile, and generated directory layout.</p>
+      </div>
+      <div class="builder-grid">
+        <div class="card">
+          <label class="field-label" for="builder-name">Project Name</label>
+          <input id="builder-name" type="text" class="text-input" value="MyAnalytics" autocomplete="off" spellcheck="false">
+
+          <span class="field-label">Templates (multi-select)</span>
+          <div class="chip-group">
+            <button type="button" class="chip" data-tpl="rcre">rcre</button>
+            <button type="button" class="chip active" data-tpl="data-science">data-science</button>
+            <button type="button" class="chip" data-tpl="image-processing">image-processing</button>
+            <button type="button" class="chip" data-tpl="computer-vision">computer-vision</button>
+            <button type="button" class="chip" data-tpl="nlp">nlp</button>
+            <button type="button" class="chip" data-tpl="hpc">hpc</button>
+            <button type="button" class="chip chip-cyan" data-tpl="basic">basic</button>
+            <button type="button" class="chip chip-cyan" data-tpl="openmp">openmp</button>
+            <button type="button" class="chip chip-cyan" data-tpl="mpi">mpi</button>
+            <button type="button" class="chip chip-cyan" data-tpl="sdl2">sdl2</button>
+            <button type="button" class="chip chip-cyan" data-tpl="sdl3">sdl3</button>
+            <button type="button" class="chip chip-cyan" data-tpl="cuda">cuda</button>
+          </div>
+
+          <span class="field-label">RCRE Delivery Mode</span>
+          <div class="chip-group">
+            <button type="button" class="chip active" data-rcre="vendored">--rcre=vendored</button>
+            <button type="button" class="chip" data-rcre="system">--rcre=system</button>
+          </div>
+
+          <span class="field-label">Unit Test Framework</span>
+          <div class="chip-group">
+            <button type="button" class="chip active" data-test="rcre">--test=rcre (default)</button>
+            <button type="button" class="chip" data-test="unity">--test=unity</button>
+          </div>
+
+          <span class="field-label">C Standard</span>
+          <div class="chip-group">
+            <button type="button" class="chip active" data-std="c23">--std=c23</button>
+            <button type="button" class="chip" data-std="c99">--std=c99</button>
+          </div>
+
+          <div id="builder-note" class="builder-note"></div>
+        </div>
+
+        <div class="card">
+          <div class="builder-output-head">
+            <span class="field-label" style="margin:0;">Generated Command</span>
+          </div>
+          <pre><code id="builder-cmd">cpb create MyAnalytics --template=data-science</code></pre>
+          <div id="builder-badges" class="profile-summary"></div>
+
+          <span class="field-label" style="margin-top:1.25rem;">Generated Project Layout</span>
+          <pre class="tree-pre"><code id="builder-tree"></code></pre>
+        </div>
+      </div>
+    </section>
+
+    <!-- 12-Template Catalog -->
+    <section id="templates" class="section container">
+      <div class="section-header">
+        <h2>12-Template Catalog</h2>
+        <p>Every template mirrors <code>src/registry.c</code> and ships with compile-checked starter code, a clean <code>Makefile</code>, and <code>.cpb.ini</code> manifest tracking.</p>
+      </div>
+
+      <div class="toolbar">
+        <div class="filter-pills">
+          <button type="button" class="pill-btn active" data-filter="all">All (12)</button>
+          <button type="button" class="pill-btn" data-filter="rcre">RCRE Zero-Dep (6)</button>
+          <button type="button" class="pill-btn" data-filter="classic">Classic C &amp; GPU (6)</button>
+        </div>
+        <input id="template-search" type="search" class="text-input search-input" placeholder="Search templates, codecs, PCA..." aria-label="Search templates">
+      </div>
+
+      <div id="template-grid" class="grid-3">
+        <!-- RCRE Zero-Dep (6) -->
+        <article class="card tpl-card" data-category="rcre">
+          <div class="badge-row">
+            <span class="badge badge-indigo">core &middot; 568K</span>
+            <span class="badge">C23</span>
+          </div>
+          <h3>rcre</h3>
+          <p>RCRE Core C23 engine starter featuring <code>RCRE_Arena</code>, 8D strided <code>RCRE_Tensor</code>, SIMD HAL dispatch, and <code>rcre_str.h</code> safe slices.</p>
+          <pre><code>cpb create MyRcreApp --template=rcre</code></pre>
+        </article>
+
+        <article class="card tpl-card" data-category="rcre">
+          <div class="badge-row">
+            <span class="badge badge-emerald">ds &middot; 1.1M</span>
+            <span class="badge">zero-dep</span>
+          </div>
+          <h3>data-science</h3>
+          <p>PCG64 RNG, SIMD CSV ingestion, columnar <code>RCRE_DataFrame</code>, Welford descriptive stats, Pearson correlation, PCA, and terminal ANSI heatmaps/histograms/boxplots.</p>
+          <pre><code>cpb create MyAnalytics --template=data-science</code></pre>
+        </article>
+
+        <article class="card tpl-card" data-category="rcre">
+          <div class="badge-row">
+            <span class="badge badge-cyan">cv &middot; 987K</span>
+            <span class="badge">zero-dep</span>
+          </div>
+          <h3>image-processing</h3>
+          <p>Built-in PNG/JPEG/BMP/PPM codecs, SIMD Rec.601 grayscale, bilinear resizing, Gaussian blur, and Sobel edge detection with zero <code>stb_image</code> or SDL deps.</p>
+          <pre><code>cpb create ImgLab --template=image-processing</code></pre>
+        </article>
+
+        <article class="card tpl-card" data-category="rcre">
+          <div class="badge-row">
+            <span class="badge badge-cyan">cv &middot; 987K</span>
+            <span class="badge">zero-dep</span>
+          </div>
+          <h3>computer-vision</h3>
+          <p>FAST-9/ORB &amp; Harris corner keypoints, spatial convolutions, homography, and annotated PNG output with zero external vision libraries.</p>
+          <pre><code>cpb create VisionLab --template=computer-vision</code></pre>
+        </article>
+
+        <article class="card tpl-card" data-category="rcre">
+          <div class="badge-row">
+            <span class="badge badge-violet">full &middot; 2.6M</span>
+            <span class="badge">zero-malloc</span>
+          </div>
+          <h3>nlp</h3>
+          <p>Zero-malloc BM25 inverted index search, TF-IDF CSR matrices, Aho&ndash;Corasick multi-pattern scanning, and Myers64 approximate matching.</p>
+          <pre><code>cpb create SearchApp --template=nlp</code></pre>
+        </article>
+
+        <article class="card tpl-card" data-category="rcre">
+          <div class="badge-row">
+            <span class="badge badge-violet">full &middot; 2.6M</span>
+            <span class="badge">parallel</span>
+          </div>
+          <h3>hpc</h3>
+          <p><code>RCRE_ThreadPool</code>, MPI loopback/real shim, GPU CPU/CUDA/Metal bridge, FFT/Krylov solvers, and F64 SIMD HAL kernels.</p>
+          <pre><code>cpb create ComputeApp --template=hpc</code></pre>
+        </article>
+
+        <!-- Classic C & GPU (6) -->
+        <article class="card tpl-card" data-category="classic">
+          <div class="badge-row">
+            <span class="badge">none</span>
+            <span class="badge badge-amber">C23 / C99</span>
+          </div>
+          <h3>basic</h3>
+          <p>Minimal ISO C23 (or <code>--std=c99</code>) project with clean <code>Makefile</code>, modular layout, and ASan/UBSan unit testing.</p>
+          <pre><code>cpb create LegacyApp --template=basic --std=c99</code></pre>
+        </article>
+
+        <article class="card tpl-card" data-category="classic">
+          <div class="badge-row">
+            <span class="badge">none</span>
+            <span class="badge badge-amber">OpenMP</span>
+          </div>
+          <h3>openmp</h3>
+          <p>Classic shared-memory parallel C starter with automatic compiler probe for OpenMP flags (<code>-fopenmp</code> / Homebrew <code>libomp</code>).</p>
+          <pre><code>cpb create OmpApp --template=openmp</code></pre>
+        </article>
+
+        <article class="card tpl-card" data-category="classic">
+          <div class="badge-row">
+            <span class="badge">none</span>
+            <span class="badge badge-amber">MPI</span>
+          </div>
+          <h3>mpi</h3>
+          <p>Classic distributed-memory C starter targeting <code>mpicc</code> and <code>mpirun</code> for multi-rank cluster programs.</p>
+          <pre><code>cpb create MpiApp --template=mpi</code></pre>
+        </article>
+
+        <article class="card tpl-card" data-category="classic">
+          <div class="badge-row">
+            <span class="badge">none</span>
+            <span class="badge badge-rose">Graphics</span>
+          </div>
+          <h3>sdl2</h3>
+          <p>SDL2 interactive graphics and rendering starter wired through <code>pkg-config</code> toolchain probing.</p>
+          <pre><code>cpb create GameApp --template=sdl2</code></pre>
+        </article>
+
+        <article class="card tpl-card" data-category="classic">
+          <div class="badge-row">
+            <span class="badge">none</span>
+            <span class="badge badge-rose">Graphics</span>
+          </div>
+          <h3>sdl3</h3>
+          <p>SDL3 next-generation graphics starter configured cleanly via <code>pkg-config sdl3</code>.</p>
+          <pre><code>cpb create RenderApp --template=sdl3</code></pre>
+        </article>
+
+        <article class="card tpl-card" data-category="classic">
+          <div class="badge-row">
+            <span class="badge">none</span>
+            <span class="badge badge-amber">nvcc</span>
+          </div>
+          <h3>cuda</h3>
+          <p>NVIDIA CUDA GPU kernel template generating <code>src/main.cu</code> and <code>nvcc</code> build/test rules.</p>
+          <pre><code>cpb create CudaApp --template=cuda</code></pre>
+        </article>
+      </div>
+    </section>
+
+    <!-- Quick Start -->
+    <section id="quickstart" class="section container">
+      <div class="section-header">
+        <h2>Quick Start &amp; Day-2 Workflows</h2>
+        <p>Build CPB once, scaffold clean zero-dependency C23 projects, and extend them safely without losing template flags.</p>
+      </div>
+
+      <div class="grid-2">
+        <div class="card">
+          <div class="badge-row"><span class="badge badge-indigo">Step 1</span><span class="badge">Build &amp; Install</span></div>
+          <h3>Compile CPB &amp; Verify</h3>
+          <pre><code>git clone https://github.com/erolrecep/c-project-builder.git
+cd c-project-builder
+make                 # Builds build/cpb (ISO C23)
+make test            # ASan/UBSan unit tests + 9-gate E2E
+make install-user    # Installs to ~/.local/bin (no sudo)</code></pre>
+        </div>
+
+        <div class="card">
+          <div class="badge-row"><span class="badge badge-emerald">Step 2</span><span class="badge">Scaffold</span></div>
+          <h3>Create Single or Hybrid Projects</h3>
+          <pre><code># Zero-dependency Data Science (rcre_ds.h, 1.1M)
+cpb create MyAnalytics --template=data-science
+cd MyAnalytics &amp;&amp; make run &amp;&amp; make test
+
+# Multi-template DS + Image Processing (promotes to rcre.h)
+cpb create HybridLab --template=data-science,image-processing</code></pre>
+        </div>
+
+        <div class="card">
+          <div class="badge-row"><span class="badge badge-cyan">Step 3</span><span class="badge">Extend</span></div>
+          <h3>Manifest-Preserving Day-2 Edits</h3>
+          <pre><code>cd MyAnalytics
+cpb add library feature_eng
+cpb add test-file test_feature_eng --for=feature_eng
+cpb update makefile  # Preserves .cpb.ini templates &amp; flags
+make test            # Every test binary under ASan + UBSan
+cpb run              # Delegates cleanly to 'make run'</code></pre>
+        </div>
+
+        <div class="card">
+          <div class="badge-row"><span class="badge badge-violet">Step 4</span><span class="badge">Hybrid Mode</span></div>
+          <h3>Link System <code>librcre</code> &amp; Sync Profiles</h3>
+          <pre><code># Link prebuilt librcre.a (zero vendored header copy)
+cpb config set rcre_prefix /path/to/apps/rcre
+cpb create FastLink --template=rcre --rcre=system
+
+# Inside monorepo: refresh core/cv/ds/full + RCRE_VERSION
+make sync-rcre-verify</code></pre>
+        </div>
+      </div>
+    </section>
+
+    <!-- CLI Reference -->
+    <section id="reference" class="section container">
+      <div class="section-header">
+        <h2>CLI Reference &amp; Configuration</h2>
+        <p>Complete reference of subcommands, creation flags, and persistent INI configuration keys.</p>
+      </div>
+
+      <h3 style="font-size:1.1rem; margin-bottom:0.25rem;">Commands</h3>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr><th>Command</th><th>Description</th></tr>
+          </thead>
+          <tbody>
+            <tr><td><code>cpb create &lt;name&gt; [options]</code></td><td>Create a new C/C23/CUDA project directory with <code>Makefile</code>, <code>.cpb.ini</code>, and test harness.</td></tr>
+            <tr><td><code>cpb add library &lt;name&gt;</code></td><td>Add a library module (<code>include/&lt;name&gt;.h</code> + <code>src/&lt;name&gt;.c</code>) to an existing project.</td></tr>
+            <tr><td><code>cpb add test-file &lt;name&gt; [opts]</code></td><td>Add a unit test executable (<code>--for=&lt;lib&gt;</code>, <code>--test=rcre|unity</code>).</td></tr>
+            <tr><td><code>cpb update makefile</code></td><td>Regenerate <code>Makefile</code> while preserving templates, RCRE mode/profile, test framework, and C standard from <code>.cpb.ini</code>.</td></tr>
+            <tr><td><code>cpb run</code></td><td>Build and execute the current project (delegates cleanly to <code>make run</code>).</td></tr>
+            <tr><td><code>cpb clean</code></td><td>Clean build artifacts (delegates cleanly to <code>make clean</code>).</td></tr>
+            <tr><td><code>cpb templates</code></td><td>List all 12 available templates and their minimum RCRE header profiles.</td></tr>
+            <tr><td><code>cpb config &lt;subcommand&gt;</code></td><td>Manage global settings (<code>show</code>, <code>init</code>, <code>set</code>, <code>get</code>, <code>path</code>, <code>log</code>).</td></tr>
+            <tr><td><code>cpb version</code> / <code>--version</code></td><td>Print CPB version and dual-license identifier.</td></tr>
+            <tr><td><code>cpb help</code> / <code>--help</code> / <code>-h</code></td><td>Show usage summary, options, and quick examples.</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="grid-2" style="margin-top: 1.5rem;">
+        <div>
+          <h3 style="font-size:1.1rem; margin-bottom:0.25rem;"><code>cpb create</code> Options</h3>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr><th>Flag</th><th>Values &amp; Behavior</th></tr>
+              </thead>
+              <tbody>
+                <tr><td><code>--template=</code></td><td>Comma-separated list of templates (alias: <code>--templates=</code>).</td></tr>
+                <tr><td><code>--rcre=</code></td><td><code>vendored</code> (default) copies tailored header + <code>src/rcre_impl.c</code>; <code>system</code> links <code>librcre</code> via <code>pkg-config</code> / <code>RCRE_HOME</code>.</td></tr>
+                <tr><td><code>--profile=</code></td><td>Override RCRE single-header profile: <code>core</code>, <code>cv</code>, <code>ds</code>, or <code>full</code>.</td></tr>
+                <tr><td><code>--test=</code></td><td><code>rcre</code> (default header-only tolerance macros) or <code>unity</code> (per-file binaries under <code>build/tests/</code>).</td></tr>
+                <tr><td><code>--std=</code></td><td><code>c23</code> (default) or <code>c99</code> (allowed for non-RCRE templates).</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <div>
+          <h3 style="font-size:1.1rem; margin-bottom:0.25rem;"><code>cpb config</code> Keys</h3>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr><th>Key</th><th>Purpose</th></tr>
+              </thead>
+              <tbody>
+                <tr><td><code>default_rcre_mode</code></td><td>Set default delivery mode (<code>vendored</code> or <code>system</code>).</td></tr>
+                <tr><td><code>default_test_fw</code></td><td>Set default test framework (<code>rcre</code> or <code>unity</code>).</td></tr>
+                <tr><td><code>rcre_prefix</code></td><td>Path to an installed or monorepo RCRE prefix for <code>--rcre=system</code>.</td></tr>
+                <tr><td><code>skip_validation</code></td><td>Skip toolchain probes (<code>true</code> / <code>false</code>) when desired.</td></tr>
+                <tr><td><code>verbose_output</code></td><td>Enable detailed diagnostic logging during scaffolding.</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Architecture & CI -->
+    <section id="architecture" class="section container">
+      <div class="section-header">
+        <h2>Architecture, Safety &amp; Automated Sync</h2>
+        <p>CPB itself dogfoods RCRE C23 internals—hardened against unsafe C string APIs, shell injection, and header drift.</p>
+      </div>
+
+      <div class="grid-2">
+        <div class="card">
+          <h3>Hardened ISO C23 Internals</h3>
+          <ul class="feature-list">
+            <li><strong><code>RCRE_BAN_UNSAFE_CSTR</code>:</strong> Compile-time poisoning of <code>strcpy</code>, <code>strncpy</code>, <code>strcat</code>, <code>sprintf</code>, and <code>strtok</code> across all CPB sources.</li>
+            <li><strong>RCRE Memory &amp; Strings:</strong> Runs on <code>RCRE_Arena</code> and <code>rcre_str.h</code> (<code>RCRE_Slice</code>, <code>RCRE_StrBuf</code>, <code>RCRE_StrBuilder</code>, <code>RCRE_SplitIter</code>).</li>
+            <li><strong>Zero-<code>system()</code> Probes:</strong> POSIX <code>mkdir -p</code>, <code>stat</code>, <code>opendir</code>, and <code>fork</code>/<code>execvp</code> + <code>mkstemp</code> toolchain checks.</li>
+            <li><strong>Isolated <code>src/rcre_impl.c</code>:</strong> Compiles <code>#define RCRE_IMPLEMENTATION</code> once so edits to <code>src/main.c</code> rebuild in under 0.1 s.</li>
+            <li><strong>Deterministic <code>RCRE_VERSION</code>:</strong> Tracks exact RCRE version (<code>2.7.0</code>) and commit hash (<code>0a556c38347e</code>) with no noisy timestamps.</li>
+          </ul>
+        </div>
+
+        <div class="card">
+          <h3>Automated CI &amp; RCRE Sync</h3>
+          <ul class="feature-list">
+            <li><strong><code>ci.yml</code> Matrix:</strong> Runs <code>make clean all test</code> on Ubuntu (<code>clang</code>, <code>gcc</code>) and macOS (<code>clang</code>) on every push and PR.</li>
+            <li><strong><code>sync-rcre.yml</code>:</strong> Checks out latest <code>erolrecep/rcre</code>, refreshes all 4 headers, tests <code>--rcre=system</code> against <code>librcre.a</code>, and pushes only when all checks pass.</li>
+            <li><strong>Zero-Secret Cadence:</strong> Runs every 6 hours via <code>cron</code>, immediately on <code>repository_dispatch</code> (<code>rcre-updated</code>), or manually via <code>workflow_dispatch</code>.</li>
+            <li><strong>Smart Makefile Prerequisites:</strong> Tracks <code>assets/rcre/rcre_core.h</code> and <code>test_framework.h</code> so header syncs trigger automatic rebuilds.</li>
+          </ul>
+        </div>
+      </div>
+
+      <h3 style="font-size:1.1rem; margin-top: 2rem;">9-Gate End-to-End Verification Matrix (<code>tests/run_e2e.sh</code>)</h3>
+      <div class="gate-grid">
+        <div class="gate-item"><div class="gate-num">GATE 01</div>Fresh <code>HOME</code> smoke, config roundtrip &amp; zero mkdir spam</div>
+        <div class="gate-item"><div class="gate-num">GATE 02</div>Negative validation checks on invalid flags &amp; names</div>
+        <div class="gate-item"><div class="gate-num">GATE 03</div>Classic C99 + Unity multi-file tests + <code>update makefile</code> + <code>cpb run</code></div>
+        <div class="gate-item"><div class="gate-num">GATE 04</div>RCRE Core (<code>vendored</code>, default RCRE <code>test_framework.h</code>)</div>
+        <div class="gate-item"><div class="gate-num">GATE 05</div>Data Science (<code>profile=ds</code>) + <code>add library</code> preserves flags</div>
+        <div class="gate-item"><div class="gate-num">GATE 06</div>Image Processing (<code>vendored</code>, <code>profile=cv</code>)</div>
+        <div class="gate-item"><div class="gate-num">GATE 07</div>Computer Vision (<code>vendored</code>, <code>profile=cv</code>)</div>
+        <div class="gate-item"><div class="gate-num">GATE 08</div>NLP + HPC (<code>profile=full</code>) &amp; multi-template DS + IP</div>
+        <div class="gate-item"><div class="gate-num">GATE 09</div>System RCRE linking mode (<code>--rcre=system</code> + <code>librcre.a</code>)</div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-inner">
+      <div>C Project Builder (CPB) v2.0.0 &middot; Powered by RCRE v2.7.0 &middot; AGPL-3.0 / Commercial License</div>
+      <div class="footer-links">
+        <a href="/projects/">All Projects</a>
+        <a href="https://erolrecep.github.io/gnew-parallel/">GNew Parallel</a>
+        <a href="/rcre-docs/">RCRE Docs</a>
+        <a href="https://github.com/erolrecep/c-project-builder">GitHub ↗</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/app.js"></script>
+</body>
+</html>

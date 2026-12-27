@@ -110,6 +110,19 @@ A topology-, SIMD-I/O-, and accelerator-aware modernization of GNU Parallel writ
 </ul>
 <br>
 <ul>
+<li><strong><a href="https://erolrecep.github.io/cpb/">C Project Builder (CPB) v2.0</a></strong> <em>(December 2026)</em><br>
+An ISO C23 project scaffolding and unified build-system generator powered by <strong><a href="https://github.com/erolrecep/rcre">RCRE v2.7.0</a></strong>. Generates zero-external-dependency C23 projects across 12 compile-checked templates—including <strong>Data Science</strong> (SIMD CSV, <code>RCRE_DataFrame</code>, Welford/PCA, ANSI charts), <strong>Image Processing &amp; Computer Vision</strong> (built-in PNG/BMP/PPM codecs, Rec.601 grayscale, Gaussian, Sobel, FAST-9/ORB), <strong>NLP</strong> (BM25, TF-IDF, Aho–Corasick), and <strong>HPC</strong> (<code>RCRE_ThreadPool</code>, MPI shim, GPU bridge), alongside classic <code>basic</code>, <code>openmp</code>, <code>mpi</code>, <code>sdl2</code>, <code>sdl3</code>, and <code>cuda</code> starters. Supports hybrid <code>--rcre=vendored</code> (tailored <code>568K–2.6M</code> single-header profiles + isolated <code>src/rcre_impl.c</code> for <code>&lt;0.1s</code> incremental rebuilds) and <code>--rcre=system</code> linking, per-file ASan/UBSan test binaries (<code>--test=rcre</code> default or <code>--test=unity</code>), <code>.cpb.ini</code> manifest-preserving <code>cpb update makefile</code>, compile-time <code>RCRE_BAN_UNSAFE_CSTR</code> safety, zero-<code>system()</code> POSIX probes, and a 9-gate automated CI + RCRE sync pipeline.
+<ul>
+<li>🌐 <strong><a href="https://erolrecep.github.io/cpb/">Project Home, Command Builder &amp; Documentation</a></strong></li>
+<li>🧩 <strong><a href="https://erolrecep.github.io/cpb/#builder">Interactive <code>cpb create</code> Command Builder</a></strong></li>
+<li>📦 <strong><a href="https://erolrecep.github.io/cpb/#templates">12-Template Catalog (RCRE &amp; Classic C/GPU)</a></strong></li>
+<li>📖 <strong><a href="https://erolrecep.github.io/cpb/#reference">CLI Reference &amp; Configuration</a></strong></li>
+<li>💻 <strong><a href="https://github.com/erolrecep/c-project-builder">GitHub Repository</a></strong></li>
+</ul>
+</li>
+</ul>
+<br>
+<ul>
 <li><strong><a href="https://github.com/erolrecep/best_practices_for_hpc">Best Practices for Using HPC: Scaling Up to Cluster-Native Workflows</a></strong> <em>(November 2026)</em><br>
 Comprehensive workshop curriculum, interactive slide deck, and practical guides presented at the Rice University Center for Research Computing (CRC) Research Computing Day. Designed to bridge the gap between running code on personal laptops and scaling compute jobs across large-scale supercomputing clusters. Covers login node etiquette, memory over-allocation traps, multi-core CPU and GPU resource sizing, high-speed shared file systems (Lustre/NFS), Slurm batch script templates, job monitoring with <code>seff</code>, and reproducible cluster-native workflows.
 <ul>
