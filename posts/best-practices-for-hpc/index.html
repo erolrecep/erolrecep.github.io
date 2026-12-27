@@ -16,7 +16,7 @@
               Recep&#39;s Technical Blog - Best Practices for Using HPC: Scaling Up to Cluster-Native Workflows 
         </title>
 
-        <meta name="generator" content="Hugo 0.172.2">
+        <meta name="generator" content="Hugo 0.173.0">
 
         
         <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/styles/default.min.css">
@@ -617,7 +617,7 @@
 <p>For exploratory data analysis, interactive debugging, or running IDEs:</p>
 <ol>
 <li><strong>Interactive Slurm Allocations</strong>: Request an interactive shell directly on a compute node:
-<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>salloc --cpus-per-task<span style="color:#f92672">=</span><span style="color:#ae81ff">4</span> --mem<span style="color:#f92672">=</span>16G --time<span style="color:#f92672">=</span>02:00:00
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;tab-size:4;-webkit-text-size-adjust:none"><code class="language-bash" data-lang="bash"><span style="display:flex"><span>salloc --cpus-per-task<span style="color:#f92672">=</span><span style="color:#ae81ff">4</span> --mem<span style="color:#f92672">=</span>16G --time<span style="color:#f92672">=</span>02:00:00
 </span></span></code></pre></div></li>
 <li><strong>OpenOnDemand (OOD)</strong>: Use the web-based OpenOnDemand portal to launch dedicated, containerized JupyterLab or MATLAB instances backed by real compute node allocations.</li>
 <li><strong>Production Runs</strong>: Submit non-interactive batch scripts using <code>sbatch</code>.</li>
@@ -641,9 +641,9 @@
      • Preserves timestamps (-a)             • End-to-end SHA256 checksums
      • Filters cache files (--exclude)       • Background detached execution
 </code></pre><p>For incremental synchronization of code, configuration files, or preprocessed datasets:</p>
-<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span><span style="color:#75715e"># Robust rsync with resume capability and timestamp preservation</span>
-</span></span><span style="display:flex;"><span>rsync -avzP --exclude <span style="color:#e6db74">&#39;*.tmp&#39;</span> --exclude <span style="color:#e6db74">&#39;__pycache__&#39;</span> <span style="color:#ae81ff">\
-</span></span></span><span style="display:flex;"><span>  ./project_data/ re51@range.rice.edu:/scratch/re51/data/
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;tab-size:4;-webkit-text-size-adjust:none"><code class="language-bash" data-lang="bash"><span style="display:flex"><span><span style="color:#75715e"># Robust rsync with resume capability and timestamp preservation</span>
+</span></span><span style="display:flex"><span>rsync -avzP --exclude <span style="color:#e6db74">&#39;*.tmp&#39;</span> --exclude <span style="color:#e6db74">&#39;__pycache__&#39;</span> <span style="color:#ae81ff">\
+</span></span></span><span style="display:flex"><span>  ./project_data/ re51@range.rice.edu:/scratch/re51/data/
 </span></span></code></pre></div><p>For multi-terabyte dataset ingest, <strong>Globus Transfer</strong> is essential: it leverages high-speed Science DMZ network switches, handles connection dropouts automatically, and performs background checksum verification without requiring your local terminal to stay connected.</p>
 <hr>
 <h3 id="understanding-hpc-storage-tiers">Understanding HPC Storage Tiers</h3>
@@ -700,16 +700,16 @@
 <li><strong>Native Filesystem Mounts</strong>: Directly mount <code>/scratch</code> and <code>/home</code> without copying data.</li>
 </ul>
 <h3 id="slurm-execution-example">Slurm Execution Example:</h3>
-<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span><span style="color:#75715e">#!/bin/bash
-</span></span></span><span style="display:flex;"><span><span style="color:#75715e">#SBATCH --job-name=container_train</span>
-</span></span><span style="display:flex;"><span><span style="color:#75715e">#SBATCH --gres=gpu:1</span>
-</span></span><span style="display:flex;"><span><span style="color:#75715e">#SBATCH --time=12:00:00</span>
-</span></span><span style="display:flex;"><span>
-</span></span><span style="display:flex;"><span><span style="color:#75715e"># Execute PyTorch workload inside Apptainer</span>
-</span></span><span style="display:flex;"><span>apptainer exec --nv <span style="color:#ae81ff">\
-</span></span></span><span style="display:flex;"><span>  --bind /scratch/re51:/scratch <span style="color:#ae81ff">\
-</span></span></span><span style="display:flex;"><span>  /scratch/re51/containers/pytorch_2.4.sif <span style="color:#ae81ff">\
-</span></span></span><span style="display:flex;"><span>  python3 /scratch/re51/code/train.py --data-dir /scratch/re51/dataset
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;tab-size:4;-webkit-text-size-adjust:none"><code class="language-bash" data-lang="bash"><span style="display:flex"><span><span style="color:#75715e">#!/bin/bash
+</span></span></span><span style="display:flex"><span><span style="color:#75715e">#SBATCH --job-name=container_train</span>
+</span></span><span style="display:flex"><span><span style="color:#75715e">#SBATCH --gres=gpu:1</span>
+</span></span><span style="display:flex"><span><span style="color:#75715e">#SBATCH --time=12:00:00</span>
+</span></span><span style="display:flex"><span>
+</span></span><span style="display:flex"><span><span style="color:#75715e"># Execute PyTorch workload inside Apptainer</span>
+</span></span><span style="display:flex"><span>apptainer exec --nv <span style="color:#ae81ff">\
+</span></span></span><span style="display:flex"><span>  --bind /scratch/re51:/scratch <span style="color:#ae81ff">\
+</span></span></span><span style="display:flex"><span>  /scratch/re51/containers/pytorch_2.4.sif <span style="color:#ae81ff">\
+</span></span></span><span style="display:flex"><span>  python3 /scratch/re51/code/train.py --data-dir /scratch/re51/dataset
 </span></span></code></pre></div><p>Pairing your container with a root <code>Makefile</code> ensures that running <code>make train</code> executes the identical recipe regardless of whether it is tested on your local workstation or submitted on RANGE.</p>
 <hr>
 <h2 id="5-slurm-resource-sizing-the-three-costly-traps">5. Slurm Resource Sizing: The Three Costly Traps</h2>
@@ -729,46 +729,46 @@ Actual Utilization: Script peaks at 12.4 GB. 115.6 GB RAM is wasted.
 Slurm Scheduler: &#34;A 16 GB fragment is available on node range-cn042 right now.&#34;
 Result: Job starts within 3 minutes. Memory efficiency reaches 85%.
 </code></pre><h4 id="code-comparison">Code Comparison:</h4>
-<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span><span style="color:#75715e"># ❌ BAD: over_allocation_bad_example.sh</span>
-</span></span><span style="display:flex;"><span><span style="color:#75715e">#!/bin/bash</span>
-</span></span><span style="display:flex;"><span><span style="color:#75715e">#SBATCH --job-name=mem_hog</span>
-</span></span><span style="display:flex;"><span><span style="color:#75715e">#SBATCH --mem=128G </span>
-</span></span><span style="display:flex;"><span><span style="color:#75715e"># Job stays pending in queue for days for resources it doesn&#39;t need.</span>
-</span></span><span style="display:flex;"><span>python data_process.py
-</span></span><span style="display:flex;"><span>
-</span></span><span style="display:flex;"><span><span style="color:#75715e"># ✅ GOOD: enough_amount_allocation.sh</span>
-</span></span><span style="display:flex;"><span><span style="color:#75715e">#!/bin/bash</span>
-</span></span><span style="display:flex;"><span><span style="color:#75715e">#SBATCH --job-name=mem_smart</span>
-</span></span><span style="display:flex;"><span><span style="color:#75715e">#SBATCH --mem=16G </span>
-</span></span><span style="display:flex;"><span><span style="color:#75715e"># Starts quickly; validated using `seff` from a preliminary test run.</span>
-</span></span><span style="display:flex;"><span>python data_process.py
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;tab-size:4;-webkit-text-size-adjust:none"><code class="language-bash" data-lang="bash"><span style="display:flex"><span><span style="color:#75715e"># ❌ BAD: over_allocation_bad_example.sh</span>
+</span></span><span style="display:flex"><span><span style="color:#75715e">#!/bin/bash</span>
+</span></span><span style="display:flex"><span><span style="color:#75715e">#SBATCH --job-name=mem_hog</span>
+</span></span><span style="display:flex"><span><span style="color:#75715e">#SBATCH --mem=128G </span>
+</span></span><span style="display:flex"><span><span style="color:#75715e"># Job stays pending in queue for days for resources it doesn&#39;t need.</span>
+</span></span><span style="display:flex"><span>python data_process.py
+</span></span><span style="display:flex"><span>
+</span></span><span style="display:flex"><span><span style="color:#75715e"># ✅ GOOD: enough_amount_allocation.sh</span>
+</span></span><span style="display:flex"><span><span style="color:#75715e">#!/bin/bash</span>
+</span></span><span style="display:flex"><span><span style="color:#75715e">#SBATCH --job-name=mem_smart</span>
+</span></span><span style="display:flex"><span><span style="color:#75715e">#SBATCH --mem=16G </span>
+</span></span><span style="display:flex"><span><span style="color:#75715e"># Starts quickly; validated using `seff` from a preliminary test run.</span>
+</span></span><span style="display:flex"><span>python data_process.py
 </span></span></code></pre></div><hr>
 <h3 id="anti-pattern-2-the-sequential-execution-loop-trap">Anti-Pattern 2: The Sequential Execution Loop Trap</h3>
 <p>Another common pitfall is submitting a single job script requesting a multi-core node (e.g., 64 CPU cores), inside of which a single-threaded Python script runs 100 simulations sequentially in a <code>for</code> loop.</p>
-<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span><span style="color:#75715e"># ❌ BAD: single_core_job_full_allocate.sh</span>
-</span></span><span style="display:flex;"><span><span style="color:#75715e">#!/bin/bash</span>
-</span></span><span style="display:flex;"><span><span style="color:#75715e">#SBATCH --job-name=bad_seq</span>
-</span></span><span style="display:flex;"><span><span style="color:#75715e">#SBATCH --nodes=1</span>
-</span></span><span style="display:flex;"><span><span style="color:#75715e">#SBATCH --ntasks=64</span>
-</span></span><span style="display:flex;"><span><span style="color:#75715e">#SBATCH --time=48:00:00</span>
-</span></span><span style="display:flex;"><span>
-</span></span><span style="display:flex;"><span><span style="color:#75715e"># Wastes 63 CPU cores if the Python script is single-threaded!</span>
-</span></span><span style="display:flex;"><span>python my_single_thread_script.py param1
-</span></span><span style="display:flex;"><span>python my_single_thread_script.py param2
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;tab-size:4;-webkit-text-size-adjust:none"><code class="language-bash" data-lang="bash"><span style="display:flex"><span><span style="color:#75715e"># ❌ BAD: single_core_job_full_allocate.sh</span>
+</span></span><span style="display:flex"><span><span style="color:#75715e">#!/bin/bash</span>
+</span></span><span style="display:flex"><span><span style="color:#75715e">#SBATCH --job-name=bad_seq</span>
+</span></span><span style="display:flex"><span><span style="color:#75715e">#SBATCH --nodes=1</span>
+</span></span><span style="display:flex"><span><span style="color:#75715e">#SBATCH --ntasks=64</span>
+</span></span><span style="display:flex"><span><span style="color:#75715e">#SBATCH --time=48:00:00</span>
+</span></span><span style="display:flex"><span>
+</span></span><span style="display:flex"><span><span style="color:#75715e"># Wastes 63 CPU cores if the Python script is single-threaded!</span>
+</span></span><span style="display:flex"><span>python my_single_thread_script.py param1
+</span></span><span style="display:flex"><span>python my_single_thread_script.py param2
 </span></span></code></pre></div><p>In this scenario, you occupy 64 cores for 48 hours, but 63 cores sit at 0% utilization.</p>
 <h4 id="the-cluster-native-solution-slurm-job-arrays">The Cluster-Native Solution: Slurm Job Arrays</h4>
 <p>Slurm Job Arrays allow you to submit hundreds of independent parameter tasks under a single job ID, orchestrating true concurrent execution:</p>
-<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span><span style="color:#75715e"># ✅ GOOD: single_core_job_slurm_jobarray.sh</span>
-</span></span><span style="display:flex;"><span><span style="color:#75715e">#!/bin/bash</span>
-</span></span><span style="display:flex;"><span><span style="color:#75715e">#SBATCH --job-name=good_array</span>
-</span></span><span style="display:flex;"><span><span style="color:#75715e">#SBATCH --array=1-100%10</span>
-</span></span><span style="display:flex;"><span><span style="color:#75715e">#SBATCH --cpus-per-task=1</span>
-</span></span><span style="display:flex;"><span><span style="color:#75715e">#SBATCH --mem=4G</span>
-</span></span><span style="display:flex;"><span><span style="color:#75715e">#SBATCH --time=02:00:00</span>
-</span></span><span style="display:flex;"><span>
-</span></span><span style="display:flex;"><span><span style="color:#75715e"># Runs 100 tasks concurrently (maximum 10 running at any single moment)</span>
-</span></span><span style="display:flex;"><span>echo <span style="color:#e6db74">&#34;Executing task index: </span>$SLURM_ARRAY_TASK_ID<span style="color:#e6db74">&#34;</span>
-</span></span><span style="display:flex;"><span>python my_single_thread_script.py --run-id <span style="color:#e6db74">&#34;</span>$SLURM_ARRAY_TASK_ID<span style="color:#e6db74">&#34;</span>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;tab-size:4;-webkit-text-size-adjust:none"><code class="language-bash" data-lang="bash"><span style="display:flex"><span><span style="color:#75715e"># ✅ GOOD: single_core_job_slurm_jobarray.sh</span>
+</span></span><span style="display:flex"><span><span style="color:#75715e">#!/bin/bash</span>
+</span></span><span style="display:flex"><span><span style="color:#75715e">#SBATCH --job-name=good_array</span>
+</span></span><span style="display:flex"><span><span style="color:#75715e">#SBATCH --array=1-100%10</span>
+</span></span><span style="display:flex"><span><span style="color:#75715e">#SBATCH --cpus-per-task=1</span>
+</span></span><span style="display:flex"><span><span style="color:#75715e">#SBATCH --mem=4G</span>
+</span></span><span style="display:flex"><span><span style="color:#75715e">#SBATCH --time=02:00:00</span>
+</span></span><span style="display:flex"><span>
+</span></span><span style="display:flex"><span><span style="color:#75715e"># Runs 100 tasks concurrently (maximum 10 running at any single moment)</span>
+</span></span><span style="display:flex"><span>echo <span style="color:#e6db74">&#34;Executing task index: </span>$SLURM_ARRAY_TASK_ID<span style="color:#e6db74">&#34;</span>
+</span></span><span style="display:flex"><span>python my_single_thread_script.py --run-id <span style="color:#e6db74">&#34;</span>$SLURM_ARRAY_TASK_ID<span style="color:#e6db74">&#34;</span>
 </span></span></code></pre></div><ul>
 <li>Each task requests only <strong>1 CPU core and 4 GB of RAM</strong>, allowing Slurm to scatter tasks across available node gaps immediately.</li>
 <li>The <code>%10</code> throttle prevents overwhelming filesystems while providing a <strong>10x wall-clock speedup</strong> over sequential execution.</li>
@@ -777,43 +777,43 @@ Result: Job starts within 3 minutes. Memory efficiency reaches 85%.
 <h3 id="anti-pattern-3-the-multi-gpu-hoarding-trap">Anti-Pattern 3: The Multi-GPU Hoarding Trap</h3>
 <p>Modern GPU accelerators (such as NVIDIA H100 and H200) represent substantial capital investments and are in high demand across research institutions.</p>
 <p>A frequent error is requesting 4 GPUs (<code>--gres=gpu:4</code>) in the Slurm header for a script that is written for a single CUDA device:</p>
-<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-python" data-lang="python"><span style="display:flex;"><span><span style="color:#75715e"># train_model.py</span>
-</span></span><span style="display:flex;"><span>device <span style="color:#f92672">=</span> torch<span style="color:#f92672">.</span>device(<span style="color:#e6db74">&#34;cuda:0&#34;</span> <span style="color:#66d9ef">if</span> torch<span style="color:#f92672">.</span>cuda<span style="color:#f92672">.</span>is_available() <span style="color:#66d9ef">else</span> <span style="color:#e6db74">&#34;cpu&#34;</span>)
-</span></span><span style="display:flex;"><span>model<span style="color:#f92672">.</span>to(device)  <span style="color:#75715e"># Only utilizes GPU 0!</span>
-</span></span></code></pre></div><div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span><span style="color:#75715e"># ❌ BAD: wasting_gpu_resource.sh</span>
-</span></span><span style="display:flex;"><span><span style="color:#75715e">#!/bin/bash</span>
-</span></span><span style="display:flex;"><span><span style="color:#75715e">#SBATCH --job-name=gpu_waste</span>
-</span></span><span style="display:flex;"><span><span style="color:#75715e">#SBATCH --gres=gpu:4</span>
-</span></span><span style="display:flex;"><span><span style="color:#75715e">#SBATCH --time=24:00:00</span>
-</span></span><span style="display:flex;"><span>
-</span></span><span style="display:flex;"><span><span style="color:#75715e"># Locks 4 GPUs, but the Python script only sends tensors to cuda:0.</span>
-</span></span><span style="display:flex;"><span><span style="color:#75715e"># 3 H100 GPUs sit at 0% load while other researchers wait in queue.</span>
-</span></span><span style="display:flex;"><span>python train_model.py
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;tab-size:4;-webkit-text-size-adjust:none"><code class="language-python" data-lang="python"><span style="display:flex"><span><span style="color:#75715e"># train_model.py</span>
+</span></span><span style="display:flex"><span>device <span style="color:#f92672">=</span> torch<span style="color:#f92672">.</span>device(<span style="color:#e6db74">&#34;cuda:0&#34;</span> <span style="color:#66d9ef">if</span> torch<span style="color:#f92672">.</span>cuda<span style="color:#f92672">.</span>is_available() <span style="color:#66d9ef">else</span> <span style="color:#e6db74">&#34;cpu&#34;</span>)
+</span></span><span style="display:flex"><span>model<span style="color:#f92672">.</span>to(device)  <span style="color:#75715e"># Only utilizes GPU 0!</span>
+</span></span></code></pre></div><div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;tab-size:4;-webkit-text-size-adjust:none"><code class="language-bash" data-lang="bash"><span style="display:flex"><span><span style="color:#75715e"># ❌ BAD: wasting_gpu_resource.sh</span>
+</span></span><span style="display:flex"><span><span style="color:#75715e">#!/bin/bash</span>
+</span></span><span style="display:flex"><span><span style="color:#75715e">#SBATCH --job-name=gpu_waste</span>
+</span></span><span style="display:flex"><span><span style="color:#75715e">#SBATCH --gres=gpu:4</span>
+</span></span><span style="display:flex"><span><span style="color:#75715e">#SBATCH --time=24:00:00</span>
+</span></span><span style="display:flex"><span>
+</span></span><span style="display:flex"><span><span style="color:#75715e"># Locks 4 GPUs, but the Python script only sends tensors to cuda:0.</span>
+</span></span><span style="display:flex"><span><span style="color:#75715e"># 3 H100 GPUs sit at 0% load while other researchers wait in queue.</span>
+</span></span><span style="display:flex"><span>python train_model.py
 </span></span></code></pre></div><h4 id="the-cluster-native-solution-1">The Cluster-Native Solution:</h4>
 <p>If your script is not explicitly engineered with <code>torch.distributed.run</code> and <code>DistributedDataParallel</code> (DDP), request exactly <strong>1 GPU</strong>:</p>
-<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span><span style="color:#75715e"># ✅ GOOD: correct_gpu_reseource_allocation.sh</span>
-</span></span><span style="display:flex;"><span><span style="color:#75715e">#!/bin/bash</span>
-</span></span><span style="display:flex;"><span><span style="color:#75715e">#SBATCH --job-name=gpu_optimized</span>
-</span></span><span style="display:flex;"><span><span style="color:#75715e">#SBATCH --gres=gpu:1</span>
-</span></span><span style="display:flex;"><span><span style="color:#75715e">#SBATCH --time=24:00:00</span>
-</span></span><span style="display:flex;"><span>
-</span></span><span style="display:flex;"><span><span style="color:#75715e"># High-priority scheduling, 100% GPU saturation</span>
-</span></span><span style="display:flex;"><span>apptainer exec --nv my_pytorch.sif python train_model.py
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;tab-size:4;-webkit-text-size-adjust:none"><code class="language-bash" data-lang="bash"><span style="display:flex"><span><span style="color:#75715e"># ✅ GOOD: correct_gpu_reseource_allocation.sh</span>
+</span></span><span style="display:flex"><span><span style="color:#75715e">#!/bin/bash</span>
+</span></span><span style="display:flex"><span><span style="color:#75715e">#SBATCH --job-name=gpu_optimized</span>
+</span></span><span style="display:flex"><span><span style="color:#75715e">#SBATCH --gres=gpu:1</span>
+</span></span><span style="display:flex"><span><span style="color:#75715e">#SBATCH --time=24:00:00</span>
+</span></span><span style="display:flex"><span>
+</span></span><span style="display:flex"><span><span style="color:#75715e"># High-priority scheduling, 100% GPU saturation</span>
+</span></span><span style="display:flex"><span>apptainer exec --nv my_pytorch.sif python train_model.py
 </span></span></code></pre></div><hr>
 <h2 id="6-observability--profiling-know-your-hardware-utilization">6. Observability &amp; Profiling: Know Your Hardware Utilization</h2>
 <p>You cannot optimize what you do not measure. Slurm and modern Linux environments provide built-in telemetry tools to audit job performance.</p>
 <h3 id="post-mortem-auditing-with-seff">Post-Mortem Auditing with <code>seff</code></h3>
 <p>After any Slurm batch job terminates, run <code>seff &lt;jobid&gt;</code> to view a concise summary of CPU and memory efficiency:</p>
-<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-text" data-lang="text"><span style="display:flex;"><span>$ seff 4819201
-</span></span><span style="display:flex;"><span>Job ID: 4819201
-</span></span><span style="display:flex;"><span>Cluster: range
-</span></span><span style="display:flex;"><span>State: COMPLETED (exit code 0)
-</span></span><span style="display:flex;"><span>Nodes: 1
-</span></span><span style="display:flex;"><span>Cores: 8
-</span></span><span style="display:flex;"><span>CPU Utilized: 02:45:12
-</span></span><span style="display:flex;"><span>CPU Efficiency: 89.2% of 03:05:12 core-walltime
-</span></span><span style="display:flex;"><span>Memory Utilized: 14.21 GB
-</span></span><span style="display:flex;"><span>Memory Efficiency: 88.8% of 16.00 GB
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;tab-size:4;-webkit-text-size-adjust:none"><code class="language-text" data-lang="text"><span style="display:flex"><span>$ seff 4819201
+</span></span><span style="display:flex"><span>Job ID: 4819201
+</span></span><span style="display:flex"><span>Cluster: range
+</span></span><span style="display:flex"><span>State: COMPLETED (exit code 0)
+</span></span><span style="display:flex"><span>Nodes: 1
+</span></span><span style="display:flex"><span>Cores: 8
+</span></span><span style="display:flex"><span>CPU Utilized: 02:45:12
+</span></span><span style="display:flex"><span>CPU Efficiency: 89.2% of 03:05:12 core-walltime
+</span></span><span style="display:flex"><span>Memory Utilized: 14.21 GB
+</span></span><span style="display:flex"><span>Memory Efficiency: 88.8% of 16.00 GB
 </span></span></code></pre></div><blockquote>
 <p>🎯 <strong>Rule of Thumb</strong>: If your <strong>Memory Efficiency is below 30%</strong>, reduce <code>--mem</code> in your next submission. If <strong>CPU Efficiency is low</strong>, verify your multi-threading flags (e.g., <code>OMP_NUM_THREADS</code> or PyTorch <code>num_workers</code>).</p>
 </blockquote>
@@ -828,25 +828,25 @@ Result: Job starts within 3 minutes. Memory efficiency reaches 85%.
 <hr>
 <h2 id="7-project-hygiene-structuring-run-directories--slurm-logs">7. Project Hygiene: Structuring Run Directories &amp; Slurm Logs</h2>
 <p>Avoid dumping standard output and error logs into your root home directory. Adopt a structured directory blueprint:</p>
-<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-text" data-lang="text"><span style="display:flex;"><span>my_scientific_project/
-</span></span><span style="display:flex;"><span>├── Makefile                   # Automated workflow entry points
-</span></span><span style="display:flex;"><span>├── requirements.txt           # Python dependency lockfile
-</span></span><span style="display:flex;"><span>├── container.sif              # Apptainer container image
-</span></span><span style="display:flex;"><span>├── src/                       # Application source code
-</span></span><span style="display:flex;"><span>├── sbatch/                    # Parameterized Slurm submission scripts
-</span></span><span style="display:flex;"><span>│   ├── 01_preprocess.slurm
-</span></span><span style="display:flex;"><span>│   └── 02_train_array.slurm
-</span></span><span style="display:flex;"><span>└── results/                   # Log outputs organized by Job ID
-</span></span><span style="display:flex;"><span>    ├── train_array_48210_1.out
-</span></span><span style="display:flex;"><span>    └── train_array_48210_1.err
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;tab-size:4;-webkit-text-size-adjust:none"><code class="language-text" data-lang="text"><span style="display:flex"><span>my_scientific_project/
+</span></span><span style="display:flex"><span>├── Makefile                   # Automated workflow entry points
+</span></span><span style="display:flex"><span>├── requirements.txt           # Python dependency lockfile
+</span></span><span style="display:flex"><span>├── container.sif              # Apptainer container image
+</span></span><span style="display:flex"><span>├── src/                       # Application source code
+</span></span><span style="display:flex"><span>├── sbatch/                    # Parameterized Slurm submission scripts
+</span></span><span style="display:flex"><span>│   ├── 01_preprocess.slurm
+</span></span><span style="display:flex"><span>│   └── 02_train_array.slurm
+</span></span><span style="display:flex"><span>└── results/                   # Log outputs organized by Job ID
+</span></span><span style="display:flex"><span>    ├── train_array_48210_1.out
+</span></span><span style="display:flex"><span>    └── train_array_48210_1.err
 </span></span></code></pre></div><p>In your Slurm scripts, always parameterize output filenames:</p>
-<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span><span style="color:#75715e"># Route output and errors automatically using job name (%x) and job ID (%j)</span>
-</span></span><span style="display:flex;"><span><span style="color:#75715e">#SBATCH --output=results/%x_%j.out</span>
-</span></span><span style="display:flex;"><span><span style="color:#75715e">#SBATCH --error=results/%x_%j.err</span>
-</span></span><span style="display:flex;"><span>
-</span></span><span style="display:flex;"><span><span style="color:#75715e"># Receive email alerts on failure or completion</span>
-</span></span><span style="display:flex;"><span><span style="color:#75715e">#SBATCH --mail-type=END,FAIL</span>
-</span></span><span style="display:flex;"><span><span style="color:#75715e">#SBATCH --mail-user=re51@rice.edu</span>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;tab-size:4;-webkit-text-size-adjust:none"><code class="language-bash" data-lang="bash"><span style="display:flex"><span><span style="color:#75715e"># Route output and errors automatically using job name (%x) and job ID (%j)</span>
+</span></span><span style="display:flex"><span><span style="color:#75715e">#SBATCH --output=results/%x_%j.out</span>
+</span></span><span style="display:flex"><span><span style="color:#75715e">#SBATCH --error=results/%x_%j.err</span>
+</span></span><span style="display:flex"><span>
+</span></span><span style="display:flex"><span><span style="color:#75715e"># Receive email alerts on failure or completion</span>
+</span></span><span style="display:flex"><span><span style="color:#75715e">#SBATCH --mail-type=END,FAIL</span>
+</span></span><span style="display:flex"><span><span style="color:#75715e">#SBATCH --mail-user=re51@rice.edu</span>
 </span></span></code></pre></div><hr>
 <h2 id="8-conclusion-we-are-partners-in-discovery">8. Conclusion: We Are Partners in Discovery</h2>
 <p>Scaling computational research from a personal workstation to an institutional supercomputer is an iterative skill. The operational best practices outlined here—resource right-sizing, containerized portability, storage hygiene, and batch parallelization—form the technical bedrock of modern computational science.</p>
