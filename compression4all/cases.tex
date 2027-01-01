@@ -1,0 +1,478 @@
+\documentclass[10pt,letterpaper]{article}
+
+\usepackage[margin=0.48in,top=0.50in,bottom=0.48in,headheight=12pt,headsep=8pt,footskip=16pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage{microtype}
+\usepackage{amsmath,amssymb}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{array}
+\usepackage{enumitem}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\usepackage{titlesec}
+\usepackage{fancyhdr}
+\usepackage[colorlinks=true,linkcolor=c4aTeal,citecolor=c4aBlue,urlcolor=c4aBlue]{hyperref}
+
+\definecolor{c4aSlate}{HTML}{0F172A}
+\definecolor{c4aTeal}{HTML}{0F766E}
+\definecolor{c4aBlue}{HTML}{0284C7}
+\definecolor{c4aAmber}{HTML}{B45309}
+\definecolor{c4aRed}{HTML}{B91C1C}
+\definecolor{c4aBg}{HTML}{F1F5F9}
+\definecolor{c4aBorder}{HTML}{CBD5E1}
+\definecolor{c4aTealBg}{HTML}{F0FDFA}
+
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{2.2pt}
+\linespread{0.94}
+\renewcommand{\arraystretch}{0.92}
+\setlist[itemize]{leftmargin=1.25em,itemsep=0.9pt,topsep=1pt,parsep=0pt}
+\setlist[enumerate]{leftmargin=1.35em,itemsep=0.9pt,topsep=1pt,parsep=0pt}
+\setlength{\textfloatsep}{5pt}
+\setlength{\intextsep}{4pt}
+\setlength{\abovecaptionskip}{2.5pt}
+\setlength{\belowcaptionskip}{1.5pt}
+
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\color{gray}\textsc{compression4all} \textemdash{} Real-World Empirical Case Studies (Phase 2)}
+\fancyhead[R]{\small\color{gray}Science, ML, HPC \& Image Processing}
+\fancyfoot[L]{\small\color{gray}Companion to \texttt{compression4all\_roadmap.pdf} (10-Page Edition)}
+\fancyfoot[R]{\small\color{c4aSlate}\textbf{Page \thepage\ of 8}}
+\renewcommand{\headrulewidth}{0.4pt}
+\renewcommand{\footrulewidth}{0.4pt}
+
+\fancypagestyle{firstpage}{
+  \fancyhf{}
+  \fancyfoot[L]{\small\color{gray}Phase 2 Empirical Volume \textbullet{} Open Educational Release (MIT License)}
+  \fancyfoot[R]{\small\color{c4aSlate}\textbf{Page 1 of 8}}
+  \renewcommand{\headrulewidth}{0pt}
+  \renewcommand{\footrulewidth}{0.4pt}
+}
+
+\titleformat{\section}{\normalsize\bfseries\color{c4aSlate}}{\thesection.}{0.45em}{}[\vspace{1pt}\textcolor{c4aTeal}{\titlerule[1.0pt]}]
+\titlespacing*{\section}{0pt}{2pt}{3pt}
+\titleformat{\subsection}{\small\bfseries\color{c4aTeal}}{\thesubsection}{0.35em}{}
+\titlespacing*{\subsection}{0pt}{4pt}{1.5pt}
+
+\newcommand{\cbox}[2]{%
+  \vspace{2.5pt}%
+  \noindent\fcolorbox{c4aTeal}{c4aTealBg}{%
+    \parbox{\dimexpr\textwidth-2\fboxsep-2\fboxrule\relax}{%
+      \textbf{\color{c4aTeal}\footnotesize #1}\\[1pt]\footnotesize #2%
+    }%
+  }%
+  \vspace{2.5pt}%
+}
+
+\newcommand{\gbox}[2]{%
+  \vspace{2.5pt}%
+  \noindent\fcolorbox{c4aBorder}{c4aBg}{%
+    \parbox{\dimexpr\textwidth-2\fboxsep-2\fboxrule\relax}{%
+      \textbf{\color{c4aSlate}\footnotesize #1}\\[1pt]\footnotesize #2%
+    }%
+  }%
+  \vspace{2.5pt}%
+}
+
+\begin{document}
+\thispagestyle{firstpage}
+\small
+\let\normalsize\small
+
+% ============================================================================
+% PAGE 1: TITLE, METHODOLOGY & REAL-WORLD DATASET MANIFEST
+% ============================================================================
+\noindent\colorbox{c4aSlate}{%
+  \parbox{\dimexpr\textwidth-2\fboxsep\relax}{%
+    \vspace{10pt}
+    \hspace{8pt}\begin{minipage}{\dimexpr\textwidth-24pt\relax}
+      {\small\color{c4aBlue!35}\textbf{COMPRESSION4ALL \textbullet{} PHASE 2 COMPANION BOOKLET (8-PAGE EDITION)}}\\[5pt]
+      {\LARGE\bfseries\color{white}Real-World Compression in Action:}\\[2pt]
+      {\Large\color{white!90}Empirical Studies Across Climate Science, ML, HPC \& Imaging}\\[7pt]
+      {\small\color{white!75}Benchmarking Zero-Dependency C17 (\texttt{libc4a}) Head-to-Head Against Production Codecs on Authentic Scientific Data}\\[5pt]
+      {\footnotesize\color{white!65}\textbf{Codecs:} GZIP, LZ4, Zstd, Blosc2, ZFP, SZ3, WebP, JPEG, JPEG2000, \texttt{libc4a} \textbullet{} \textbf{Platform:} 18-Core Ubuntu 24.04 ARM64 VM (OrbStack)}
+    \end{minipage}
+    \vspace{10pt}
+  }%
+}
+
+\vspace{6pt}
+\gbox{Executive Abstract}{%
+Synthetic sine waves are forgiving; real scientific data is not. This 8-page Phase~2 empirical booklet accompanies the 10-page \texttt{compression4all} Roadmap Monograph by confronting \textbf{nine authentic, messy, open datasets} spanning NOAA climate reanalysis (with 31.4\% \texttt{NaN} land masks), clinical MIT-BIH electrocardiograms, HuggingFace's 22.7M-parameter \texttt{all-MiniLM-L6-v2} Transformer (with a 177$\sigma$ outlier weight spike), 256\,MiB production HDF5 filter volumes scaled across 1--16 POSIX threads, natural photography, 16-bit 3D fluorescence microscopy, and NASA's Hubble Deep Field. Every claim obeys the Phase~1 five-tuple contract: $(\text{Dataset+dtype},\; \mathrm{CR},\; B_{\text{enc}}/B_{\text{dec}},\; \text{Error/}\varepsilon,\; \text{Domain QoI + Violations}=0)$.}
+
+\section{Experimental Methodology \& Real-World Dataset Manifest}
+
+To keep Phase~1 and Phase~2 academically consistent, every experiment was executed inside the same isolated \textbf{Ubuntu 24.04 ARM64 OrbStack VM} (18 vCPUs, 15\,GiB RAM, \texttt{gcc 13.3.0}, \texttt{valgrind-3.22.0}) with scratch I/O staged on native Linux storage (\texttt{/tmp/c4a\_hpc}) rather than VirtioFS bridge mounts. Large external downloads live in a gitignored \texttt{data/cache/} directory fetched deterministically via \texttt{scripts/fetch\_real\_datasets.py} with SHA-256 verification.
+
+\subsection{Complete Real-World Dataset Suite}
+\footnotesize
+\begin{tabularx}{\textwidth}{@{}p{2.9cm} p{2.2cm} p{1.6cm} X@{}}
+\toprule
+\textbf{Dataset Artifact} & \textbf{Domain} & \textbf{Raw Size} & \textbf{Why It Tests Real-World Failure Modes} \\
+\midrule
+\texttt{air\_temperature.nc} & Climate (NOAA) & 7.75\,MB & Multi-year 3D gridded surface temperatures; tests lossless vs.\ ZFP/SZ3/Lorenzo trade-offs. \\
+\texttt{ersstv5.nc} & Ocean (NOAA) & 19.02\,MB & Global SST with \textbf{31.4\% real \texttt{NaN} land mask}---breaks naive predictors lacking exact fallback. \\
+\texttt{electrocardiogram()} & Clinical Bio & 864\,KB & MIT-BIH 108k samples @ 360\,Hz; sharp QRS spikes test R-peak timing \& HRV RMSSD fidelity. \\
+\texttt{all-MiniLM-L6-v2} & ML / NLP & 90.85\,MB & Real 6-layer BERT/MiniLM (\texttt{safetensors}, 22.71M FP32 params); tests outlier spikes \& retrieval. \\
+256\,MiB NOAA 3D Vol. & Exascale HPC & 268.44\,MB & Real-derived \texttt{float64} $(128\times 512\times 512)$ HDF5 filter shootout, chunk sweep \& 1--16 thread scaling. \\
+\texttt{scipy.datasets.face} & Natural Photo & 2.36\,MB & RGB $(768\times 1024\times 3)$ \texttt{uint8}; tests perceptual codecs against Canny edge-detection F1. \\
+\texttt{cells3d} (nuclei) & 3D Microscopy & 7.86\,MB & $(60\times 256\times 256)$ \texttt{uint16} fluorescence stack; tests Otsu segmentation Dice \& cell counts. \\
+\texttt{hubble\_deep\_field} & Astronomy & 2.62\,MB & HST deep-space RGB with \textbf{3,102 faint sources}; exposes 8$\times$8 JPEG DCT erasing galaxies. \\
+\bottomrule
+\end{tabularx}
+\normalsize
+
+\subsection{Executive Summary of Four Headline Real-World Discoveries}
+\begin{enumerate}
+  \item \textbf{Real \texttt{NaN} masks \& clinical spikes (Case Study I):} Our C17 Lorenzo codec preserves \textbf{100\% of NOAA land masks (0 \texttt{NaN} corruptions)} up to $10.75\times$, while on MIT-BIH ECG it hits \textbf{$20.38\times$ with exact R-peak F1 = 1.0000} and $0.02\%$ HRV RMSSD error.
+  \item \textbf{Real Transformer outliers (Case Study II):} \texttt{all-MiniLM-L6-v2}'s \texttt{FFN Output} weights exhibit \textbf{excess kurtosis = 443.45 (177.24$\sigma$ spike!)}. Naive \texttt{INT4} cuts size $6.70\times$ but drops Top-1 retrieval from $100\%$ to $68.8\%$; protecting just \textbf{1\% outlier channels in FP16} cuts worst-case cosine drift by \textbf{22\%}.
+  \item \textbf{Default HDF5 GZIP is a performance trap (Case Study III):} On 256\,MiB \texttt{float64} HDF5, default \texttt{GZIP-4} yields $1.15\times$ at a brutal \textbf{50.7\,MB/s write} ($161\times$ slower than raw!). \texttt{SZ3(1e-3)} achieves \textbf{34.97$\times$ at 423\,MB/s write}, and our pure C17 \texttt{pthreads} codec scales to \textbf{8,786\,MB/s encode / 7,546\,MB/s decode (16 cores)}---crushing the 3.5\,GB/s NVMe Roofline!
+  \item \textbf{Perceptual codecs destroy scientific imagery (Case Study IV):} On NASA's Hubble Deep Field, \texttt{JPEG Q=20} ($67.97\times$) \textbf{erases 36.3\% of all faint galaxies/stars} (\texttt{StarRecall}=0.637). On 16-bit microscopy, \texttt{JPEG Q=20} hallucinates an extra cell ($20\to 21$). Error-bounded \texttt{C17 Lorenzo2D} preserves \textbf{98.7\% of Hubble sources} and \textbf{0.0\% microscopy count error}.
+\end{enumerate}
+
+\cbox{Consistency with the Phase 1 Monograph}{%
+Every equation, symbol ($H$, $L_\infty$, $\mathrm{CR}$, $B_{\text{eff}}$), color palette (slate/teal/blue/amber/red), and verification rule (0 bound violations, Valgrind Memcheck 0 leaks, ASan+UBSan clean) carries straight over from \texttt{compression4all\_roadmap.pdf}.}
+
+\newpage
+
+% ============================================================================
+% PAGE 2: CASE STUDY I — SCIENCE (CLIMATE & CLINICAL ECG)
+% ============================================================================
+\section{Case Study I: Real Climate Reanalysis (\texttt{NaN} Masks) \& Clinical ECG}
+
+\begin{figure}[h!]
+  \centering
+  \includegraphics[width=0.88\textwidth]{../results/figures/fig06_rw_science_climate_ecg.png}
+  \caption{\textbf{Real-World Science Results (Lab RW01).} \emph{(a)} NOAA surface air temperature rate--distortion comparing ZFP, SZ3, C17 \texttt{Lorenzo2D}, and lossless Blosc2 ($2.80\times$). \emph{(b)} Climate QoIs showing mean anomaly drift vs.\ spatial gradient amplification across $\varepsilon$. \emph{(c)} Global ERSSTv5 ocean error map at $\varepsilon=10^{-2}$\,°C with \textbf{0 \texttt{NaN} land-mask corruptions} (gray continents preserved bit-exact). \emph{(d)} MIT-BIH clinical ECG waveform zoom with R-peak timing preserved at $\varepsilon=0.05$\,mV.}
+  \label{fig:rw_science}
+\end{figure}
+
+\subsection{NOAA Surface Air Temperature \& ERSSTv5 Key Measurements}
+\footnotesize
+\begin{tabularx}{\textwidth}{@{}p{2.9cm} p{2.4cm} r r r r r r@{}}
+\toprule
+\textbf{Dataset} & \textbf{Codec} & \textbf{CR} & \textbf{Dec MB/s} & \textbf{$L_\infty$ Err} & \textbf{Anom.\ (°C)} & \textbf{Grad Err} & \textbf{p99 F1 / NaN} \\
+\midrule
+\texttt{air\_temp} (2.54\,MB) & GZIP-4 (lossless) & 3.84$\times$ & 580.1 & 0 & 0 & 0 & 1.0000 / 0 \\
+\texttt{air\_temp} (2.54\,MB) & Blosc2 (BitShuf+Zstd) & 2.80$\times$ & \textbf{4,989.5} & 0 & 0 & 0 & 1.0000 / 0 \\
+\texttt{air\_temp} (2.54\,MB) & ZFP (\texttt{tol=1e-1}) & 5.78$\times$ & 1,068.5 & $1.54\text{e-}2$ & $6.48\text{e-}4$ & $1.06\text{e-}3$ & 0.9738 / 0 \\
+\texttt{air\_temp} (2.54\,MB) & SZ3 ($\varepsilon=10^{-1}$) & \textbf{14.66$\times$} & 552.1 & $1.00\text{e-}1$ & $4.31\text{e-}2$ & $2.52\text{e-}2$ & 0.9712 / 0 \\
+\texttt{air\_temp} (2.54\,MB) & C17 Lorenzo ($10^{-1}$) & 9.14$\times$ & 618.6 & $1.00\text{e-}1$ & $4.65\text{e-}2$ & $2.45\text{e-}2$ & 0.9725 / 0 \\
+\texttt{air\_temp} (2.54\,MB) & SZ3 ($\varepsilon=10^{-2}$) & 8.83$\times$ & 474.7 & $1.00\text{e-}2$ & $6.17\text{e-}3$ & $1.95\text{e-}3$ & 0.9702 / 0 \\
+\texttt{ersstv5} (6.15\,MB) & Blosc2 (lossless) & 4.41$\times$ & --- & 0 & 0 & 0 & \textbf{0 NaN err} \\
+\texttt{ersstv5} (6.15\,MB) & C17 Lorenzo ($10^{-1}$) & \textbf{10.75$\times$} & --- & $1.00\text{e-}1$ & $1.59\text{e-}3$ & $9.50\text{e-}2$ & \textbf{0 NaN err} \\
+\texttt{ersstv5} (6.15\,MB) & C17 Lorenzo ($10^{-2}$) & 8.48$\times$ & --- & $1.00\text{e-}2$ & $1.85\text{e-}4$ & $9.51\text{e-}3$ & \textbf{0 NaN err} \\
+\texttt{ersstv5} (6.15\,MB) & C17 Lorenzo ($10^{-3}$) & 6.17$\times$ & --- & $1.00\text{e-}3$ & $1.74\text{e-}5$ & $9.17\text{e-}4$ & \textbf{0 NaN err} \\
+\bottomrule
+\end{tabularx}
+\normalsize
+
+\subsection{Why Clinical ECG Behaves Differently from Climate Grids}
+On \texttt{scipy.datasets.electrocardiogram()} (108k samples @ 360\,Hz, 843.8\,KiB \texttt{float64}):
+\begin{itemize}
+  \item Lossless \texttt{Blosc2} manages only $1.89\times$ (\texttt{C17 ByteShuf+LZ77}: $1.19\times$) because real amplifier noise randomizes trailing mantissas.
+  \item \textbf{C17 Lorenzo ($\varepsilon=0.01$\,mV):} Achieves \textbf{20.38$\times$ compression} with \textbf{R-peak F1 = 1.0000} ($\pm 10$\,ms clinical window!) and \textbf{HRV RMSSD error = 0.02\%} (0 bound violations).
+  \item \textbf{C17 Lorenzo ($\varepsilon=0.05$\,mV):} Hits \textbf{41.32$\times$}, R-peak F1 = 0.9919, RMSSD error = 3.54\%.
+  \item \textbf{C17 Lorenzo ($\varepsilon=0.20$\,mV):} Hits $55.52\times$, but R-peak F1 drops to 0.9696---missed/shifted beats invalidate diagnostic alerts.
+\end{itemize}
+
+\gbox{Practical Takeaway for Observational \& Biomedical Scientists}{%
+Never trust a compressor that strips or imputes \texttt{NaN}s silently! On gridded Earth data, route non-finite masks through exact lossless fallback. On high-rate physiological sensors, choose $\varepsilon$ using \emph{clinical endpoint sensitivity} (QRS detection \& HRV), not raw dB PSNR.}
+
+\newpage
+
+% ============================================================================
+% PAGE 3: CASE STUDY II — REAL PRETRAINED TRANSFORMER (all-MiniLM-L6-v2)
+% ============================================================================
+\section{Case Study II: Pretrained Transformer (\texttt{all-MiniLM-L6-v2}, 22.71M Params)}
+
+Unlike synthetic MLPs, real production Transformers trained with AdamW on web-scale corpora develop extreme heavy-tailed weight distributions. We loaded HuggingFace's actual \texttt{sentence-transformers/all-MiniLM-L6-v2} (\texttt{model.safetensors}, 90.85\,MB FP32) and ran a clean pure-NumPy 6-layer forward pass across 16 scientific/HPC sentences (120 unique cosine-similarity pairs) to measure real semantic drift.
+
+\begin{figure}[h!]
+  \centering
+  \includegraphics[width=0.98\textwidth]{../results/figures/fig07_rw_ml_transformer.png}
+  \caption{\textbf{Real Pretrained Transformer Compression Forensics (Lab RW02).} \emph{(a)} Excess kurtosis per tensor group revealing an extreme \textbf{443.45} heavy tail (\textbf{177.24$\sigma$ spike}) inside \texttt{FFN Output}. \emph{(b)} Real semantic embedding drift ($\max|\Delta\cos|$) and Spearman rank correlation $\rho$ vs.\ effective bits/param. \emph{(c)} Total checkpoint storage footprint (MB).}
+  \label{fig:rw_ml}
+\end{figure}
+
+\subsection{Per-Layer Weight Forensics (\texttt{libc4a} Entropy + Tail Statistics)}
+\footnotesize
+\begin{tabularx}{\textwidth}{@{}p{2.9cm} r r r r X@{}}
+\toprule
+\textbf{Tensor Group} & \textbf{Params} & \textbf{Excess Kurtosis} & \textbf{$\max / |\text{std}|$} & \textbf{Byte $H$ (b/B)} & \textbf{Quantization Sensitivity} \\
+\midrule
+Word Embeddings & 11,720,448 & 0.41 & 18.87 & 7.337 & Nearly Gaussian; compresses cleanly per-row. \\
+Attention Q/K/V/O & 3,538,944 & 1.38 & 14.67 & 7.375 & Moderate tails; sensitive to drift in softmax logits. \\
+FFN Intermediate & 3,538,944 & 1.23 & 22.74 & 7.363 & Moderate tails; robust under block-32 scaling. \\
+\textbf{FFN Output} & \textbf{3,538,944} & \textbf{443.45} & \textbf{177.24} & \textbf{7.372} & \textbf{Extreme outlier spike! Breaks naive uniform INT4.} \\
+LayerNorm & 4,992 & 7.99 & 14.66 & 6.802 & Tiny footprint; always keep in exact FP32. \\
+\bottomrule
+\end{tabularx}
+\normalsize
+
+\subsection{Real Downstream Semantic Retrieval Benchmark}
+\footnotesize
+\begin{tabularx}{\textwidth}{@{}p{3.4cm} r r r r r r r@{}}
+\toprule
+\textbf{Format / Strategy} & \textbf{Size (MB)} & \textbf{CR} & \textbf{Bits/P} & \textbf{$\max|\Delta\cos|$} & \textbf{Spearman $\rho$} & \textbf{Top-1 (\%)} & \textbf{Weight RMSE} \\
+\midrule
+FP32 (raw baseline) & 90.85 & 1.00$\times$ & 32.00 & 0.0000 & 1.0000 & \textbf{100.0} & 0 \\
+FP32 + Zstd-3 (lossless) & 83.12 & 1.09$\times$ & 29.28 & 0.0000 & 1.0000 & \textbf{100.0} & 0 \\
+FP32 + Blosc2 (BitShuf+Zstd) & 76.09 & 1.19$\times$ & 26.80 & 0.0000 & 1.0000 & \textbf{100.0} & 0 \\
+FP16 (half precision) & 45.88 & 1.98$\times$ & 16.16 & 0.0001 & 1.0000 & \textbf{100.0} & $1.20\text{e-}5$ \\
+BF16 (8-bit exponent kept) & 45.88 & 1.98$\times$ & 16.16 & 0.0012 & 1.0000 & \textbf{100.0} & $2.38\text{e-}3$ \\
+INT8 per-channel & 23.60 & 3.85$\times$ & 8.31 & 0.0086 & 0.9995 & \textbf{93.8} & $5.53\text{e-}3$ \\
+INT4 block-32 (naive) & \textbf{13.56} & \textbf{6.70$\times$} & 4.78 & 0.1091 & 0.9668 & 68.8 & $6.07\text{e-}2$ \\
+\textbf{INT4 + FP16 (1\% outliers)} & 13.90 & 6.54$\times$ & 4.89 & \textbf{0.0848} & \textbf{0.9755} & 68.8 & $5.89\text{e-}2$ \\
+\bottomrule
+\end{tabularx}
+\normalsize
+
+\cbox{Why Outlier-Aware Mixed Precision Dominates Modern LLM Serving}{%
+Protecting just \textbf{1\% of high-energy channels in FP16} costs only \textbf{0.34\,MB (+2.5\% bytes)} yet slashes worst-case cosine drift by \textbf{22\%} ($0.1091 \to 0.0848$) and raises Spearman rank correlation $\rho$ from 0.9668 to 0.9755! Notice also why \texttt{FP16}/\texttt{BF16} are virtually free ($100.0\%$ Top-1 agreement at $1.98\times$), why lossless compression tops out at $1.19\times$, and why sub-5-bit post-training quantization needs either activation-aware scaling (AWQ \cite{lin2024awq}), NormalFloat/double-quant (QLoRA \cite{dettmers2023qlora}), or quantization-aware fine-tuning to recover full Top-1 retrieval.}
+
+\newpage
+
+% ============================================================================
+% PAGE 4: CASE STUDY III — HPC HDF5 PLUGINS, CHUNK CLIFFS & 1-16 CORE SCALING
+% ============================================================================
+\section{Case Study III: Production HDF5 Plugins, Chunk Cliffs \& 1--16 Core Scaling}
+
+To test real parallel-I/O and multi-core behavior without VM bridge distortion, we constructed a \textbf{256\,MiB} 3D atmospheric volume $(128\times 512\times 512\text{ \texttt{float64}})$ seeded from real NOAA \texttt{air\_temperature.nc} slices inside native Linux \texttt{/tmp/c4a\_hpc}.
+
+\begin{figure}[h!]
+  \centering
+  \includegraphics[width=0.98\textwidth]{../results/figures/fig08_rw_hpc_hdf5_scaling.png}
+  \caption{\textbf{Production HPC HDF5 \& Multicore Scaling (Lab RW03).} \emph{(a)} 256\,MiB HDF5 filter shootout (\texttt{h5py} + \texttt{hdf5plugin}, 2\,MiB chunks). \emph{(b)} Chunk-size sensitivity sweep (64\,KiB--32\,MiB) revealing SZ3's sharp 2\,MiB sweet spot. \emph{(c)} Zero-dependency C17 POSIX \texttt{pthreads} scaling from 1 to 16 cores on our 18-core ARM64 VM, crossing cleanly above the 3.5\,GB/s local NVMe Roofline at 8 cores!}
+  \label{fig:rw_hpc}
+\end{figure}
+
+\subsection{Production HDF5 Filter Shootout (256\,MiB \texttt{float64}, 2\,MiB Chunks)}
+\footnotesize
+\begin{tabularx}{\textwidth}{@{}p{3.2cm} r r r r r r r@{}}
+\toprule
+\textbf{HDF5 Filter Plugin} & \textbf{Disk (MB)} & \textbf{CR} & \textbf{Write MB/s} & \textbf{Read MB/s} & \textbf{$L_\infty$ Err} & \textbf{PSNR (dB)} & \textbf{Viol.} \\
+\midrule
+Uncompressed & 268.45 & 1.00$\times$ & 8,185.0 & 9,617.3 & 0 & $+\infty$ & 0 \\
+\textbf{GZIP-4 (HDF5 default!)} & 234.39 & 1.15$\times$ & \textbf{50.7} & \textbf{293.7} & 0 & $+\infty$ & 0 \\
+LZ4 & 268.45 & 1.00$\times$ & 6,788.0 & 12,904.3 & 0 & $+\infty$ & 0 \\
+Bitshuffle + LZ4 & 202.53 & 1.33$\times$ & 585.3 & 670.0 & 0 & $+\infty$ & 0 \\
+Blosc2 (BitShuf+Zstd) & 192.97 & 1.39$\times$ & 289.3 & 1,181.3 & 0 & $+\infty$ & 0 \\
+ZFP (\texttt{tol=1e-4}) & 47.41 & 5.66$\times$ & 646.5 & 608.7 & $2.42\text{e-}5$ & 143.9 & 0 \\
+ZFP (\texttt{tol=1e-3}) & 33.59 & 7.99$\times$ & 771.5 & 807.5 & $3.37\text{e-}4$ & 120.7 & 0 \\
+SZ3 ($\varepsilon=10^{-4}$) & 14.67 & \textbf{18.30$\times$} & 304.1 & 565.2 & $1.00\text{e-}4$ & 123.7 & 0 \\
+\textbf{SZ3 ($\varepsilon=10^{-3}$)} & \textbf{7.68} & \textbf{34.97$\times$} & 423.0 & 907.8 & $1.00\text{e-}3$ & 104.8 & 0 \\
+\bottomrule
+\end{tabularx}
+\normalsize
+
+\subsection{C17 POSIX \texttt{pthreads} Strong Scaling (256\,MiB Real-Derived, $\varepsilon=10^{-4}$, $\mathrm{CR}=8.13\times$)}
+\footnotesize
+\begin{tabularx}{\textwidth}{@{}r r r r r r X@{}}
+\toprule
+\textbf{Threads} & \textbf{Enc MB/s} & \textbf{Enc Speedup} & \textbf{Dec MB/s} & \textbf{Dec Speedup} & \textbf{Eff.} & \textbf{vs.\ 3.5\,GB/s NVMe Roofline} \\
+\midrule
+1 & 719.8 & 1.00$\times$ & 556.3 & 1.00$\times$ & 100\% & CPU-bound ($0.16\times$ of NVMe) \\
+2 & 1,392.9 & 1.94$\times$ & 1,140.0 & 2.05$\times$ & 103\% & CPU-bound ($0.33\times$ of NVMe) \\
+4 & 2,781.7 & 3.86$\times$ & 2,273.3 & 4.09$\times$ & 102\% & Approaching crossover \\
+\textbf{8} & \textbf{5,134.4} & \textbf{7.13$\times$} & \textbf{4,250.2} & \textbf{7.64$\times$} & \textbf{96\%} & \textbf{Breaks NVMe Roofline ($1.21\times$)!} \\
+\textbf{16} & \textbf{8,786.3} & \textbf{12.21$\times$} & \textbf{7,545.6} & \textbf{13.57$\times$} & \textbf{85\%} & \textbf{2.16$\times$ faster than raw NVMe!} \\
+\bottomrule
+\end{tabularx}
+\normalsize
+
+\gbox{Verified Thread Safety \& Chunk-Size Cliff}{%
+Our new \texttt{bench\_hpc\_parallel.c} passed \texttt{-Wall -Wextra -Werror}, ASan+UBSan, and \textbf{Valgrind Memcheck (4 threads, 32\,MiB): 203 allocs / 203 frees, 0 bytes leaked, 0 errors}. On chunk size, \texttt{SZ3(1e-4)} peaks sharply at \textbf{2\,MiB} ($18.03\times$, 313.7\,MB/s write)---dropping $9\times$ to 34.8\,MB/s at 64\,KiB and $5.5\times$ to 56.7\,MB/s at 32\,MiB. \textbf{Rule of thumb:} Stop using HDF5's default \texttt{gzip} on floats; use 1--4\,MiB chunks with \texttt{Blosc2} (lossless) or \texttt{SZ3}/\texttt{ZFP} (error-bounded).}
+
+\newpage
+
+% ============================================================================
+% PAGE 5: CASE STUDY IV (PART A) — IMAGE PROCESSING QUANTITATIVE QOIs
+% ============================================================================
+\section{Case Study IV (Part A): Image Processing Across Three Scientific Modalities}
+
+Human vision discards high-frequency noise and faint low-contrast photons effortlessly---which is why consumer image codecs (\texttt{JPEG}, \texttt{WebP}, \texttt{JPEG2000}) optimize perceptual models rather than scientific measurements. We tested three authentic modalities with real downstream CV, biomedical, and astronomical analysis pipelines.
+
+\begin{figure}[h!]
+  \centering
+  \includegraphics[width=0.98\textwidth]{../results/figures/fig09_rw_imaging_qoi.png}
+  \caption{\textbf{Downstream Imaging QoIs vs.\ Compression Ratio (Lab RW04).} \emph{(a)} Natural photo Canny edge-detection F1 (\texttt{scipy.datasets.face}). \emph{(b)} 3D fluorescence microscopy nuclei segmentation Dice score (\texttt{skimage.data.cells3d}, \texttt{uint16}). \emph{(c)} Deep-space faint point-source recall on NASA's Hubble Deep Field (3,102 detected sources).}
+  \label{fig:rw_img_qoi}
+\end{figure}
+
+\subsection{Consolidated Multi-Modality Benchmark Table}
+\footnotesize
+\begin{tabularx}{\textwidth}{@{}p{2.7cm} p{2.9cm} r r r r X@{}}
+\toprule
+\textbf{Modality} & \textbf{Codec} & \textbf{CR} & \textbf{PSNR (dB)} & \textbf{SSIM} & \textbf{Primary QoI} & \textbf{Secondary Domain Metric} \\
+\midrule
+Natural Photo & PNG (lossless) & 1.99$\times$ & $+\infty$ & 1.0000 & Edge F1 = 1.000 & Baseline exact \\
+(\texttt{face}, 2.36\,MB) & WebP (lossless) & \textbf{3.00$\times$} & $+\infty$ & 1.0000 & Edge F1 = 1.000 & \textbf{50\% smaller than PNG!} \\
+& JPEG (Q=75) & 15.99$\times$ & 43.9 & 0.9934 & Edge F1 = 0.963 & Strong CV trade-off \\
+& JPEG (Q=20) & 39.16$\times$ & 31.2 & 0.9120 & Edge F1 = 0.828 & Visible 8$\times$8 blocking \\
+& JPEG2000 (CR$\sim$50) & 50.03$\times$ & 26.8 & 0.7767 & Edge F1 = \textbf{0.540} & Severe edge loss \\
+\midrule
+3D Microscopy & Blosc2 (lossless 16b) & 1.39$\times$ & $+\infty$ & 1.0000 & Dice = 1.0000 & Count err = 0.0\% (20 cells) \\
+(\texttt{cells3d}, 7.86\,MB) & JPEG-8bit (Q=85) & 13.70$\times$ & 38.2 & 0.9098 & Dice = 0.9976 & Count err = 0.0\% (8b loss) \\
+& \textbf{JPEG-8bit (Q=20)} & 67.69$\times$ & 34.4 & 0.8284 & Dice = 0.9859 & \textbf{Count err = 5.0\% (20$\to$21!)} \\
+& \textbf{C17 Lorenzo ($\varepsilon$=200)} & \textbf{3.63$\times$} & \textbf{55.1} & \textbf{0.9979} & \textbf{Dice = 0.9994} & \textbf{Count err = 0.0\% (16-bit)} \\
+& ZFP (\texttt{tol=200}) & 1.70$\times$ & 81.4 & 1.0000 & Dice = 1.0000 & Count err = 0.0\% (16-bit) \\
+\midrule
+Hubble Deep Field & PNG (lossless) & 1.63$\times$ & $+\infty$ & 1.0000 & Recall = 1.000 & Flux err = 0.000\% (3,102 src) \\
+(2.62\,MB RGB) & WebP (Q=80) & 19.41$\times$ & 33.2 & --- & Recall = 0.897 & Flux err = 0.489\% (10\% lost) \\
+& JPEG (Q=90) & 9.86$\times$ & 33.6 & --- & Recall = 0.931 & Flux err = 0.120\% (7\% lost) \\
+& JPEG (Q=60) & 27.66$\times$ & 31.3 & --- & Recall = \textbf{0.761} & \textbf{23.9\% galaxies erased!} \\
+& \textbf{JPEG (Q=20)} & 67.97$\times$ & 29.4 & --- & Recall = \textbf{0.637} & \textbf{36.3\% galaxies erased!} \\
+& \textbf{C17 Lorenzo ($\varepsilon$=3)} & \textbf{2.69$\times$} & \textbf{43.2} & --- & \textbf{Recall = 0.987} & \textbf{Flux err = 0.013\%} \\
+& C17 Lorenzo ($\varepsilon$=1) & 1.80$\times$ & 51.2 & --- & Recall = 0.997 & Flux err = 0.003\% \\
+\bottomrule
+\end{tabularx}
+\normalsize
+
+\cbox{Why ``Looks Fine to My Eyes'' Fails Quantitative Science}{%
+Even at \textbf{JPEG Q=90}---considered ``high quality'' in photography---astronomical photometry loses \textbf{6.9\% of faint galaxies} in the Hubble Deep Field. At Q=60 it loses nearly a quarter (\textbf{23.9\%}); at Q=20 over a third (\textbf{36.3\%}) vanish completely. Meanwhile, lossless \texttt{WebP} beats \texttt{PNG} by \textbf{50\%} on natural photos with zero loss, and error-bounded \texttt{C17 Lorenzo2D} protects \textbf{98.7\%--99.7\%} of all faint astrophysical sources.}
+
+\newpage
+
+% ============================================================================
+% PAGE 6: CASE STUDY IV (PART B) — VISUAL FAILURE-MODE FORENSICS
+% ============================================================================
+\section{Case Study IV (Part B): Visual Failure-Mode Forensics}
+
+Numbers tell half the story; zoomed pixel crops tell the rest. Figure~\ref{fig:rw_img_crops} places the original data, \texttt{JPEG (Q=20)}, our error-bounded \texttt{C17 Lorenzo2D}, and the exact absolute error heatmap side by side for both 3D biomedical fluorescence microscopy and NASA's Hubble Deep Field.
+
+\begin{figure}[h!]
+  \centering
+  \includegraphics[width=0.98\textwidth]{../results/figures/fig10_rw_imaging_crops.png}
+  \caption{\textbf{Side-by-Side Visual Failure-Mode Forensics (Lab RW04).} \emph{Top row (Cells3D nuclei, \texttt{uint16}):} \texttt{JPEG-8bit (Q=20)} introduces severe 8$\times$8 blocking and flattens fine chromatin texture, creating error spikes $>5{,}000$ counts (out of 65,535) and causing automated Otsu segmentation to split a nucleus ($20\to 21$ cells). \emph{Bottom row (Hubble Deep Field):} \texttt{JPEG (Q=20)} smears faint point-source galaxies into blocky 8$\times$8 patches (bright orange squares in the right-hand error map), erasing 36.3\% of detected sources, while \texttt{C17 Lorenzo2D ($\varepsilon=3/255$)} remains visually and photometrically faithful.}
+  \label{fig:rw_img_crops}
+\end{figure}
+
+\subsection{Forensic Dissection: Two Distinct Failure Mechanisms}
+\begin{enumerate}
+  \item \textbf{Dynamic-Range Collapse + Blocking in 16-bit Microscopy:} Most biomedical cameras capture 12-bit or 16-bit intensity ($0$--$65{,}535$ photons). Converting down to 8-bit JPEG first discards 8 bits of low-signal dynamic range (crushing dim cytoplasm), then 8$\times$8 DCT quantization imposes artificial grid discontinuities across curved nuclear membranes. Automated watershed/Otsu pipelines misread those blocky edges as cell boundaries, biasing \emph{cell counts, volume estimates, and drug-response statistics}.
+  \item \textbf{High-Frequency Thresholding in Astronomy:} Deep-sky images are mostly dark background punctuated by sparse, faint 2--4 pixel galaxies sitting just above the sky noise floor. An 8$\times$8 DCT encoder aggressively zeros out those weak high-frequency coefficients because the human visual system assigns low priority to dark-on-dark specks. Yet in astrophysics, those faintest smudges are often the \emph{highest-redshift, most scientifically valuable galaxies in the entire frame}.
+\end{enumerate}
+
+\subsection{Choosing the Right Scientific Imaging Pipeline}
+\footnotesize
+\begin{tabularx}{\textwidth}{@{}p{2.9cm} p{2.9cm} p{2.9cm} X@{}}
+\toprule
+\textbf{Imaging Use Case} & \textbf{Never Use} & \textbf{Recommended Codec} & \textbf{Required Verification Check} \\
+\midrule
+Web UI / Publication Figs & Raw BMP / Unopt.\ PNG & WebP (lossless/Q=85), AVIF & Visual inspection + SSIM $\ge 0.97$ \\
+Natural Photo CV Dataset & Aggressive JP2 (CR$\ge$25) & JPEG Q=80--90 or WebP & Downstream mAP / Canny F1 vs.\ raw \\
+16-bit Biomedical / Cryo-EM & 8-bit JPEG / WebP & Blosc2 (lossless) or OME-Zarr + ZFP/SZ3 & Segmentation Dice, cell count, intensity linearity \\
+Astronomy / FITS / Telescopes & Any DCT perceptual codec & FITS Rice/Tile or SZ3/ZFP ($\varepsilon \ll \sigma_{\text{sky}}$) & Point-source recall, PSF FWHM, flux error \\
+Medical Diagnostic (DICOM) & Unverified lossy & JPEG-LS / JPEG2000-lossless & Clinical regulatory compliance + 0 bit error \\
+\bottomrule
+\end{tabularx}
+\normalsize
+
+\newpage
+
+% ============================================================================
+% PAGE 7: CROSS-DOMAIN SYNTHESIS & PRODUCTION MIGRATION PLAYBOOK
+% ============================================================================
+\section{Cross-Domain Synthesis: Choosing Wisely in Production}
+
+Placing Phase~1 (fundamentals) and Phase~2 (real-world datasets) side by side dissolves every myth about compression. Real-world wins never come from guessing a fashionable codec---they come from matching \textbf{data geometry}, \textbf{hardware bandwidth}, and \textbf{downstream scientific invariants}.
+
+\subsection{Side-by-Side Empirical Map: Phase 1 vs.\ Phase 2 Reality}
+\footnotesize
+\begin{tabularx}{\textwidth}{@{}p{2.7cm} p{3.0cm} p{2.8cm} X@{}}
+\toprule
+\textbf{Domain} & \textbf{Best Lossless CR \& Speed} & \textbf{Sweet-Spot Lossy CR} & \textbf{Critical Real-World Lesson Discovered} \\
+\midrule
+Climate Grids (NOAA) & Blosc2: 2.80--4.41$\times$ (4.99\,GB/s) & SZ3: 8.8--14.7$\times$ & Exact \texttt{NaN} fallback is mandatory for land/ocean masks. \\
+Clinical Time Series & Blosc2: 1.89$\times$ & C17 Lorenzo: 20.4$\times$ & Validate R-peak F1 (1.000) \& RMSSD (0.02\%), never PSNR alone. \\
+Pretrained LLM/BERT & Blosc2: 1.19$\times$ (76.1\,MB) & INT8: 3.85$\times$ / INT4+: 6.54$\times$ & Real FFN weights have 177$\sigma$ outliers (kurtosis 443!). \\
+HPC HDF5 Volumes & Blosc2: 1.39$\times$ (1.18\,GB/s) & SZ3: 18.3--35.0$\times$ & HDF5 default \texttt{gzip} is 161$\times$ slower write; target 2\,MiB chunks. \\
+3D Microscopy (16b) & Blosc2: 1.39$\times$ & C17 Lorenzo: 3.63$\times$ & 8-bit JPEG creates spurious cell counts ($20\to 21$). \\
+Deep-Space Astronomy & PNG: 1.63$\times$ & C17 Lorenzo: 2.69$\times$ & JPEG Q=20 erases 36.3\% of faint Hubble galaxies! \\
+\bottomrule
+\end{tabularx}
+\normalsize
+
+\subsection{Four-Step Production Migration Playbook (From Legacy CSV/GZIP to Modern I/O)}
+\begin{enumerate}
+  \item \textbf{Audit First (1 Day):} Measure current storage footprint, peak RSS (\texttt{/usr/bin/time -v}), read/write wall time, and exact data types. Flag any ASCII CSV, row-wise JSON, default HDF5 \texttt{gzip}, or 8-bit JPEG standing in front of scientific analytics.
+  \item \textbf{Quick Lossless Win (Zero Risk, 1 Hour):} Swap CSV $\to$ \textbf{Parquet+Zstd}, raw NumPy/HDF5 $\to$ \textbf{Blosc2 (Bitshuffle+Zstd)} or \textbf{Zarr v3}, and PNG $\to$ \textbf{WebP lossless}. Zero mathematical risk, immediate 2--5$\times$ disk savings and 4--9$\times$ faster reads (as proven on NOAA \texttt{air\_temperature.nc}!).
+  \item \textbf{Domain-Validated Error-Bounded Pilot (1 Week):} Pick the single largest floating-point array in your workflow. Sweep $\varepsilon$ across 4 orders of magnitude with \textbf{SZ3}, \textbf{ZFP}, or \textbf{MGARD} using 2\,MiB chunks. Gate adoption strictly on \textbf{downstream QoIs} (gradients, anomaly drift, cell counts, star recall, Top-1 retrieval, or solver convergence) with \texttt{violations == 0} and \texttt{nan\_corruptions == 0}.
+  \item \textbf{Scale to Multicore / GPU \& Archive Provenance:} Parallelize chunk encode/decode across threads (crossing the 3.5\,GB/s NVMe Roofline at 8 cores in our C17 test!) or offload to \texttt{cuSZ}/\texttt{nvCOMP} on GPUs. Stamp every archive with codec ID, version, exact $\varepsilon$, chunk shape, and SHA-256 checksum.
+\end{enumerate}
+
+\subsection{When Should You \emph{Refuse} to Use Lossy Compression?}
+Lossy compression is \textbf{not} a religion. Keep data strictly \textbf{lossless} whenever: (a) legal, medical-diagnostic, or financial regulations require bit-exact archival; (b) you are storing primary raw telescope/detector counts prior to calibration where unknown faint signals may be discovered decades later; or (c) your downstream metric exhibits chaotic sensitivity (e.g., long-horizon turbulent Lyapunov trajectories) where even $10^{-6}$ perturbations change conclusions.
+
+\cbox{The Golden Rule Confirmed Across Both Phases}{%
+\textbf{Phase 1 taught us the math; Phase 2 proved it on real data.} Lossless byte-shuffling buys free speed and safety; error-bounded lossy buys 5$\times$--35$\times$ capacity when tied to real physical tolerances; outlier-aware quantization slashes ML memory 4$\times$--6.5$\times$; and perceptual DCT codecs belong on web thumbnails---never on telescopes or microscopes.}
+
+\newpage
+
+% ============================================================================
+% PAGE 8: REPRODUCIBILITY APPENDIX & PHASE 2 REFERENCES
+% ============================================================================
+\section{Reproducibility Appendix, SHA-256 Manifest \& References}
+
+Every table, figure, and profiler metric in this booklet is generated directly from scripts inside the \texttt{compression4all} repository. No number was manually typed or interpolated.
+
+\subsection{SHA-256 Dataset Provenance Manifest (\texttt{results/tables/rw\_dataset\_manifest.csv})}
+\footnotesize
+\begin{tabularx}{\textwidth}{@{}p{4.0cm} r p{2.9cm} X@{}}
+\toprule
+\textbf{Artifact} & \textbf{Bytes} & \textbf{SHA-256 (prefix)} & \textbf{Origin} \\
+\midrule
+\texttt{air\_temperature.nc} & 7,751,328 & \texttt{c606b89c35970a29...} & \texttt{pydata/xarray-data} (NOAA NCEP) \\
+\texttt{ersstv5.nc} & 19,018,028 & \texttt{2ae53611d0006944...} & \texttt{pydata/xarray-data} (NOAA ERSSTv5) \\
+\texttt{rasm.nc} & 17,139,868 & \texttt{bc273b08f9840e14...} & \texttt{pydata/xarray-data} (RASM Arctic) \\
+\texttt{minilm\_model.safetensors} & 90,868,376 & \texttt{53aa51172d142c89...} & HuggingFace \texttt{all-MiniLM-L6-v2} \\
+\texttt{minilm\_tokenizer.json} & 466,247 & \texttt{be50c3628f2bf5bb...} & HuggingFace \texttt{all-MiniLM-L6-v2} \\
+\texttt{scipy.electrocardiogram} & 864,000 & \texttt{875e3e9ce25f73f8...} & \texttt{scipy.datasets} (PhysioNet MIT-BIH) \\
+\texttt{scipy.face} & 2,359,296 & \texttt{9f16f4e284d28f4b...} & \texttt{scipy.datasets} (natural RGB) \\
+\texttt{skimage.cells3d} & 15,728,640 & \texttt{194c613aed62b333...} & \texttt{scikit-image.data} (3D fluorescence) \\
+\texttt{skimage.hubble\_deep\_field} & 2,616,000 & \texttt{9a3ea9548188f81e...} & \texttt{scikit-image.data} (NASA HST) \\
+\bottomrule
+\end{tabularx}
+\normalsize
+
+\subsection{Exact Software Stack \& One-Command Reproduction}
+\begin{itemize}
+  \item \textbf{Ubuntu 24.04 ARM64 VM (OrbStack):} 18 vCPUs, 15\,GiB RAM, \texttt{gcc 13.3.0}, \texttt{valgrind-3.22.0}, TeX Live 2023.
+  \item \textbf{Python Environment:} \texttt{blosc2 4.18.0}, \texttt{h5py 3.16.0}, \texttt{hdf5plugin 7.1.0} (Blosc/Blosc2/Bitshuffle/LZ4/Zstd/ZFP/SZ3), \texttt{zfpy 1.0.1}, \texttt{safetensors 0.8.0}, \texttt{scikit-image 0.26.0}, \texttt{Pillow 13.0.0}, \texttt{xarray 2026.12.0}, \texttt{netCDF4 1.7.6}.
+  \item \textbf{Reproduce everything:} \texttt{make all \&\& make test \&\& make test-sanitizers \&\& make realworld}
+  \item \textbf{Recompile this booklet:} \texttt{make -C book cases}
+\end{itemize}
+
+\subsection{Companion Artifacts in \texttt{compression4all}}
+\begin{itemize}
+  \item \textbf{Phase 1 Monograph (10 pp.):} \texttt{book/compression4all\_roadmap.pdf} (taxonomy, Roofline theory, thesis blueprints, 90-day plan).
+  \item \textbf{Phase 2 Deep-Dive Blog Post:} \texttt{blog/real-world-compression-in-action.md}.
+  \item \textbf{Interactive Web Portal:} \url{https://erolrecep.github.io/compression4all/}.
+  \item \textbf{Verified Raw Outputs:} \texttt{rw01..rw04*.csv}, \texttt{rw\_hpc\_*.txt}, \texttt{fig06..fig10.png}.
+\end{itemize}
+
+\subsection{Note on Cited Foundations}
+This Phase~2 volume builds directly upon Shannon's entropy limit \cite{shannon1948mathematical}, Blosc byte-shuffling \cite{alted2010why}, ZFP \cite{lindstrom2014fixed}, SZ3 \cite{liang2022sz3}, MGARD \cite{ainsworth2018multilevel}, and Roofline modeling \cite{williams2009roofline}.
+
+\vspace{2pt}
+\begingroup
+\scriptsize
+\setlength{\itemsep}{1pt}
+\renewcommand{\section}[2]{\subsection*{Selected References}}
+\bibliographystyle{ieeetr}
+\bibliography{references}
+\endgroup
+
+\vspace{4pt}
+\noindent\rule{\textwidth}{0.4pt}
+\begin{center}
+  \footnotesize\color{gray}
+  \textbf{compression4all} \textbullet{} Phase 2 Real-World Case Studies (8-Page Edition) \textbullet{} MIT License \textbullet{} Verified on Ubuntu 24.04 ARM64
+\end{center}
+
+\end{document}

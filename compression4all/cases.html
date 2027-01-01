@@ -1,0 +1,219 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>compression4all — Real-World Case Studies (Phase 2, 8-Page LaTeX Edition)</title>
+  <meta name="description" content="Phase 2 companion booklet: real-world compression benchmarks across NOAA climate data, clinical ECG, pretrained Transformers (all-MiniLM-L6-v2), HDF5 multicore scaling, 3D microscopy, and NASA Hubble Deep Field.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;0,8..60,700;1,8..60,400&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" crossorigin="anonymous">
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js" crossorigin="anonymous"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js" crossorigin="anonymous"
+    onload="renderMathInElement(document.body, {
+      delimiters: [
+        {left: '$$', right: '$$', display: true},
+        {left: '$', right: '$', display: false}
+      ],
+      throwOnError: false
+    });"></script>
+  <style>
+    :root {
+      --slate:#0f172a; --slate-soft:#334155; --muted:#64748b; --teal:#0f766e; --teal-bg:#f0fdfa;
+      --blue:#0284c7; --bg-page:#f4f5f7; --bg-paper:#fff; --bg-box:#f1f5f9; --border:#cbd5e1; --rule:#e2e8f0;
+      --font-serif:"Source Serif 4",Georgia,serif; --font-sans:"Inter",-apple-system,sans-serif; --font-mono:"IBM Plex Mono",monospace;
+    }
+    *{box-sizing:border-box} html{scroll-behavior:smooth}
+    body{margin:0;background:var(--bg-page);color:var(--slate);font-family:var(--font-serif);font-size:16px;line-height:1.6}
+    .toolbar{position:sticky;top:0;z-index:100;background:rgba(15,23,42,.96);backdrop-filter:blur(8px);color:#f8fafc;border-bottom:1px solid #1e293b;padding:10px 20px;font-family:var(--font-sans)}
+    .toolbar-inner{max-width:1280px;margin:0 auto;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px}
+    .brand{display:flex;align-items:center;gap:10px;text-decoration:none;color:#fff;font-weight:700;font-size:14px}
+    .brand-tag{background:#0284c7;color:#fff;font-size:11px;font-weight:600;padding:2px 8px;border-radius:999px;text-transform:uppercase;letter-spacing:.04em}
+    .toolbar-actions{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+    .btn{display:inline-flex;align-items:center;gap:6px;padding:6px 12px;border-radius:6px;font-family:var(--font-sans);font-size:12.5px;font-weight:600;text-decoration:none;cursor:pointer;border:1px solid #334155;background:#1e293b;color:#e2e8f0}
+    .btn:hover{background:#334155;color:#fff} .btn.active{background:var(--teal);border-color:var(--teal);color:#fff}
+    .btn-primary{background:#0284c7;border-color:#0284c7;color:#fff}
+    .layout{max-width:1280px;margin:24px auto 48px;padding:0 20px;display:grid;grid-template-columns:250px minmax(0,1fr);gap:28px;align-items:start}
+    .toc{position:sticky;top:72px;background:#fff;border:1px solid var(--border);border-radius:8px;padding:16px;font-family:var(--font-sans);font-size:12.5px}
+    .toc-title{font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.08em;color:var(--muted);margin:0 0 10px;padding-bottom:6px;border-bottom:1px solid var(--rule)}
+    .toc ol{list-style:none;padding:0;margin:0;display:flex;flex-direction:column;gap:4px}
+    .toc a{display:block;color:var(--slate-soft);text-decoration:none;padding:4px 8px;border-radius:4px;border-left:2px solid transparent}
+    .toc a:hover{background:var(--teal-bg);color:var(--teal);border-left-color:var(--teal)}
+    .paper{background:#fff;border:1px solid var(--border);border-radius:6px;padding:42px 50px 50px;box-shadow:0 6px 24px rgba(15,23,42,.07)}
+    .latex-banner{background:var(--slate);color:#fff;padding:28px 32px;border-radius:4px;margin-bottom:20px;border-left:5px solid var(--blue)}
+    .latex-kicker{font-family:var(--font-sans);font-size:11px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:#7dd3fc;margin-bottom:8px}
+    .latex-banner h1{margin:0 0 6px;font-size:27px;line-height:1.18}
+    .latex-subtitle{font-size:17.5px;color:rgba(255,255,255,.9);margin:0 0 10px}
+    .latex-desc{font-size:13.5px;color:rgba(255,255,255,.78);margin:0}
+    h2.sec{font-size:21px;color:var(--slate);margin:32px 0 12px;padding-bottom:5px;border-bottom:2px solid var(--teal);scroll-margin-top:76px}
+    h3.sub{font-size:16px;color:var(--teal);margin:18px 0 8px}
+    .cbox,.gbox{padding:13px 17px;margin:14px 0;font-size:14.5px;border-radius:3px}
+    .cbox{background:var(--teal-bg);border:1px solid var(--teal);border-left-width:4px}
+    .gbox{background:var(--bg-box);border:1px solid var(--border);border-left:4px solid var(--slate)}
+    .box-title{font-family:var(--font-sans);font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.03em;margin-bottom:4px;color:var(--teal)}
+    .gbox .box-title{color:var(--slate)}
+    .table-wrap{overflow-x:auto;margin:12px 0 16px}
+    table.booktabs{width:100%;border-collapse:collapse;font-size:13.2px;line-height:1.45}
+    table.booktabs thead tr{border-top:2px solid var(--slate);border-bottom:1px solid var(--slate)}
+    table.booktabs th{text-align:left;padding:7px 9px;font-family:var(--font-sans);font-size:11.8px;background:#f8fafc}
+    table.booktabs td{padding:7px 9px;border-bottom:1px solid var(--rule);vertical-align:top}
+    table.booktabs tbody tr:last-child{border-bottom:2px solid var(--slate)}
+    figure.latex-fig{margin:16px 0;padding:10px;border:1px solid var(--rule);background:#fafbfc;border-radius:4px}
+    figure.latex-fig img{max-width:100%;height:auto;display:block;margin:0 auto}
+    figure.latex-fig figcaption{margin-top:8px;font-size:13px;color:var(--slate-soft);line-height:1.46}
+    code{font-family:var(--font-mono);font-size:.86em;background:#f1f5f9;padding:1px 4px;border-radius:3px}
+    #pdf-view{display:none;max-width:1280px;margin:20px auto 48px;padding:0 20px}
+    #pdf-view.active{display:block} #web-view.hidden{display:none}
+    .pdf-wrap{background:#fff;border:1px solid var(--border);border-radius:6px;overflow:hidden}
+    #pdf-frame{width:100%;height:85vh;border:0;display:block}
+    .paper-footer{margin-top:28px;padding-top:12px;border-top:1px solid var(--slate);text-align:center;font-family:var(--font-sans);font-size:12px;color:var(--muted)}
+    @media(max-width:960px){.layout{grid-template-columns:1fr}.toc{position:static}.paper{padding:24px 20px}}
+  </style>
+</head>
+<body>
+  <header class="toolbar">
+    <div class="toolbar-inner">
+      <a class="brand" href="index.html">
+        <span>compression4all</span>
+        <span class="brand-tag">Phase 2 &bull; 8-Page Case Studies</span>
+      </a>
+      <div class="toolbar-actions">
+        <a class="btn" href="index.html">← Roadmap (10 pp.)</a>
+        <button class="btn active" id="btn-web" onclick="setMode('web')">Web Edition</button>
+        <button class="btn" id="btn-pdf" onclick="setMode('pdf')">Inline 8-Page PDF</button>
+        <a class="btn btn-primary" href="compression4all_realworld_cases.pdf" download>Download PDF</a>
+        <a class="btn" href="cases.tex" target="_blank" rel="noopener">cases.tex</a>
+        <a class="btn" href="references.bib" target="_blank" rel="noopener">references.bib</a>
+      </div>
+    </div>
+  </header>
+
+  <section id="pdf-view">
+    <div class="pdf-wrap">
+      <iframe id="pdf-frame" src="compression4all_realworld_cases.pdf" title="compression4all Real-World Case Studies 8-page PDF"></iframe>
+    </div>
+  </section>
+
+  <main id="web-view" class="layout">
+    <aside class="toc">
+      <p class="toc-title">Phase 2 Contents (8 pp.)</p>
+      <ol>
+        <li><a href="#s1">1. Methodology &amp; Datasets</a></li>
+        <li><a href="#s2">2. Climate (NaN) &amp; Clinical ECG</a></li>
+        <li><a href="#s3">3. Pretrained Transformer (ML)</a></li>
+        <li><a href="#s4">4. HDF5 Plugins &amp; 1–16 Cores</a></li>
+        <li><a href="#s5">5. Imaging QoIs (3 Modalities)</a></li>
+        <li><a href="#s6">6. Visual Failure-Mode Crops</a></li>
+        <li><a href="#s7">7. Production Migration Playbook</a></li>
+        <li><a href="#s8">8. SHA-256 Manifest &amp; Repro</a></li>
+      </ol>
+    </aside>
+
+    <article class="paper">
+      <div class="latex-banner">
+        <div class="latex-kicker">compression4all &bull; Phase 2 Companion Booklet (8-Page Edition)</div>
+        <h1>Real-World Compression in Action:</h1>
+        <p class="latex-subtitle">Empirical Studies Across Climate Science, ML, HPC &amp; Image Processing</p>
+        <p class="latex-desc">Benchmarking Zero-Dependency C17 (<code>libc4a</code>) Against GZIP, LZ4, Zstd, Blosc2, ZFP, SZ3, WebP, JPEG &amp; JPEG2000 on Authentic Open Scientific Datasets</p>
+      </div>
+
+      <div class="gbox">
+        <div class="box-title">Executive Abstract</div>
+        Synthetic sine waves are forgiving; real scientific data is not. This 8-page Phase 2 empirical booklet confronts <strong>nine authentic, messy, open datasets</strong> spanning NOAA climate reanalysis (31.4% <code>NaN</code> land masks), clinical MIT-BIH ECGs, HuggingFace's 22.71M-param <code>all-MiniLM-L6-v2</code> Transformer (with a <strong>177.24$\sigma$ outlier spike</strong>), 256&nbsp;MiB production HDF5 volumes scaled across 1–16 POSIX threads, natural photography, 16-bit 3D fluorescence microscopy, and NASA's Hubble Deep Field.
+      </div>
+
+      <h2 class="sec" id="s1">1. Methodology &amp; Four Headline Discoveries</h2>
+      <ol>
+        <li><strong>Real <code>NaN</code> masks &amp; clinical spikes:</strong> C17 Lorenzo preserves <strong>100% of NOAA land masks (0 <code>NaN</code> corruptions)</strong> up to $10.75\times$, and hits <strong>$20.38\times$ on MIT-BIH ECG</strong> with exact <strong>R-peak F1 = 1.0000</strong> and 0.02% HRV RMSSD error.</li>
+        <li><strong>Real Transformer outliers:</strong> <code>all-MiniLM-L6-v2</code>'s <code>FFN Output</code> has <strong>excess kurtosis = 443.45 (177.24$\sigma$ spike!)</strong>. Naive INT4 drops Top-1 retrieval from 100% to 68.8%; protecting just <strong>1% outlier channels in FP16</strong> cuts worst-case cosine drift by <strong>22%</strong>.</li>
+        <li><strong>Default HDF5 GZIP is a trap:</strong> On 256&nbsp;MiB <code>float64</code> HDF5, <code>GZIP-4</code> gives $1.15\times$ at <strong>50.7&nbsp;MB/s write</strong> (161&times; slower than raw!). <code>SZ3(1e-3)</code> achieves <strong>34.97&times; at 423&nbsp;MB/s write</strong>, and pure C17 <code>pthreads</code> scales to <strong>8,786&nbsp;MB/s encode / 7,546&nbsp;MB/s decode (16 cores)</strong>.</li>
+        <li><strong>JPEG erases faint science:</strong> On NASA's Hubble Deep Field, <code>JPEG Q=20</code> ($67.97\times$) <strong>erases 36.3% of all faint galaxies/stars</strong> (<code>StarRecall=0.637</code>). On 16-bit microscopy, it hallucinates an extra cell ($20\to 21$). Error-bounded C17 preserves <strong>98.7% of Hubble sources</strong> and <strong>0.0% cell count error</strong>.</li>
+      </ol>
+
+      <h2 class="sec" id="s2">2. Case Study I: Climate Reanalysis (NaN Masks) &amp; Clinical ECG</h2>
+      <figure class="latex-fig">
+        <img src="figures/fig06_rw_science_climate_ecg.png" alt="NOAA Climate Reanalysis and Clinical ECG compression results">
+        <figcaption><strong>Figure 1 (Lab RW01):</strong> <em>(a)</em> NOAA air temperature rate–distortion. <em>(b)</em> Mean anomaly drift vs. spatial gradient error. <em>(c)</em> Global ERSSTv5 error map ($\varepsilon=10^{-2}$°C) with <strong>0 NaN land-mask corruptions</strong>. <em>(d)</em> MIT-BIH clinical ECG R-peak preservation.</figcaption>
+      </figure>
+      <div class="table-wrap"><table class="booktabs">
+        <thead><tr><th>Dataset</th><th>Codec</th><th>CR</th><th>Dec MB/s</th><th>$L_\infty$</th><th>Anom. (°C)</th><th>Grad Err</th><th>p99 F1 / NaN</th></tr></thead>
+        <tbody>
+          <tr><td><code>air_temp</code></td><td>GZIP-4 (lossless)</td><td>3.84&times;</td><td>580.1</td><td>0</td><td>0</td><td>0</td><td>1.0000 / 0</td></tr>
+          <tr><td><code>air_temp</code></td><td>Blosc2 (BitShuf+Zstd)</td><td>2.80&times;</td><td><strong>4,989.5</strong></td><td>0</td><td>0</td><td>0</td><td>1.0000 / 0</td></tr>
+          <tr><td><code>air_temp</code></td><td>ZFP (<code>tol=1e-1</code>)</td><td>5.78&times;</td><td>1,068.5</td><td>1.54e-2</td><td>6.48e-4</td><td>1.06e-3</td><td>0.9738 / 0</td></tr>
+          <tr><td><code>air_temp</code></td><td>SZ3 ($\varepsilon=10^{-1}$)</td><td><strong>14.66&times;</strong></td><td>552.1</td><td>1.00e-1</td><td>4.31e-2</td><td>2.52e-2</td><td>0.9712 / 0</td></tr>
+          <tr><td><code>ersstv5</code> (31.4% NaN)</td><td>C17 Lorenzo ($10^{-1}$)</td><td><strong>10.75&times;</strong></td><td>—</td><td>1.00e-1</td><td>1.59e-3</td><td>9.50e-2</td><td><strong>0 NaN err</strong></td></tr>
+          <tr><td><code>ersstv5</code> (31.4% NaN)</td><td>C17 Lorenzo ($10^{-2}$)</td><td>8.48&times;</td><td>—</td><td>1.00e-2</td><td>1.85e-4</td><td>9.51e-3</td><td><strong>0 NaN err</strong></td></tr>
+        </tbody>
+      </table></div>
+
+      <h2 class="sec" id="s3">3. Case Study II: Pretrained Transformer (<code>all-MiniLM-L6-v2</code>)</h2>
+      <figure class="latex-fig">
+        <img src="figures/fig07_rw_ml_transformer.png" alt="all-MiniLM-L6-v2 kurtosis and embedding drift">
+        <figcaption><strong>Figure 2 (Lab RW02):</strong> <em>(a)</em> Real weight excess kurtosis exposing the <strong>443.45 / 177.24$\sigma$ spike</strong> in <code>FFN Output</code>. <em>(b)</em> Semantic cosine-similarity drift &amp; Spearman $\rho$ across quantization formats. <em>(c)</em> 22.71M-parameter checkpoint size (MB).</figcaption>
+      </figure>
+      <div class="table-wrap"><table class="booktabs">
+        <thead><tr><th>Format</th><th>Size (MB)</th><th>CR</th><th>Bits/P</th><th>max|&Delta;cos|</th><th>Spearman $\rho$</th><th>Top-1 (%)</th><th>RMSE</th></tr></thead>
+        <tbody>
+          <tr><td>FP32 (raw)</td><td>90.85</td><td>1.00&times;</td><td>32.00</td><td>0.0000</td><td>1.0000</td><td><strong>100.0</strong></td><td>0</td></tr>
+          <tr><td>FP32 + Blosc2</td><td>76.09</td><td>1.19&times;</td><td>26.80</td><td>0.0000</td><td>1.0000</td><td><strong>100.0</strong></td><td>0</td></tr>
+          <tr><td>FP16 / BF16</td><td>45.88</td><td>1.98&times;</td><td>16.16</td><td>0.0001 / 0.0012</td><td>1.0000</td><td><strong>100.0</strong></td><td>1.2e-5 / 2.4e-3</td></tr>
+          <tr><td>INT8 per-channel</td><td>23.60</td><td>3.85&times;</td><td>8.31</td><td>0.0086</td><td>0.9995</td><td>93.8</td><td>5.53e-3</td></tr>
+          <tr><td>INT4 block-32 (naive)</td><td><strong>13.56</strong></td><td><strong>6.70&times;</strong></td><td>4.78</td><td>0.1091</td><td>0.9668</td><td>68.8</td><td>6.07e-2</td></tr>
+          <tr><td><strong>INT4 + FP16 (1% outliers)</strong></td><td>13.90</td><td>6.54&times;</td><td>4.89</td><td><strong>0.0848</strong></td><td><strong>0.9755</strong></td><td>68.8</td><td>5.89e-2</td></tr>
+        </tbody>
+      </table></div>
+
+      <h2 class="sec" id="s4">4. Case Study III: HDF5 Filter Shootout &amp; 1–16 Core Scaling</h2>
+      <figure class="latex-fig">
+        <img src="figures/fig08_rw_hpc_hdf5_scaling.png" alt="HDF5 filter shootout, chunk sweep, and 1-16 core C17 scaling">
+        <figcaption><strong>Figure 3 (Lab RW03):</strong> <em>(a)</em> 256&nbsp;MiB HDF5 filter shootout. <em>(b)</em> Chunk-size sensitivity (SZ3 peaks at 2&nbsp;MiB). <em>(c)</em> Zero-dependency C17 POSIX <code>pthreads</code> scaling cleanly past the <strong>3.5&nbsp;GB/s local NVMe Roofline</strong> at 8 cores (<strong>7.55&nbsp;GB/s decode / 8.79&nbsp;GB/s encode at 16 cores</strong>).</figcaption>
+      </figure>
+
+      <h2 class="sec" id="s5">5. Case Study IV (Part A): Image Processing Quantitative QoIs</h2>
+      <figure class="latex-fig">
+        <img src="figures/fig09_rw_imaging_qoi.png" alt="Quantitative imaging QoIs across photo, microscopy, and Hubble">
+        <figcaption><strong>Figure 4 (Lab RW04):</strong> Downstream task fidelity vs. compression ratio across <em>(a)</em> natural photo Canny edge F1, <em>(b)</em> 3D fluorescence microscopy segmentation Dice, and <em>(c)</em> NASA Hubble Deep Field faint star/galaxy recall.</figcaption>
+      </figure>
+
+      <h2 class="sec" id="s6">6. Case Study IV (Part B): Visual Failure-Mode Forensics</h2>
+      <figure class="latex-fig">
+        <img src="figures/fig10_rw_imaging_crops.png" alt="Visual failure-mode crops for microscopy and Hubble Deep Field">
+        <figcaption><strong>Figure 5 (Lab RW04):</strong> Side-by-side crops showing 8&times;8 JPEG blocking destroying nuclear texture (<em>top</em>, hallucinating $20\to 21$ cells) and faint Hubble galaxies (<em>bottom</em>, erasing 36.3% of sources), compared against error-bounded <code>C17 Lorenzo2D</code>.</figcaption>
+      </figure>
+
+      <h2 class="sec" id="s7">7. Production Migration Playbook</h2>
+      <div class="cbox">
+        <div class="box-title">Four Steps from Legacy CSV / GZIP to Modern Scientific I/O</div>
+        <strong>(1) Audit:</strong> Flag ASCII CSV, default HDF5 <code>gzip</code>, and 8-bit JPEG in front of quantitative pipelines.<br>
+        <strong>(2) Zero-Risk Lossless Win:</strong> Switch to Parquet+Zstd, Blosc2 (Bitshuffle+Zstd), or lossless WebP (2–5&times; smaller, 4–9&times; faster).<br>
+        <strong>(3) Error-Bounded Pilot:</strong> Sweep $\varepsilon$ with SZ3/ZFP/MGARD on 2&nbsp;MiB chunks, gating strictly on downstream QoIs and 0 violations / 0 NaN corruptions.<br>
+        <strong>(4) Parallelize &amp; Stamp Provenance:</strong> Scale chunks across cores/GPUs past NVMe bandwidth and record codec, version, $\varepsilon$, and SHA-256 checksums.
+      </div>
+
+      <h2 class="sec" id="s8">8. Reproducibility &amp; Downloadable Artifacts</h2>
+      <ul>
+        <li><strong>8-Page Compiled Booklet (PDF):</strong> <a href="compression4all_realworld_cases.pdf">compression4all_realworld_cases.pdf</a> (2.6&nbsp;MB, 0 LaTeX warnings)</li>
+        <li><strong>LaTeX Source:</strong> <a href="cases.tex">cases.tex</a> &amp; <a href="references.bib">references.bib</a></li>
+        <li><strong>Phase 1 Roadmap Monograph (10 pp.):</strong> <a href="index.html">Open Roadmap Monograph</a></li>
+        <li><strong>One-command reproduce (inside repo):</strong> <code>make all &amp;&amp; make test &amp;&amp; make test-sanitizers &amp;&amp; make realworld</code></li>
+      </ul>
+
+      <div class="paper-footer">
+        <strong>compression4all</strong> &bull; Phase 2 Real-World Case Studies &bull; Ubuntu 24.04 ARM64 (18-core OrbStack VM) &bull; MIT License
+      </div>
+    </article>
+  </main>
+
+  <script>
+    function setMode(mode) {
+      document.getElementById('web-view').classList.toggle('hidden', mode === 'pdf');
+      document.getElementById('pdf-view').classList.toggle('active', mode === 'pdf');
+      document.getElementById('btn-web').classList.toggle('active', mode !== 'pdf');
+      document.getElementById('btn-pdf').classList.toggle('active', mode === 'pdf');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+  </script>
+</body>
+</html>
