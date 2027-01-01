@@ -1,0 +1,1080 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>compression4all — Capstone Monograph &amp; Roadmap (LaTeX Web Edition)</title>
+  <meta name="description" content="10-page LaTeX capstone monograph: Academic Research & Industry Roadmaps in Scientific Data Compression — from Shannon's bits and IEEE-754 forensics to ML, Scientific Computing, and Exascale HPC.">
+  <meta name="author" content="Recep Erol">
+
+  <!-- Academic Serif & Monospace Fonts (Computer Modern / Latin Modern look) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;0,8..60,700;1,8..60,400&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <!-- KaTeX for exact LaTeX equation rendering -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" crossorigin="anonymous">
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js" crossorigin="anonymous"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js" crossorigin="anonymous"
+    onload="renderMathInElement(document.body, {
+      delimiters: [
+        {left: '$$', right: '$$', display: true},
+        {left: '\\[', right: '\\]', display: true},
+        {left: '$', right: '$', display: false},
+        {left: '\\(', right: '\\)', display: false}
+      ],
+      throwOnError: false
+    });"></script>
+
+  <style>
+    :root {
+      --slate: #0f172a;
+      --slate-soft: #334155;
+      --muted: #64748b;
+      --teal: #0f766e;
+      --teal-bg: #f0fdfa;
+      --teal-border: #0f766e;
+      --blue: #0284c7;
+      --amber: #b45309;
+      --red: #b91c1c;
+      --bg-page: #f4f5f7;
+      --bg-paper: #ffffff;
+      --bg-box: #f1f5f9;
+      --border: #cbd5e1;
+      --rule: #e2e8f0;
+      --font-serif: "Source Serif 4", "Latin Modern Roman", Georgia, "Times New Roman", serif;
+      --font-sans: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      background: var(--bg-page);
+      color: var(--slate);
+      font-family: var(--font-serif);
+      font-size: 16px;
+      line-height: 1.62;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* Top Sticky Academic Toolbar */
+    .toolbar {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(15, 23, 42, 0.96);
+      backdrop-filter: blur(8px);
+      color: #f8fafc;
+      border-bottom: 1px solid #1e293b;
+      padding: 10px 20px;
+      font-family: var(--font-sans);
+    }
+    .toolbar-inner {
+      max-width: 1280px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+      color: #fff;
+      font-weight: 700;
+      font-size: 14px;
+      letter-spacing: 0.02em;
+    }
+    .brand-tag {
+      background: var(--teal);
+      color: #fff;
+      font-size: 11px;
+      font-weight: 600;
+      padding: 2px 8px;
+      border-radius: 999px;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+    }
+    .toolbar-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 12px;
+      border-radius: 6px;
+      font-family: var(--font-sans);
+      font-size: 12.5px;
+      font-weight: 600;
+      text-decoration: none;
+      cursor: pointer;
+      border: 1px solid #334155;
+      background: #1e293b;
+      color: #e2e8f0;
+      transition: all 0.15s ease;
+    }
+    .btn:hover { background: #334155; color: #fff; }
+    .btn.active {
+      background: var(--teal);
+      border-color: var(--teal);
+      color: #fff;
+    }
+    .btn-primary {
+      background: #0284c7;
+      border-color: #0284c7;
+      color: #fff;
+    }
+    .btn-primary:hover { background: #0369a1; border-color: #0369a1; }
+
+    /* Main Layout: Sidebar TOC + Paper Container */
+    .layout {
+      max-width: 1280px;
+      margin: 24px auto 48px;
+      padding: 0 20px;
+      display: grid;
+      grid-template-columns: 260px minmax(0, 1fr);
+      gap: 28px;
+      align-items: start;
+    }
+
+    /* Sticky TOC */
+    .toc {
+      position: sticky;
+      top: 72px;
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 16px 16px 18px;
+      font-family: var(--font-sans);
+      font-size: 12.5px;
+      box-shadow: 0 1px 3px rgba(15, 23, 42, 0.06);
+      max-height: calc(100vh - 96px);
+      overflow-y: auto;
+    }
+    .toc-title {
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--muted);
+      margin: 0 0 10px;
+      padding-bottom: 6px;
+      border-bottom: 1px solid var(--rule);
+    }
+    .toc ol {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+    .toc a {
+      display: block;
+      color: var(--slate-soft);
+      text-decoration: none;
+      padding: 4px 8px;
+      border-radius: 4px;
+      line-height: 1.35;
+      border-left: 2px solid transparent;
+      transition: all 0.12s ease;
+    }
+    .toc a:hover {
+      background: var(--teal-bg);
+      color: var(--teal);
+      border-left-color: var(--teal);
+    }
+    .toc-meta {
+      margin-top: 14px;
+      padding-top: 12px;
+      border-top: 1px solid var(--rule);
+      font-size: 11.5px;
+      color: var(--muted);
+      line-height: 1.5;
+    }
+    .toc-meta a {
+      display: inline;
+      padding: 0;
+      border: none;
+      color: var(--blue);
+    }
+
+    /* LaTeX Paper Sheet */
+    .paper {
+      background: var(--bg-paper);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 44px 52px 52px;
+      box-shadow: 0 6px 24px rgba(15, 23, 42, 0.07);
+    }
+
+    /* Title Banner matching book/main.tex */
+    .latex-banner {
+      background: var(--slate);
+      color: #fff;
+      padding: 28px 32px;
+      border-radius: 4px;
+      margin-bottom: 22px;
+      border-left: 5px solid var(--teal);
+    }
+    .latex-kicker {
+      font-family: var(--font-sans);
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: #7dd3fc;
+      margin-bottom: 10px;
+    }
+    .latex-banner h1 {
+      margin: 0 0 6px;
+      font-size: 28px;
+      line-height: 1.18;
+      font-weight: 700;
+      color: #fff;
+    }
+    .latex-subtitle {
+      font-size: 18px;
+      color: rgba(255, 255, 255, 0.9);
+      margin: 0 0 12px;
+    }
+    .latex-desc {
+      font-size: 13.5px;
+      color: rgba(255, 255, 255, 0.78);
+      margin: 0 0 8px;
+    }
+    .latex-stack {
+      font-family: var(--font-sans);
+      font-size: 12px;
+      color: rgba(255, 255, 255, 0.68);
+      margin: 0;
+    }
+    .latex-stack code {
+      background: rgba(255, 255, 255, 0.12);
+      color: #e2e8f0;
+      padding: 1px 5px;
+      border-radius: 3px;
+    }
+
+    /* Callout boxes matching \cbox and \gbox */
+    .cbox, .gbox {
+      padding: 14px 18px;
+      margin: 16px 0;
+      font-size: 14.5px;
+      line-height: 1.56;
+      border-radius: 3px;
+    }
+    .cbox {
+      background: var(--teal-bg);
+      border: 1px solid var(--teal-border);
+      border-left-width: 4px;
+    }
+    .cbox-title {
+      font-family: var(--font-sans);
+      font-size: 12.5px;
+      font-weight: 700;
+      color: var(--teal);
+      margin-bottom: 4px;
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+    }
+    .gbox {
+      background: var(--bg-box);
+      border: 1px solid var(--border);
+      border-left-width: 4px;
+      border-left-color: var(--slate);
+    }
+    .gbox-title {
+      font-family: var(--font-sans);
+      font-size: 12.5px;
+      font-weight: 700;
+      color: var(--slate);
+      margin-bottom: 4px;
+    }
+
+    /* Section Headings with LaTeX Teal \titlerule */
+    .page-marker {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin: 34px 0 8px;
+      padding-top: 14px;
+      border-top: 1px dashed var(--border);
+      font-family: var(--font-sans);
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+    .page-marker.first { margin-top: 18px; padding-top: 0; border-top: none; }
+    h2.sec {
+      font-size: 21px;
+      font-weight: 700;
+      color: var(--slate);
+      margin: 4px 0 12px;
+      padding-bottom: 5px;
+      border-bottom: 2px solid var(--teal);
+      scroll-margin-top: 76px;
+    }
+    h3.sub {
+      font-size: 16.5px;
+      font-weight: 700;
+      color: var(--teal);
+      margin: 20px 0 8px;
+    }
+    p { margin: 0 0 11px; }
+    ul, ol { margin: 6px 0 12px; padding-left: 24px; }
+    li { margin-bottom: 5px; }
+    code {
+      font-family: var(--font-mono);
+      font-size: 0.87em;
+      background: #f1f5f9;
+      padding: 1px 4px;
+      border-radius: 3px;
+      color: #0f172a;
+    }
+    a.cite {
+      color: var(--blue);
+      text-decoration: none;
+      font-weight: 500;
+    }
+    a.cite:hover { text-decoration: underline; }
+
+    /* Booktabs-style academic tables */
+    .table-wrap {
+      overflow-x: auto;
+      margin: 14px 0 16px;
+    }
+    table.booktabs {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13.5px;
+      line-height: 1.45;
+    }
+    table.booktabs thead tr {
+      border-top: 2px solid var(--slate);
+      border-bottom: 1px solid var(--slate);
+    }
+    table.booktabs th {
+      text-align: left;
+      padding: 8px 10px;
+      font-family: var(--font-sans);
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--slate);
+      background: #f8fafc;
+    }
+    table.booktabs td {
+      padding: 8px 10px;
+      vertical-align: top;
+      border-bottom: 1px solid var(--rule);
+    }
+    table.booktabs tbody tr:last-child {
+      border-bottom: 2px solid var(--slate);
+    }
+    .table-caption {
+      font-family: var(--font-sans);
+      font-size: 12px;
+      color: var(--slate-soft);
+      margin-bottom: 6px;
+    }
+
+    /* Figures */
+    figure.latex-fig {
+      margin: 18px 0;
+      padding: 12px;
+      border: 1px solid var(--rule);
+      background: #fafbfc;
+      border-radius: 4px;
+      text-align: center;
+    }
+    figure.latex-fig img {
+      max-width: 100%;
+      height: auto;
+      border-radius: 2px;
+      display: block;
+      margin: 0 auto;
+    }
+    figure.latex-fig figcaption {
+      margin-top: 8px;
+      text-align: left;
+      font-size: 13px;
+      line-height: 1.48;
+      color: var(--slate-soft);
+    }
+    figure.latex-fig figcaption strong { color: var(--slate); }
+
+    /* Equation block */
+    .eq-block {
+      margin: 12px 0;
+      padding: 10px 14px;
+      background: #f8fafc;
+      border-left: 3px solid var(--blue);
+      overflow-x: auto;
+      text-align: center;
+    }
+
+    /* Bibliography */
+    ol.bib {
+      font-size: 13px;
+      line-height: 1.5;
+      padding-left: 0;
+      list-style: none;
+      counter-reset: ref;
+    }
+    ol.bib li {
+      padding-left: 36px;
+      text-indent: -36px;
+      margin-bottom: 6px;
+    }
+    .bib-num {
+      display: inline-block;
+      width: 34px;
+      text-indent: 0;
+      font-family: var(--font-mono);
+      font-size: 12px;
+      color: var(--blue);
+      font-weight: 600;
+    }
+
+    /* Inline PDF Viewer Mode */
+    #pdf-view {
+      display: none;
+      max-width: 1280px;
+      margin: 20px auto 48px;
+      padding: 0 20px;
+    }
+    #pdf-view.active { display: block; }
+    .pdf-frame-wrap {
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      overflow: hidden;
+      box-shadow: 0 6px 24px rgba(15, 23, 42, 0.08);
+    }
+    .pdf-frame-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 10px 16px;
+      background: #f8fafc;
+      border-bottom: 1px solid var(--border);
+      font-family: var(--font-sans);
+      font-size: 12.5px;
+      color: var(--slate-soft);
+    }
+    #pdf-frame {
+      width: 100%;
+      height: 85vh;
+      border: 0;
+      display: block;
+    }
+    #web-view.hidden { display: none; }
+
+    /* Footer */
+    .paper-footer {
+      margin-top: 28px;
+      padding-top: 12px;
+      border-top: 1px solid var(--slate);
+      text-align: center;
+      font-family: var(--font-sans);
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    /* Responsive */
+    @media (max-width: 960px) {
+      .layout { grid-template-columns: 1fr; }
+      .toc { position: static; max-height: none; }
+      .paper { padding: 26px 22px 32px; }
+    }
+
+    /* Print CSS */
+    @media print {
+      .toolbar, .toc, #pdf-view { display: none !important; }
+      body { background: #fff; }
+      .layout { display: block; margin: 0; padding: 0; max-width: none; }
+      .paper { border: none; box-shadow: none; padding: 0; }
+      .page-break { page-break-before: always; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Sticky Top Toolbar -->
+  <header class="toolbar">
+    <div class="toolbar-inner">
+      <a class="brand" href="#top">
+        <span>compression4all</span>
+        <span class="brand-tag">10-Page LaTeX Monograph</span>
+      </a>
+      <div class="toolbar-actions">
+        <button class="btn active" id="btn-web" onclick="setMode('web')">LaTeX Web Edition</button>
+        <button class="btn" id="btn-pdf" onclick="setMode('pdf')">Inline 10-Page PDF</button>
+        <a class="btn btn-primary" href="compression4all_roadmap.pdf" download>Download PDF</a>
+        <a class="btn" href="main.tex" target="_blank" rel="noopener">main.tex</a>
+        <a class="btn" href="references.bib" target="_blank" rel="noopener">references.bib</a>
+        <button class="btn" onclick="window.print()">Print</button>
+        <a class="btn" href="/">← Home</a>
+      </div>
+    </div>
+  </header>
+
+  <!-- Inline PDF Viewer Mode -->
+  <section id="pdf-view" aria-label="Inline PDF Viewer">
+    <div class="pdf-frame-wrap">
+      <div class="pdf-frame-bar">
+        <span><strong>compression4all_roadmap.pdf</strong> — Compiled with TeX Live 2023 (<code>pdflatex</code> + <code>bibtex</code>), exact 10 Letter pages, 21 IEEE citations</span>
+        <a href="compression4all_roadmap.pdf" target="_blank" rel="noopener" style="color:#0284c7;font-weight:600;text-decoration:none;">Open PDF in new tab ↗</a>
+      </div>
+      <iframe id="pdf-frame" src="compression4all_roadmap.pdf" title="compression4all 10-page LaTeX monograph PDF"></iframe>
+    </div>
+  </section>
+
+  <!-- Main Web LaTeX Monograph Mode -->
+  <main id="web-view" class="layout">
+    <aside class="toc" aria-label="Table of Contents">
+      <p class="toc-title">Contents (10-Page Edition)</p>
+      <ol>
+        <li><a href="#sec1">1. Executive Synthesis &amp; Taxonomy</a></li>
+        <li><a href="#sec2">2. Decision Matrix &amp; Math Notation</a></li>
+        <li><a href="#sec3">3. Hardware, Roofline &amp; Profiling</a></li>
+        <li><a href="#sec4">4. Production I/O &amp; GPU Stacks</a></li>
+        <li><a href="#sec5">5. Academic Roadmap I: Challenges</a></li>
+        <li><a href="#sec6">6. Academic Roadmap II: Neural &amp; Venues</a></li>
+        <li><a href="#sec7">7. Three Thesis &amp; Paper Blueprints</a></li>
+        <li><a href="#sec8">8. Industry Map, ML &amp; Careers</a></li>
+        <li><a href="#sec9">9. 90-Day Plan &amp; 10-Point Audit</a></li>
+        <li><a href="#sec10">10. Reading List &amp; References [1–21]</a></li>
+      </ol>
+      <div class="toc-meta">
+        <strong>Source Artifacts</strong><br>
+        <a href="compression4all_roadmap.pdf">compression4all_roadmap.pdf</a> (1.5 MB)<br>
+        <a href="main.tex">main.tex</a> · <a href="references.bib">references.bib</a> · <a href="Makefile">Makefile</a><br><br>
+        <strong>Companion Figures</strong><br>
+        <a href="figures/fig01_ieee754_bit_entropy.png" target="_blank">Fig A: IEEE-754 Bit Entropy</a><br>
+        <a href="figures/fig02_datascience_columnar_ooc.png" target="_blank">Fig B: Columnar &amp; OOC RAM</a>
+      </div>
+    </aside>
+
+    <article class="paper" id="top">
+      <!-- PAGE 1 -->
+      <div class="latex-banner">
+        <div class="latex-kicker">compression4all &bull; Capstone Monograph (10-Page Edition)</div>
+        <h1>What Comes Next After the Fundamentals:</h1>
+        <p class="latex-subtitle">Academic Research &amp; Industry Roadmaps in Scientific Data Compression</p>
+        <p class="latex-desc">From Information Theory and IEEE-754 Bit Forensics to Out-of-Core ML, Scientific Computing, and Exascale HPC</p>
+        <p class="latex-stack"><strong>Tech Stack:</strong> Zero-Dependency C17 (<code>libc4a</code>), Python (<code>NumPy/SciPy/Zstd/LZ4</code>), GDB/LLDB, Valgrind (Memcheck/Cachegrind/Massif)</p>
+      </div>
+
+      <div class="gbox">
+        <div class="gbox-title">Executive Abstract</div>
+        If you have completed the <code>compression4all</code> C17 codebase, stepped through IEEE-754 memory layouts in <code>gdb</code>/<code>lldb</code>, examined Valgrind Massif heap plateaus, and run all five Python domain labs, you already possess a rare advantage: you understand compression <em>below the black box</em>. This 10-page monograph answers the single question every ambitious young scientist asks next: <strong>&ldquo;Where do I go from here?&rdquo;</strong> It synthesizes a unified taxonomy of compression, catalogs the systems and hardware frontier, lays out open academic research grand challenges with three thesis-ready project blueprints, maps the production industry ecosystem and career tracks, provides a 90-day mastery syllabus, and concludes with an annotated canonical bibliography.
+      </div>
+
+      <div class="page-marker first"><span>Section 1</span><span>PDF Page 1 of 10</span></div>
+      <h2 class="sec" id="sec1">1. Executive Synthesis: Why Compression Moves Science Forward</h2>
+      <p>Across three decades of scientific computing, hardware trends have obeyed one relentless asymmetry: <strong>compute throughput scales much faster than memory, storage, and interconnect bandwidth.</strong> A single CPU or GPU core executes tens to hundreds of floating-point operations while waiting on a single cache line from DRAM, and hundreds of thousands while waiting on a shared parallel filesystem.</p>
+      <p>Whenever datasets exceed <strong>RAM</strong> (forcing out-of-core execution or triggering OOM kills) or exceed <strong>local NVMe SSD</strong> (spilling onto shared Lustre/GPFS/object tiers), compression ceases to be an archival afterthought. It becomes an <strong>algorithmic force multiplier</strong> that unlocks new resolution, larger ensemble sizes, faster checkpoint&ndash;restart cycles, and lower energy per scientific discovery.</p>
+
+      <h3 class="sub">1.1 Empirical Anchor: Five Verified Lessons from <code>compression4all</code></h3>
+      <ol>
+        <li><strong>Representation dominates raw codecs:</strong> On a smooth 512&nbsp;KiB <code>float64</code> PDE field, naive <code>LZ77 (C)</code> <em>expands</em> the data to $0.93\times$. Adding zero-loss <code>ByteShuffle</code> raises <code>LZ77 (C)</code> to $1.64\times$ and <code>Zstd-3</code> from $2.11\times$ to $2.69\times$.</li>
+        <li><strong>Columnar layout unlocks orders of magnitude:</strong> On 1M telemetry rows (41.01&nbsp;MB CSV), type-aware columnar compression with preconditioning cuts footprint to 8.49&nbsp;MB ($4.83\times$), with per-column ratios reaching $4{,}896\times$ on block-sorted station IDs.</li>
+        <li><strong>Out-of-core streaming decouples RAM from dataset size:</strong> On a 128&nbsp;MiB C17 benchmark (<code>/usr/bin/time -v</code>), peak RSS drops from 130.3&nbsp;MB (<code>inmem</code>) to 6.7&nbsp;MB (<code>ooc-compressed</code>, $19\times\downarrow$) while shrinking disk footprint to 8.05&nbsp;MB ($15.89\times\downarrow$).</li>
+        <li><strong>ML tolerates aggressive precision reduction:</strong> Compressing a 279,556-parameter MLP from <code>FP32</code> to block-wise <code>INT4+Zstd-6</code> cuts checkpoint size by $7.64\times$ (4.19 bits/param) with only $-0.20$ percentage points accuracy change.</li>
+        <li><strong>Pointwise bounds never automatically protect derivatives:</strong> In Lab&nbsp;04&rsquo;s 2D advection&ndash;diffusion PDE, 2D Lorenzo quantization at $\varepsilon = 10^{-1}$ gives $47.52\times$ with zero bound violations&mdash;yet explodes spatial gradient error $\|\nabla u - \nabla\hat{u}\|_2/\|\nabla u\|_2$ to <strong>25.6%</strong>!</li>
+      </ol>
+
+      <h3 class="sub">1.2 The Unified Compression Taxonomy</h3>
+      <p>Every compression algorithm in computer science, data engineering, ML, and HPC occupies one of five mathematical regimes:</p>
+      <div class="table-wrap">
+        <table class="booktabs">
+          <thead>
+            <tr>
+              <th>Regime</th>
+              <th>Error Guarantee</th>
+              <th>Core Mechanism / Primitives</th>
+              <th>Typical Ratio</th>
+              <th>Canonical Examples</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>1. Lossless</strong></td>
+              <td>Bit-exact (0 ULP)</td>
+              <td>Dictionary matching, entropy coding, reversible transforms (Shuffle, Delta, XOR)</td>
+              <td>$1.1\times$&ndash;$10\times$ (higher if sparse)</td>
+              <td>Zstd, LZ4, DEFLATE, Blosc2, Gorilla <a class="cite" href="#ref1">[1,</a><a class="cite" href="#ref2">2,</a><a class="cite" href="#ref3">3]</a></td>
+            </tr>
+            <tr>
+              <td><strong>2. Precision / Quantized</strong></td>
+              <td>Relative / step rounding per tensor or block</td>
+              <td>Exponent/mantissa truncation, FP16/BF16/FP8, symmetric/asymmetric INT8/INT4</td>
+              <td>$2\times$&ndash;$8\times$</td>
+              <td>FP8, LLM.int8(), QLoRA, AWQ <a class="cite" href="#ref4">[4,</a><a class="cite" href="#ref5">5,</a><a class="cite" href="#ref6">6]</a></td>
+            </tr>
+            <tr>
+              <td><strong>3. Error-Bounded Lossy</strong></td>
+              <td>Strict $|x_i-\hat{x}_i|\le\varepsilon$ or $\|x-\hat{x}\|_2\le\varepsilon$</td>
+              <td>Spatial/temporal prediction (Lorenzo, spline), transform + bit-plane coding, multilevel bases</td>
+              <td>$5\times$&ndash;$200\times$</td>
+              <td>SZ3, ZFP, MGARD, cuSZ <a class="cite" href="#ref7">[7,</a><a class="cite" href="#ref8">8,</a><a class="cite" href="#ref9">9,</a><a class="cite" href="#ref10">10]</a></td>
+            </tr>
+            <tr>
+              <td><strong>4. Feature / QoI-Preserving</strong></td>
+              <td>Bound on $Q(x)$ (gradients, topology, PDE invariants)</td>
+              <td>Constrained quantization, critical-point preservation, adaptive local error bounds</td>
+              <td>$5\times$&ndash;$100\times$</td>
+              <td>Topo-SZ, MGARD-QoI, cpSZ <a class="cite" href="#ref11">[11,</a><a class="cite" href="#ref9">9]</a></td>
+            </tr>
+            <tr>
+              <td><strong>5. Learned / Neural</strong></td>
+              <td>Rate&ndash;distortion optimal $\mathcal{L}=R+\lambda D$</td>
+              <td>Autoencoders, hyperpriors, implicit neural representations (INRs)</td>
+              <td>$10\times$&ndash;$500\times$ (media/grids)</td>
+              <td>Hyperprior, CoordNet, INR codecs <a class="cite" href="#ref12">[12]</a></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="cbox">
+        <div class="cbox-title">Mentor&rsquo;s First Law of Choosing a Compressor</div>
+        Never ask <em>&ldquo;What is the best compression algorithm?&rdquo;</em> Always ask three disciplined questions first: <strong>(1)</strong> What is my <em>hard bottleneck</em> (RAM, NVMe, network, archival cost, or FLOPs)? <strong>(2)</strong> What is my <em>sacred mathematical invariant</em> (bit-exactness, $|x_i-\hat{x}_i|\le\varepsilon$, downstream ML accuracy, or a derived physical QoI)? <strong>(3)</strong> Does my codec run <em>fast enough</em> to beat raw I/O on the target hardware?
+      </div>
+
+      <!-- Companion empirical figures from Labs 01 & 02 -->
+      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px;margin-top:14px;">
+        <figure class="latex-fig" style="margin:0;">
+          <img src="figures/fig01_ieee754_bit_entropy.png" alt="IEEE-754 bit-plane entropy and lossless preconditioning results">
+          <figcaption><strong>Companion Fig. A (Lab 01):</strong> Per-bit-plane Shannon entropy of scientific <code>float64</code> arrays and lossless preconditioning gains.</figcaption>
+        </figure>
+        <figure class="latex-fig" style="margin:0;">
+          <img src="figures/fig02_datascience_columnar_ooc.png" alt="Data science columnar compression and out-of-core RAM comparison">
+          <figcaption><strong>Companion Fig. B (Lab 02):</strong> 1M-row columnar footprint compression and 26.6&times; lower out-of-core peak RAM.</figcaption>
+        </figure>
+      </div>
+
+      <!-- PAGE 2 -->
+      <div class="page-marker page-break"><span>Section 2</span><span>PDF Page 2 of 10</span></div>
+      <h2 class="sec" id="sec2">2. Universal Engineering Decision Matrix &amp; Mathematical Reference</h2>
+      <p>One reason compression confuses newcomers is that different communities use the same words to mean completely different things. In database engineering, &ldquo;good&rdquo; means fast random-access decoding; in LLM serving, it means preserving perplexity at 4 bits per weight; in computational physics, it means keeping a solver stable and a spectrum uncorrupted.</p>
+
+      <h3 class="sub">2.1 Cross-Domain Compression Decision Matrix</h3>
+      <div class="table-wrap">
+        <table class="booktabs">
+          <thead>
+            <tr>
+              <th>Domain</th>
+              <th>Typical Bottleneck</th>
+              <th>Primary Error Metric</th>
+              <th>Recommended Stack</th>
+              <th>Red Flag / Trap</th>
+              <th>Next Frontier</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Data Science &amp; Analytics</strong></td>
+              <td>Disk footprint, CSV parse CPU, $&gt;$RAM joins</td>
+              <td>Bit-exact lossless (schema + type preserving)</td>
+              <td>Parquet/Arrow + Dict, RLE, Delta+Varint, Zstd/LZ4</td>
+              <td>Storing telemetry as CSV or row-wise JSON</td>
+              <td>Pushdown query execution directly on compressed vectors</td>
+            </tr>
+            <tr>
+              <td><strong>Machine Learning &amp; AI</strong></td>
+              <td>GPU VRAM, KV-cache BW, checkpoint I/O</td>
+              <td>Task accuracy, perplexity, calibration drift, loss</td>
+              <td>BF16/FP8 training; INT8/INT4 block quant (AWQ/GGUF); Zstd sharded checkpoints</td>
+              <td>Outlier channels crushing uniform tensor-wide INT8 scales</td>
+              <td>Sub-4-bit KV-cache compression; lossless coding of sparse gradients</td>
+            </tr>
+            <tr>
+              <td><strong>Scientific Computing</strong></td>
+              <td>Snapshot storage, post-processing I/O, FFT/vis latency</td>
+              <td>$L_\infty$, $L_2$, PSNR, <strong>plus</strong> QoIs ($\nabla u$, mass, spectra, topology)</td>
+              <td>Blosc2 (lossless); SZ3, ZFP, MGARD (error-bounded lossy); HDF5/Zarr filters</td>
+              <td>Validating only PSNR while derivatives or high-$k$ spectra explode</td>
+              <td>Solver-in-the-loop adaptive bounds; physics/topology guarantees</td>
+            </tr>
+            <tr>
+              <td><strong>Exascale HPC</strong></td>
+              <td>Parallel FS (Lustre/GPFS) contention, checkpoint wall time</td>
+              <td>Strict pointwise / relative bound + restart stability</td>
+              <td>ADIOS2, HDF5 plugin filters, cuSZ/nvCOMP on GPUs, node-local NVMe staging</td>
+              <td>Slow single-core codecs on fast NVMe ($B_{\text{codec}} &lt; B_{\text{stor}}$)</td>
+              <td>In-situ GPU compression overlapping compute and MPI/I/O</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h3 class="sub">2.2 Unified Mathematical Notation &amp; Core Identities</h3>
+      <div class="table-wrap">
+        <table class="booktabs">
+          <thead>
+            <tr>
+              <th>Symbol / Quantity</th>
+              <th>Exact Formula</th>
+              <th>Interpretation &amp; Engineering Significance</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td>Shannon Entropy</td><td>$H(X) = -\sum_{s\in\mathcal{S}} p(s)\log_2 p(s)$</td><td>Lower bound (bits/symbol) for any lossless prefix code <a class="cite" href="#ref13">[13]</a>.</td></tr>
+            <tr><td>Bit-Plane Entropy</td><td>$H_2(p_b) = -p_b\log_2 p_b - (1-p_b)\log_2(1-p_b)$</td><td>Exposes compressible exponent bits vs. noisy LSB mantissa bits.</td></tr>
+            <tr><td>Compression Ratio</td><td>$\mathrm{CR} = S_{\text{raw}} / S_{\text{comp}}$</td><td>Values $&gt;1$ shrink data; $&lt;1$ means framing overhead expanded data.</td></tr>
+            <tr><td>Pointwise $L_\infty$ Error</td><td>$\|x - \hat{x}\|_\infty = \max_i |x_i - \hat{x}_i|$</td><td>Strict guarantee enforced by SZ-style error-bounded lossy codecs.</td></tr>
+            <tr><td>$L_2$ Norm &amp; RMSE</td><td>$\|x-\hat{x}\|_2 = \sqrt{\sum_i e_i^2},\;\; \mathrm{RMSE} = \|e\|_2/\sqrt{N}$</td><td>Global energy of reconstruction error ($e_i = x_i - \hat{x}_i$).</td></tr>
+            <tr><td>PSNR (dB)</td><td>$20\log_{10}\!\left((\max x - \min x)/\mathrm{RMSE}\right)$</td><td>Scale-normalized signal quality; $+\infty$ for lossless codecs.</td></tr>
+            <tr><td>ULP Distance</td><td>$|\mathrm{ord}(x_i) - \mathrm{ord}(\hat{x}_i)|$</td><td>Representable IEEE-754 floats between $x_i$ and $\hat{x}_i$ ($0$ for $\pm 0.0$).</td></tr>
+            <tr><td>Effective Bandwidth</td><td>$B_{\text{eff}}^{-1} = (\mathrm{CR}\cdot B_{\text{stor}})^{-1} + B_{\text{codec}}^{-1}$</td><td>Serial read pipeline throughput combining storage and codec <a class="cite" href="#ref14">[14]</a>.</td></tr>
+            <tr><td>Break-Even Ratio</td><td>$\mathrm{CR}^* = (1 - B_{\text{stor}}/B_{\text{codec}})^{-1}$</td><td>Minimum CR where compressed reading beats raw reading ($B_{\text{codec}}&gt;B_{\text{stor}}$).</td></tr>
+            <tr><td>2D Lorenzo Predictor</td><td>$\hat{p}_{r,c} = \hat{x}_{r-1,c} + \hat{x}_{r,c-1} - \hat{x}_{r-1,c-1}$</td><td>Bilinear corner predictor using <em>reconstructed</em> $\hat{x}$ to avoid error drift.</td></tr>
+            <tr><td>Uniform Quantization</td><td>$q = \mathrm{round}\!\left((x - \hat{p})/(2\varepsilon)\right),\;\hat{x} = \hat{p} + 2\varepsilon q$</td><td>Guarantees $|x - \hat{x}|\le\varepsilon$ inside representable bin radius.</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h3 class="sub">2.3 Why Bit-Level Forensics Matter (The IEEE-754 Lesson)</h3>
+      <p>A classic mistake among beginners is subtracting two floats ($x_i - x_{i-1}$) as a &ldquo;lossless&rdquo; preconditioner: rounding errors and NaN/subnormal handling silently break bit-exactness! By contrast, bitwise <strong>XOR-delta</strong> ($b_i \oplus b_{i-1}$) and <strong>byte-shuffling</strong> are $100\%$ bijective on all $2^{64}$ bit patterns. Mapping IEEE-754 sign-magnitude bits onto a monotonic unsigned line in <code>c4a_ulp_diff_f64</code>:</p>
+      <div class="eq-block">
+        $$\mathrm{ord}(b) = \begin{cases} 2^{63} - (b \mathbin{\&} (2^{63}-1)) & \text{if sign bit } (b \gg 63) = 1,\\ b + 2^{63} & \text{if sign bit } (b \gg 63) = 0, \end{cases}$$
+      </div>
+      <p>ensures $\mathrm{ULP}(-0.0, +0.0) = 0$ and $\mathrm{ULP}(-\text{subnormal}_{\min}, +\text{subnormal}_{\min}) = 2$.</p>
+
+      <div class="gbox">
+        <div class="gbox-title">A Quick Sanity Rule for Every Paper or Production Pull Request</div>
+        Whenever you report a compression result, <strong>always</strong> publish a five-tuple: $(\text{Dataset + dtype},\; \mathrm{CR},\; B_{\text{enc}}/B_{\text{dec}},\; \text{Error Metric + } \varepsilon,\; \text{Violations} = 0)$.
+      </div>
+
+      <!-- PAGE 3 -->
+      <div class="page-marker page-break"><span>Section 3</span><span>PDF Page 3 of 10</span></div>
+      <h2 class="sec" id="sec3">3. Hardware &amp; Systems Frontier I: Memory Walls, Cache Hierarchies &amp; Profiling</h2>
+      <p>Algorithms live on silicon, not chalkboards. A compressor that saves $10\times$ storage while stalling on branch mispredictions, blowing L1 data caches, or blowing out peak RAM during streaming can easily <em>slow down</em> a real scientific pipeline.</p>
+
+      <figure class="latex-fig">
+        <img src="figures/fig05_hpc_roofline_io_crossover.png" alt="Empirical HPC Roofline Crossover and Out-of-Core Capacity Sizing">
+        <figcaption><strong>Figure 1: Empirical HPC Roofline Crossover &amp; Out-of-Core Capacity Sizing (Lab 05).</strong> <em>(a)</em> Effective read speedup $B_{\text{eff}}/B_{\text{storage}}$ derived from measured single-core C17 <code>Lorenzo2D</code> decode throughput (938.8&nbsp;MB/s, $\mathrm{CR}=15.89\times$) and idealized 8-core parallel scaling (7.51&nbsp;GB/s). <em>(b)</em> Staging a 10&nbsp;TB simulation dump onto a node with 256&nbsp;GB RAM and 2&nbsp;TB local NVMe SSD: raw fails outright; compressed fits at 629&nbsp;GB with 1.37&nbsp;TB free.</figcaption>
+      </figure>
+
+      <h3 class="sub">3.1 Reading the Roofline Crossover Across Storage Tiers</h3>
+      <ul>
+        <li><strong>Cold Archive / Object Store (100&nbsp;MB/s):</strong> Even a single-threaded C17 codec yields <strong>590.1&nbsp;MB/s effective throughput ($5.90\times$ faster)</strong> because network/archive latency dominates everything.</li>
+        <li><strong>Shared Parallel Filesystem (Lustre/GPFS, 500&nbsp;MB/s/node):</strong> Single-core hits <strong>839.6&nbsp;MB/s ($1.68\times$)</strong>, while 8 parallel cores hit <strong>3,860.8&nbsp;MB/s ($7.72\times$)</strong>. A 10&nbsp;TB restart drops from <strong>5.56 hours to 43.2 minutes</strong>.</li>
+        <li><strong>Local NVMe SSD (3,500&nbsp;MB/s):</strong> Single core drops to <strong>$0.26\times$ (CPU-bound!)</strong>. Crossing $1.0\times$ requires multicore chunk parallelism (8 cores $\to$ <strong>6,616.8&nbsp;MB/s, $1.89\times$</strong>), SIMD (AVX2/AVX-512/NEON), or hardware-native codecs (LZ4, Blosc2).</li>
+        <li><strong>Host DDR5 DRAM (50,000&nbsp;MB/s):</strong> Scalar CPU codecs cannot keep pace ($0.02\times$&ndash;$0.15\times$). Live RAM compression demands cache-resident SIMD kernels or GPU Tensor Core fusion (nvCOMP, cuSZ).</li>
+      </ul>
+
+      <h3 class="sub">3.2 Empirical Micro-Architecture Forensics (Valgrind Cachegrind &amp; Massif)</h3>
+      <div class="table-wrap">
+        <table class="booktabs">
+          <thead>
+            <tr><th>Profiler Metric</th><th>Measured Value</th><th>Systems Engineering Lesson</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>Memcheck Heap Safety</td><td><strong>0 bytes leaked</strong>, 0 errors</td><td>133 allocs / 133 frees cleanly paired across all codecs and outlier paths.</td></tr>
+            <tr><td>L1 Instruction Cache Miss</td><td><strong>0.00%</strong> (9,846 / 5.17B)</td><td>Compact C17 kernels stay 100% hot inside L1I; avoid bloated code generation.</td></tr>
+            <tr><td>L1 Data Cache Miss (D1)</td><td><strong>18.7%</strong> (23.3% reads)</td><td>Driven by 32&nbsp;KiB LZ77 hash-chain random probes and strided shuffle writes.</td></tr>
+            <tr><td>Branch Misprediction Rate</td><td><strong>4.2%</strong> (38.7M / 932.9M)</td><td>Variable-length Huffman bit loops stall pipelines &rarr; motivation for table-based tANS/FSE <a class="cite" href="#ref15">[15]</a>.</td></tr>
+            <tr><td>Massif Peak Heap (64&nbsp;MiB)</td><td><strong>64.01 &rarr; 11.25&nbsp;MiB</strong></td><td>Out-of-core 2&nbsp;MiB chunking bounds heap to $O(\text{chunk\_size})$, independent of dataset size.</td></tr>
+            <tr><td>Apple Silicon IPC (<code>/usr/bin/time -l</code>)</td><td><strong>2.92 IPC</strong> (1,133&nbsp;MB/s dec)</td><td>4.86B retired instructions / 1.66B cycles on 128&nbsp;MiB <code>ooc-compressed</code> stream.</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h3 class="sub">3.3 Design Pattern: Out-of-Core Compressed Streaming</h3>
+      <p>To reliably process datasets $10\times$&ndash;$100\times$ larger than RAM, enforce four invariants: <strong>(1) Independent fixed-size chunks</strong> (1&ndash;8&nbsp;MiB uncompressed); <strong>(2) Self-describing chunk index</strong> storing byte offsets, raw shape, codec ID, and $\varepsilon$; <strong>(3) Double-buffered async I/O</strong> overlapping disk read of chunk $k+1$ with decompression of chunk $k$; and <strong>(4) Scratch staging on local NVMe</strong> whenever compressed chunks fit.</p>
+
+      <!-- PAGE 4 -->
+      <div class="page-marker page-break"><span>Section 4</span><span>PDF Page 4 of 10</span></div>
+      <h2 class="sec" id="sec4">4. Hardware &amp; Systems Frontier II: Production I/O Stacks &amp; Accelerators</h2>
+      <p>You should <strong>never</strong> write a custom container format for a long-lived scientific archive when battle-tested, self-describing, filter-pluggable I/O ecosystems already exist.</p>
+
+      <h3 class="sub">4.1 The Modern Scientific &amp; Analytical Container Landscape</h3>
+      <div class="table-wrap">
+        <table class="booktabs">
+          <thead>
+            <tr><th>Container / Format</th><th>Primary Domain</th><th>Built-in / Plugin Codecs</th><th>Best Use Case &amp; Architectural Strength</th></tr>
+          </thead>
+          <tbody>
+            <tr><td><strong>Apache Parquet &amp; Arrow IPC</strong></td><td>Data Science, Analytics, ML Lakes</td><td>Snappy, LZ4, Zstd, Dict, RLE, Delta-BP</td><td>Columnar tabular data with predicate pushdown, row-group stats, zero-copy IPC, and cloud slicing.</td></tr>
+            <tr><td><strong>HDF5 / NetCDF-4</strong></td><td>Classic HPC, Climate, Physics</td><td>GZIP, SZIP, Bitshuffle, Blosc2, SZ3, ZFP, MGARD (<code>H5Z</code>)</td><td>Hierarchical N-D datasets with MPI-IO collective writes and CF-convention scientific metadata.</td></tr>
+            <tr><td><strong>Zarr v3</strong></td><td>Cloud-Native Science, Earth, Bio</td><td>Blosc, Zstd, LZ4, Sharding codec, Numcodecs filters</td><td>Object-store native (S3/GCS) chunked N-D arrays; no central lockfile; Dask/Xarray friendly.</td></tr>
+            <tr><td><strong>ADIOS2</strong></td><td>Exascale HPC, Co-processing</td><td>ZFP, SZ, MGARD, Blosc2, BZIP2</td><td>High-throughput streaming <em>and</em> file I/O (BP5) with in-situ coupling <a class="cite" href="#ref16">[16]</a>.</td></tr>
+            <tr><td><strong>GGUF / Safetensors</strong></td><td>ML Model Weights &amp; Deployment</td><td>FP16/BF16, Q8_0, Q4_K_M, IQ2&ndash;IQ4, Zstd</td><td>Memory-mapped (<code>mmap</code>), zero-copy LLM weight loading with block quantization.</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h3 class="sub">4.2 GPU &amp; Accelerator Compression: Moving Past the PCIe Wall</h3>
+      <ul>
+        <li><strong>GPU-Native Lossless (<code>nvCOMP</code>):</strong> Batched CUDA implementations of LZ4, Zstd, ANS, Bitcomp, and GDeflate deliver tens to hundreds of GB/s inside HBM, bypassing the CPU via GPUDirect Storage.</li>
+        <li><strong>GPU Error-Bounded Lossy (<code>cuSZ</code>, <code>cuSZp</code>, <code>ZFP-CUDA</code>):</strong> Parallelize Lorenzo prediction and quantization across GPU warps <a class="cite" href="#ref10">[10]</a>, shifting $B_{\text{codec}}$ from $\sim$1&nbsp;GB/s/core to <strong>50&ndash;300+&nbsp;GB/s/GPU</strong>.</li>
+        <li><strong>Compute-on-Compressed Hardware (FP8 / MXFP4 / INT4 Tensor Cores):</strong> Matrix engines multiply low-bit formats natively with hardware scaling factors (OCP MX formats), doubling compute throughput alongside cutting memory traffic.</li>
+      </ul>
+
+      <h3 class="sub">4.3 Building Your Own HDF5 / Zarr Plugin Filter (Bridge from C17)</h3>
+      <ol>
+        <li><strong>HDF5 Dynamically Loaded Filter (<code>H5Z</code>):</strong> Register a filter ID, implement the callback <code>c4a_filter(flags, cd_nelmts, cd_values, nbytes, *buf_size, **buf)</code>, encode <code>eps</code> and chunk shape in <code>cd_values[]</code>, compile as <code>libH5Zc4a.so</code>, and export <code>HDF5_PLUGIN_PATH</code>.</li>
+        <li><strong>Zarr / Numcodecs Wrapper:</strong> Wrap <code>c4a_py</code> in a 30-line subclass of <code>numcodecs.abc.Codec</code> implementing <code>encode(buf)</code>, <code>decode(buf, out)</code>, and a JSON config dict (<code>id</code>, <code>abs_bound</code>, <code>shape</code>).</li>
+      </ol>
+
+      <h3 class="sub">4.4 Sizing a Real Checkpoint&ndash;Restart Workflow (Data &gt; RAM and &gt; SSD)</h3>
+      <p>Consider an exascale-class fluid solver on 128 nodes (256&nbsp;GB RAM, 2&nbsp;TB NVMe each), writing a 10&nbsp;TB global checkpoint every 20 minutes:</p>
+      <ul>
+        <li><strong>Without compression:</strong> Exceeds every local tier; writing to Lustre at 64&nbsp;GB/s takes ~156&nbsp;s (~13% wasted runtime), and single-node analysis stalls for <strong>5.56 hours</strong> at 500&nbsp;MB/s.</li>
+        <li><strong>With error-bounded compression ($\mathrm{CR}=15.9\times$):</strong> Shrinks to <strong>629&nbsp;GB total</strong> (~5&nbsp;GB/node!). Local NVMe holds hundreds of checkpoints, write drops under 15&nbsp;s (&lt;1.3% overhead), and restart analysis drops to <strong>43 minutes</strong>.</li>
+      </ul>
+
+      <!-- PAGE 5 -->
+      <div class="page-marker page-break"><span>Section 5</span><span>PDF Page 5 of 10</span></div>
+      <h2 class="sec" id="sec5">5. Academic Research Roadmap I: Open Grand Challenges</h2>
+      <p>Pure bit-level entropy coding is largely mature (approaching Shannon limits via ANS/Zstd), whereas <em>semantic, physics-aware, and systems-integrated</em> scientific compression is wide open.</p>
+
+      <figure class="latex-fig">
+        <img src="figures/fig04_scicomp_pde_qoi.png" alt="2D PDE rate-distortion, derivative error amplification, spatial error map, and spectral distortion">
+        <figcaption><strong>Figure 2: The Central Open Problem of Scientific Lossy Compression (Lab 04, 2D Advection&ndash;Diffusion PDE).</strong> <em>(a)</em> Rate&ndash;distortion jumps far past the best lossless ratio ($1.43\times$). <em>(b)</em> Differentiating reconstructed data amplifies pointwise quantization error by ~2&ndash;3 orders of magnitude relative to field NRMSE. <em>(c)</em> Spatial error stays strictly bounded ($|u-\hat{u}|\le 10^{-3}$, 0 violations). <em>(d)</em> Yet a flat white-noise floor overwhelms the true high-wavenumber FFT spectrum above $k\approx 9$.</figcaption>
+      </figure>
+
+      <h3 class="sub">5.1 Grand Challenge 1: Physics-, Derivative-, and Topology-Preserving Compression</h3>
+      <ul>
+        <li><strong>Tight bounds on nonlinear QoIs:</strong> Linear functionals are addressed by MGARD&rsquo;s multilevel $L^2/H^s$ norms <a class="cite" href="#ref9">[9]</a>. Nonlinear QoIs (Lyapunov exponents, shock locations, cosmological halo mass functions) still lack tight, fast, provable compressors.</li>
+        <li><strong>Zero-spurious-feature guarantees:</strong> Compressing 3D turbulent vector fields at $&gt;20\times$ while guaranteeing <em>zero</em> created or destroyed critical points and preserving streamline connectivity.</li>
+        <li><strong>Energy- and mass-conserving projections:</strong> Coupling exact discrete conservation laws ($\sum \hat{u} = \sum u$) with local error bounds on arbitrary unstructured meshes.</li>
+      </ul>
+
+      <h3 class="sub">5.2 Grand Challenge 2: Compression-Aware Numerical Linear Algebra &amp; Iterative Solvers</h3>
+      <ul>
+        <li><strong>Mixed-precision &amp; compressed Krylov/multigrid solvers:</strong> Applying adaptive error-bounded compression to MPI ghost-zone exchanges or GMRES basis vectors to accelerate convergence without losing residual accuracy.</li>
+        <li><strong>Adjoint &amp; inverse-problem checkpointing:</strong> Scheduling $\varepsilon(t)$ across forward PDE timesteps in data assimilation, seismic FWI, and differentiable physics to trade tiny adjoint bias for $10\times$&ndash;$50\times$ larger horizons.</li>
+      </ul>
+
+      <h3 class="sub">5.3 Grand Challenge 3: Adaptive Formats for Non-Uniform Data</h3>
+      <p>Real frontier simulations run on <strong>Adaptive Mesh Refinement (AMR)</strong> hierarchies, <strong>unstructured finite-element meshes</strong>, <strong>N-body particle clouds</strong>, and <strong>sparse graph tensors</strong>. Designing cache-friendly, GPU-parallel predictors and error-bounded coders over irregular topologies without exploding metadata remains a flagship challenge.</p>
+
+      <!-- PAGE 6 -->
+      <div class="page-marker page-break"><span>Section 6</span><span>PDF Page 6 of 10</span></div>
+      <h2 class="sec" id="sec6">6. Academic Research Roadmap II: Learned Codecs, Progressive I/O &amp; Venues</h2>
+
+      <h3 class="sub">6.1 Grand Challenge 4: Learned / Neural Compression vs. Hardware Throughput</h3>
+      <p>Deep generative models and <strong>Implicit Neural Representations (INRs)</strong> routinely report $100\times$&ndash;$1000\times$ ratios, yet HPC centers rarely deploy them today because of four unsolved gaps:</p>
+      <ol>
+        <li><strong>Absence of hard pointwise error bounds:</strong> Neural decoders can hallucinate localized spikes. Hybrid designs (<em>INR/autoencoder predictor + error-bounded residual quantizer</em>) close this gap.</li>
+        <li><strong>Training/encoding cost:</strong> Fitting an INR per snapshot takes seconds to minutes on a GPU, vs. GB/s for <code>cuSZ</code>. Amortized, meta-learned, or few-step encoders are essential.</li>
+        <li><strong>Determinism &amp; reproducibility:</strong> Floating-point non-associativity across GPU generations breaks bit-identical reconstruction of entropy-coded latents <a class="cite" href="#ref12">[12]</a>.</li>
+        <li><strong>Generalization across regimes:</strong> Codecs trained on laminar flow can silently fail on rare shockwaves or extreme climate anomalies&mdash;the moments scientists care about most.</li>
+      </ol>
+
+      <h3 class="sub">6.2 Grand Challenge 5: Progressive Multiresolution Retrieval &amp; Benchmarks</h3>
+      <p>Progressive codecs (MGARD <a class="cite" href="#ref9">[9]</a>, ZFP progressive streams) let scientists fetch the coarsest 1% of bytes first, refine to 5% inside a region of interest, and pull 100% only for final plots. Open problems include QoI-driven progressive retrieval (&ldquo;stream bits until vorticity error $&lt;10^{-3}$&rdquo;) and standardized community benchmarks extending SDRBench and LibPressio.</p>
+
+      <h3 class="sub">6.3 Target Academic Publication Venues</h3>
+      <div class="table-wrap">
+        <table class="booktabs">
+          <thead>
+            <tr><th>Tier / Focus</th><th>Flagship Venues</th><th>What Reviewers Reward Most</th><th>Typical Metrics</th></tr>
+          </thead>
+          <tbody>
+            <tr><td><strong>Compression Theory</strong></td><td>IEEE <strong>DCC</strong>, IEEE Trans. Inf. Theory</td><td>Novel entropy coders, rate&ndash;distortion proofs, tight bounds</td><td>Bits/symbol, asymptotic rate, PSNR/CR</td></tr>
+            <tr><td><strong>HPC Systems &amp; I/O</strong></td><td>ACM/IEEE <strong>SC</strong>, <strong>IPDPS</strong>, <strong>HPDC</strong>, <strong>ICS</strong>, <strong>CLUSTER</strong></td><td>Supercomputer scale, GPU/SIMD throughput, HDF5/ADIOS2 integration <a class="cite" href="#ref17">[17]</a></td><td>GB/s, app wall time, scaling</td></tr>
+            <tr><td><strong>SciComp &amp; Vis</strong></td><td>SIAM <strong>SISC</strong>, IEEE <strong>TVCG</strong>/<strong>VIS</strong>, <strong>PacificVis</strong></td><td>Provable math invariants, PDE/spectral/topological guarantees <a class="cite" href="#ref11">[11]</a></td><td>QoI error, critical points, convergence</td></tr>
+            <tr><td><strong>Data Systems &amp; DBs</strong></td><td><strong>VLDB</strong>, ACM <strong>SIGMOD</strong>, IEEE <strong>ICDE</strong></td><td>Columnar encodings, vectorized compressed execution <a class="cite" href="#ref18">[18,</a><a class="cite" href="#ref3">3]</a></td><td>Query latency, scan GB/s, $/TB</td></tr>
+            <tr><td><strong>ML &amp; Neural Codecs</strong></td><td><strong>NeurIPS</strong>, <strong>ICML</strong>, <strong>ICLR</strong>, <strong>MLSys</strong></td><td>Quantization (FP4/INT4), KV-cache compression, learned priors <a class="cite" href="#ref5">[5,</a><a class="cite" href="#ref6">6]</a></td><td>Perplexity, accuracy, tokens/s, VRAM</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="cbox">
+        <div class="cbox-title">The Secret to Publishing Great Compression Papers</div>
+        Never evaluate on synthetic sine waves alone! Pair <strong>one clean synthetic field</strong> (for exact error analysis) with <strong>at least three real open scientific datasets</strong> (e.g., SDRBench: Hurricane ISABEL, NYX cosmology, SCALE-LETKF climate, S3D combustion, Miranda turbulence), compare fairly against <strong>current baselines</strong> (Zstd, Blosc2, SZ3, ZFP, MGARD), and report <strong>both</strong> rate&ndash;distortion and <strong>downstream scientific QoI impact</strong>.
+      </div>
+
+      <!-- PAGE 7 -->
+      <div class="page-marker page-break"><span>Section 7</span><span>PDF Page 7 of 10</span></div>
+      <h2 class="sec" id="sec7">7. Three Ready-to-Execute Thesis &amp; Research Paper Blueprints</h2>
+
+      <div class="gbox">
+        <div class="gbox-title">Blueprint 1: Derivative- &amp; Spectrum-Aware Adaptive Error-Bounded Compression (SciComp / SC / TVCG)</div>
+        <strong>Problem:</strong> Uniform pointwise bounds $\varepsilon$ waste bits in smooth quiescent regions while letting gradients ($\nabla u$) and high-$k$ FFT spectra drown in quantization noise (Figure&nbsp;2).<br>
+        <strong>Hypothesis:</strong> Partitioning a 2D/3D field into blocks with local $\varepsilon_B$ inversely proportional to local gradient/curvature magnitude&mdash;plus a spectral residual check&mdash;improves $\mathrm{CR}$ by $1.8\times$&ndash;$3.5\times$ at fixed gradient relative error.<br>
+        <strong>Methodology:</strong> Extend <code>c/codecs/eb_quant.c</code> with a per-block ($16\times 16$) quantized $\log_2(\varepsilon_B)$ map. Benchmark against uniform SZ3, ZFP, and MGARD on Miranda/JHTDB turbulence.<br>
+        <strong>First Milestone (Wk 1&ndash;3):</strong> Prototype block-wise $\varepsilon_B$ in <code>c4a_py</code> and Pareto-dominate Figure&nbsp;2(b).
+      </div>
+
+      <div class="gbox">
+        <div class="gbox-title">Blueprint 2: Cache-Aware SIMD + Branchless Entropy Coding for Out-of-Core Pipelines (Systems / IPDPS)</div>
+        <strong>Problem:</strong> Cachegrind showed an <strong>18.7% L1D miss rate</strong> and <strong>4.2% branch mispredict rate</strong> in scalar C17 <code>LZ77</code>/<code>Huffman</code>, stalling single-core decode at ~939&nbsp;MB/s&mdash;below a 3.5&nbsp;GB/s NVMe SSD.<br>
+        <strong>Hypothesis:</strong> Replacing scalar shuffle with cache-blocked NEON/AVX2 transpose and Huffman with table-based <strong>rANS/tANS</strong> <a class="cite" href="#ref15">[15]</a> cuts mispredicts below 1% and pushes single-core decode above <strong>3.5&nbsp;GB/s</strong>.<br>
+        <strong>Methodology:</strong> Keep <code>c/include/c4a.h</code> stable, add SIMD/tANS behind a feature flag, and profile with <code>cachegrind --cache-sim=yes --branch-sim=yes</code>, <code>perf stat</code>, and <code>/usr/bin/time -v</code>.<br>
+        <strong>First Milestone (Wk 1&ndash;3):</strong> Vectorize <code>c4a_byte_shuffle</code> for 8-byte doubles and verify L1D miss reduction.
+      </div>
+
+      <div class="gbox">
+        <div class="gbox-title">Blueprint 3: Hybrid Neural-Quantization Checkpointing with Provable $L_\infty$ Guarantees (AI4Science / NeurIPS / MLSys)</div>
+        <strong>Problem:</strong> Static ML quantization yields $7.6\times$ (Lab&nbsp;03), while scientific foundation-model training generates petabytes of <em>correlated</em> weight checkpoints and rollout trajectories.<br>
+        <strong>Hypothesis:</strong> Delta-encoding consecutive checkpoints plus outlier-aware block quantization and sparse strict-bound residual coding cuts multi-epoch storage by <strong>$12\times$&ndash;$30\times$</strong> with zero resume divergence.<br>
+        <strong>Methodology:</strong> Train a compact PDE surrogate (FNO or U-Net) for 50 epochs, checkpoint every 2 epochs, compare raw vs. Zstd vs. delta+INT4/INT8 vs. strict-bound residual coding across resume stability.<br>
+        <strong>First Milestone (Wk 1&ndash;3):</strong> Extend Lab&nbsp;03 to compare two consecutive epochs and measure parameter delta entropy.
+      </div>
+
+      <h3 class="sub">7.1 How to Avoid the Three Most Common Student Mistakes</h3>
+      <ul>
+        <li><strong>Mistake 1 &mdash; Warm OS page-cache benchmarking:</strong> Always distinguish cold storage (<code>drop_caches</code> / <code>O_DIRECT</code>) from warm page cache, and keep scratch files off VM bridge mounts (VirtioFS).</li>
+        <li><strong>Mistake 2 &mdash; Ignoring framing/metadata overhead:</strong> Always measure <em>actual serialized bytes on disk</em> across realistic chunk sizes.</li>
+        <li><strong>Mistake 3 &mdash; Apples-to-oranges ratios:</strong> Never compare a lossy ratio against a lossless ratio without showing $\varepsilon$, distortion metrics, and QoI checks side by side.</li>
+      </ul>
+
+      <!-- PAGE 8 -->
+      <div class="page-marker page-break"><span>Section 8</span><span>PDF Page 8 of 10</span></div>
+      <h2 class="sec" id="sec8">8. Industry &amp; Engineering Roadmap: Ecosystem, ML Trade-Offs &amp; Careers</h2>
+
+      <figure class="latex-fig">
+        <img src="figures/fig03_ml_quantization_tradeoff.png" alt="Empirical ML Weight Quantization Frontier">
+        <figcaption><strong>Figure 3: Empirical ML Weight Quantization Frontier (Lab 03, 279,556 FP32 Parameters).</strong> <em>(a)</em> Rate&ndash;accuracy trade-off from 32.00 down to 4.19 bits/param: lossless barely compresses dense weights ($1.17\times$), whereas block-wise <code>INT4+Zstd-6</code> achieves <strong>7.64&times;</strong> with only $-0.20$&nbsp;pp accuracy loss. <em>(b)</em> Magnitude distribution of $|w-\hat{w}|$ on hidden layer $W_2$.</figcaption>
+      </figure>
+
+      <h3 class="sub">8.1 Production Industry Codec Map</h3>
+      <div class="table-wrap">
+        <table class="booktabs">
+          <thead>
+            <tr><th>Library / Tool</th><th>Category</th><th>Signature Strength</th><th>Where You Meet It</th></tr>
+          </thead>
+          <tbody>
+            <tr><td><strong>LZ4</strong></td><td>Ultra-fast lossless</td><td>$&gt;3$&ndash;$5$&nbsp;GB/s decode/core; tiny latency</td><td>Kernel swap (<code>zram</code>), Spark, Kafka, game engines</td></tr>
+            <tr><td><strong>Zstandard (Zstd)</strong></td><td>Balanced lossless</td><td>FSE/tANS entropy, levels 1&ndash;22, custom dictionaries</td><td>Parquet, Linux kernel, cloud telemetry, backup</td></tr>
+            <tr><td><strong>Blosc2</strong></td><td>Meta-compressor</td><td>Cache-blocked SIMD Shuffle/Bitshuffle + threads</td><td>HDF5, Zarr, NumPy/SciPy arrays, financial ticks</td></tr>
+            <tr><td><strong>SZ3 / cuSZ</strong></td><td>Error-bounded lossy</td><td>Modular predictor framework; high scientific CR <a class="cite" href="#ref7">[7]</a></td><td>DOE/NSF HPC centers, climate, cosmology, X-ray</td></tr>
+            <tr><td><strong>ZFP</strong></td><td>Transform lossy</td><td>Fixed-rate random-access $4^d$ blocks; blazing speed <a class="cite" href="#ref8">[8]</a></td><td>Visualization, seismic, in-situ checkpoints</td></tr>
+            <tr><td><strong>MGARD</strong></td><td>Multilevel lossy</td><td>Rigorous guarantees on linear QoIs / $H^s$ norms <a class="cite" href="#ref9">[9]</a></td><td>Fusion (ITER/XGC), climate, adaptive reduction</td></tr>
+            <tr><td><strong>llama.cpp / vLLM</strong></td><td>LLM Quantization</td><td>Block-wise INT4/INT3, AWQ, FP8 KV-cache kernels <a class="cite" href="#ref6">[6]</a></td><td>Local inference, cloud LLM serving at scale</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h3 class="sub">8.2 Four High-Leverage Industry Career Tracks</h3>
+      <ol>
+        <li><strong>Storage, Database &amp; Cloud Infrastructure Engineer:</strong> Columnar engines, LSM-tree compaction codecs, dictionary-trained log pipelines (Snowflake, Databricks, ClickHouse, Cloudflare, AWS S3, DuckDB).</li>
+        <li><strong>ML Systems &amp; Inference Performance Engineer:</strong> FP8/INT4 quantization, KV-cache compression, sparse kernels, fast checkpoint loaders (NVIDIA, Google DeepMind, Meta, Anthropic, vLLM).</li>
+        <li><strong>HPC I/O &amp; Research Software Engineer (RSE):</strong> Integrating SZ3/ZFP/MGARD into HDF5/ADIOS2/Zarr at national labs (Argonne, ORNL, LLNL, NERSC, CERN, ECMWF).</li>
+        <li><strong>Video, Audio &amp; Spatial Media Codec Engineer:</strong> AV1/HEVC/VVC, AR/VR, LiDAR point clouds, medical DICOM imaging, hardware ASIC constraints.</li>
+      </ol>
+
+      <h3 class="sub">8.3 Open-Source Contributions That Build an Unbeatable Portfolio</h3>
+      <p>Submit focused PRs to <strong>LibPressio</strong>, <strong>c-blosc2</strong>, <strong>Zarr-Python / Numcodecs</strong>, <strong>Apache Arrow / Parquet</strong>, or <strong>HDF5 filter plugins</strong>. A single merged bugfix with a clean benchmark and Valgrind trace outweighs ten resume buzzwords.</p>
+
+      <!-- PAGE 9 -->
+      <div class="page-marker page-break"><span>Section 9</span><span>PDF Page 9 of 10</span></div>
+      <h2 class="sec" id="sec9">9. The 90-Day Mastery Plan &amp; Pre-Flight Audit Checklist</h2>
+
+      <h3 class="sub">9.1 Week-by-Week 90-Day Roadmap</h3>
+      <div class="table-wrap">
+        <table class="booktabs">
+          <thead>
+            <tr><th>Weeks</th><th>Theme</th><th>Hands-On Technical Objectives</th><th>Concrete Deliverable</th></tr>
+          </thead>
+          <tbody>
+            <tr><td><strong>Wk 1&ndash;2</strong></td><td>Foundations &amp; Forensics</td><td>Re-implement one <code>libc4a</code> codec from memory; run <code>gdb</code>/<code>lldb</code> and Valgrind Memcheck + Cachegrind on your own dataset.</td><td>Blog note with real IEEE-754 hex dump &amp; bit-plane entropy plot.</td></tr>
+            <tr><td><strong>Wk 3&ndash;4</strong></td><td>Modern Entropy (ANS)</td><td>Study Duda&rsquo;s rANS/tANS <a class="cite" href="#ref15">[15]</a>; replace canonical Huffman in <code>c/codecs/huffman.c</code> with a 12-bit table rANS coder.</td><td>Branchless decoder benchmark showing mispredict drop.</td></tr>
+            <tr><td><strong>Wk 5&ndash;6</strong></td><td>Production Scientific Codecs</td><td>Install <code>LibPressio</code> or <code>SZ3</code>, <code>ZFP</code>, <code>MGARD</code>, <code>Blosc2</code>; benchmark all four on one real domain dataset (SDRBench).</td><td>Reproducible rate&ndash;distortion + QoI comparison table.</td></tr>
+            <tr><td><strong>Wk 7&ndash;8</strong></td><td>Container &amp; Plugin Integration</td><td>Package <code>libc4a</code> as a <code>Numcodecs</code> Zarr filter or HDF5 <code>H5Z</code> dynamically loaded plugin.</td><td>End-to-end read/write test from <code>h5py</code> or <code>xarray</code>.</td></tr>
+            <tr><td><strong>Wk 9&ndash;10</strong></td><td>Parallelism &amp; Hardware</td><td>Parallelize chunk encode/decode across OpenMP/pthreads or CUDA; compare DRAM, NVMe, and network Roofline crossovers.</td><td>Multi-core scaling curve + updated <code>bench_roofline_ooc</code> log.</td></tr>
+            <tr><td><strong>Wk 11&ndash;12</strong></td><td>Capstone / Open Source</td><td>Execute one Blueprint from Section&nbsp;7 <em>or</em> submit a documented benchmark/bugfix PR to an upstream scientific I/O repo.</td><td>Public GitHub repo, technical post, or workshop paper draft.</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h3 class="sub">9.2 The 10-Point Pre-Flight Scientific Compression Audit Checklist</h3>
+      <ol>
+        <li><strong>Bottleneck Identified:</strong> Measured whether RAM, NVMe, parallel FS, archive cost, or compute dominates&mdash;and checked $B_{\text{codec}}$ vs. $B_{\text{storage}}$?</li>
+        <li><strong>Data Layout Optimized First:</strong> Separated heterogeneous structs into homogeneous columnar/typed arrays before selecting a codec?</li>
+        <li><strong>IEEE-754 Edge Cases Handled:</strong> Properly preserves <code>NaN</code>, $\pm\infty$, subnormals, missing masks, and $-0.0/+0.0$ semantics?</li>
+        <li><strong>Zero-Violation Guarantee Tested:</strong> Automated check confirms <code>bound_violations == 0</code> across every element including boundaries and outliers?</li>
+        <li><strong>Downstream QoIs Verified:</strong> Validated gradients ($\nabla u$), conservation laws (mass/energy), FFT spectra, solver convergence, or ML accuracy?</li>
+        <li><strong>Worst-Case Framing Bounded:</strong> Graceful fallback to raw bytes when an incompressible burst arrives?</li>
+        <li><strong>Memory Footprint Constant ($O(\text{chunk})$):</strong> Verified under Valgrind Massif, <code>/usr/bin/time -v</code>, or <code>tracemalloc</code>?</li>
+        <li><strong>Self-Describing Provenance Saved:</strong> Records codec name, version, chunk shape, dtype, error mode, exact $\varepsilon$, and checksum?</li>
+        <li><strong>Long-Term Readability Protected:</strong> Open, standardized format (HDF5/Zarr/Parquet/Zstd) pinned with a reproducible decoder?</li>
+        <li><strong>Clean Sanitizer &amp; Leak Check:</strong> Passes <code>-Wall -Wextra -Werror</code>, ASan/UBSan, and Valgrind Memcheck with zero errors/leaks?</li>
+      </ol>
+
+      <div class="cbox">
+        <div class="cbox-title">A Final Word from Thirty Years in the Field</div>
+        When I started running numerical experiments, megabytes felt massive. Today, petabytes are routine and exabytes are arriving. Hardware will keep doubling FLOPs faster than bytes per second&mdash;meaning <strong>understanding information, bit layout, error tolerance, and memory hierarchy will remain a superpower for your entire career.</strong> Treat compression with the same mathematical respect you give your differential equations or neural architectures, and it will let you ask scientific questions your peers literally cannot fit on their machines.
+      </div>
+
+      <!-- PAGE 10 -->
+      <div class="page-marker page-break"><span>Section 10</span><span>PDF Page 10 of 10</span></div>
+      <h2 class="sec" id="sec10">10. Curated Annotated Reading List &amp; Canonical Bibliography</h2>
+      <ul>
+        <li><strong>Information Theory Bedrock:</strong> <em>Shannon (1948)</em> <a class="cite" href="#ref13">[13]</a>; <em>Huffman (1952)</em> <a class="cite" href="#ref19">[19]</a>; <em>Ziv &amp; Lempel (1977)</em> <a class="cite" href="#ref20">[20]</a>.</li>
+        <li><strong>Modern High-Speed Lossless:</strong> <em>Duda (2013)</em> <a class="cite" href="#ref15">[15]</a>; <em>Collet &amp; Kucherawy (2021)</em> <a class="cite" href="#ref1">[1]</a>; <em>Alted (2010)</em> <a class="cite" href="#ref2">[2]</a>; <em>Pelkonen et al. (2015)</em> <a class="cite" href="#ref3">[3]</a>.</li>
+        <li><strong>Roofline &amp; HPC Performance:</strong> <em>Williams, Waterman &amp; Patterson (2009)</em> <a class="cite" href="#ref14">[14]</a>; <em>Godoy et al. (2020)</em> <a class="cite" href="#ref16">[16]</a>.</li>
+        <li><strong>Error-Bounded Scientific Lossy:</strong> <em>Lindstrom (2014)</em> <a class="cite" href="#ref8">[8]</a>; <em>Di &amp; Cappello (2016)</em> <a class="cite" href="#ref21">[21]</a>; <em>Liang et al. (2023)</em> <a class="cite" href="#ref7">[7]</a>; <em>Ainsworth et al. (2018)</em> <a class="cite" href="#ref9">[9]</a>; <em>Cappello et al. (2019)</em> <a class="cite" href="#ref17">[17]</a>; <em>Tian et al. (2020)</em> <a class="cite" href="#ref10">[10]</a>; <em>Liang et al. (2020)</em> <a class="cite" href="#ref11">[11]</a>.</li>
+        <li><strong>ML Quantization &amp; Learned Compression:</strong> <em>Dettmers et al. (2022, 2023)</em> <a class="cite" href="#ref4">[4,</a><a class="cite" href="#ref5">5]</a>; <em>Lin et al. (2024)</em> <a class="cite" href="#ref6">[6]</a>; <em>Ball&eacute; et al. (2018)</em> <a class="cite" href="#ref12">[12]</a>.</li>
+      </ul>
+
+      <h3 class="sub">References (IEEE Format — matches <code>compression4all_roadmap.pdf</code>)</h3>
+      <ol class="bib">
+        <li id="ref1"><span class="bib-num">[1]</span>Y. Collet and M. Kucherawy, &ldquo;Zstandard compression and the &lsquo;application/zstd&rsquo; media type,&rdquo; <em>IETF RFC 8878</em>, 2021.</li>
+        <li id="ref2"><span class="bib-num">[2]</span>F. Alted, &ldquo;Why modern CPUs are starving and what can be done about it,&rdquo; <em>Computing in Science &amp; Engineering</em>, vol. 12, no. 2, pp. 68&ndash;71, 2010.</li>
+        <li id="ref3"><span class="bib-num">[3]</span>T. Pelkonen et al., &ldquo;Gorilla: A fast, scalable, in-memory time series database,&rdquo; <em>Proceedings of the VLDB Endowment</em>, vol. 8, no. 12, pp. 1816&ndash;1827, 2015.</li>
+        <li id="ref4"><span class="bib-num">[4]</span>T. Dettmers, M. Lewis, Y. Belkada, and L. Zettlemoyer, &ldquo;LLM.int8(): 8-bit matrix multiplication for transformers at scale,&rdquo; in <em>Advances in Neural Information Processing Systems (NeurIPS)</em>, vol. 35, pp. 30318&ndash;30332, 2022.</li>
+        <li id="ref5"><span class="bib-num">[5]</span>T. Dettmers, A. Pagnoni, A. Holtzman, and L. Zettlemoyer, &ldquo;QLoRA: Efficient finetuning of quantized LLMs,&rdquo; in <em>Advances in Neural Information Processing Systems (NeurIPS)</em>, vol. 36, 2023.</li>
+        <li id="ref6"><span class="bib-num">[6]</span>J. Lin et al., &ldquo;AWQ: Activation-aware weight quantization for LLM compression and acceleration,&rdquo; in <em>Proceedings of Machine Learning and Systems (MLSys)</em>, 2024.</li>
+        <li id="ref7"><span class="bib-num">[7]</span>X. Liang et al., &ldquo;SZ3: A modular framework for composing prediction-based error-bounded lossy compressors,&rdquo; <em>IEEE Transactions on Big Data</em>, vol. 9, no. 2, pp. 485&ndash;498, 2023.</li>
+        <li id="ref8"><span class="bib-num">[8]</span>P. Lindstrom, &ldquo;Fixed-rate compressed floating-point arrays,&rdquo; <em>IEEE Transactions on Visualization and Computer Graphics</em>, vol. 20, no. 12, pp. 2674&ndash;2683, 2014.</li>
+        <li id="ref9"><span class="bib-num">[9]</span>M. Ainsworth, O. Tugluk, B. Whitney, and S. Klasky, &ldquo;Multilevel techniques for compression and reduction of scientific data&mdash;the univariate case,&rdquo; <em>Computing and Visualization in Science</em>, vol. 19, no. 5&ndash;6, pp. 65&ndash;76, 2018.</li>
+        <li id="ref10"><span class="bib-num">[10]</span>J. Tian et al., &ldquo;cuSZ: An efficient GPU-based error-bounded lossy compression framework for scientific data,&rdquo; in <em>Proceedings of ACM PACT</em>, pp. 3&ndash;15, 2020.</li>
+        <li id="ref11"><span class="bib-num">[11]</span>X. Liang et al., &ldquo;Toward feature-preserving 2D and 3D vector field compression,&rdquo; in <em>Proceedings of IEEE PacificVis</em>, pp. 81&ndash;90, 2020.</li>
+        <li id="ref12"><span class="bib-num">[12]</span>J. Ball&eacute;, D. Minnen, S. Singh, S. J. Hwang, and N. Johnston, &ldquo;Variational image compression with a scale hyperprior,&rdquo; <em>International Conference on Learning Representations (ICLR)</em>, 2018.</li>
+        <li id="ref13"><span class="bib-num">[13]</span>C. E. Shannon, &ldquo;A mathematical theory of communication,&rdquo; <em>Bell System Technical Journal</em>, vol. 27, no. 3, pp. 379&ndash;423, 1948.</li>
+        <li id="ref14"><span class="bib-num">[14]</span>S. Williams, A. Waterman, and D. Patterson, &ldquo;Roofline: An insightful visual performance model for multicore architectures,&rdquo; <em>Communications of the ACM</em>, vol. 52, no. 4, pp. 65&ndash;76, 2009.</li>
+        <li id="ref15"><span class="bib-num">[15]</span>J. Duda, &ldquo;Asymmetric numeral systems: Entropy coding combining speed of Huffman coding with compression rate of arithmetic coding,&rdquo; <em>arXiv preprint arXiv:1311.2540</em>, 2013.</li>
+        <li id="ref16"><span class="bib-num">[16]</span>W. F. Godoy et al., &ldquo;ADIOS 2: The adaptable input output system. A framework for high-performance data management,&rdquo; <em>SoftwareX</em>, vol. 12, p. 100561, 2020.</li>
+        <li id="ref17"><span class="bib-num">[17]</span>F. Cappello et al., &ldquo;Use cases of lossy compression for floating-point data in scientific data sets,&rdquo; <em>International Journal of High Performance Computing Applications</em>, vol. 33, no. 6, pp. 1201&ndash;1220, 2019.</li>
+        <li id="ref18"><span class="bib-num">[18]</span>K. Zhao et al., &ldquo;Optimizing error-bounded lossy compression for scientific data by dynamic spline interpolation,&rdquo; in <em>Proceedings of IEEE ICDE</em>, pp. 1643&ndash;1654, 2021.</li>
+        <li id="ref19"><span class="bib-num">[19]</span>D. A. Huffman, &ldquo;A method for the construction of minimum-redundancy codes,&rdquo; <em>Proceedings of the IRE</em>, vol. 40, no. 9, pp. 1098&ndash;1101, 1952.</li>
+        <li id="ref20"><span class="bib-num">[20]</span>J. Ziv and A. Lempel, &ldquo;A universal algorithm for sequential data compression,&rdquo; <em>IEEE Transactions on Information Theory</em>, vol. 23, no. 3, pp. 337&ndash;343, 1977.</li>
+        <li id="ref21"><span class="bib-num">[21]</span>S. Di and F. Cappello, &ldquo;Fast error-bounded lossy HPC data compression with SZ,&rdquo; in <em>Proceedings of IEEE IPDPS</em>, pp. 730&ndash;739, 2016.</li>
+      </ol>
+
+      <div class="paper-footer">
+        <strong>compression4all</strong> &bull; Built &amp; verified in Ubuntu 24.04 ARM64 (OrbStack) &amp; macOS Apple Silicon &bull; C17 + Python + GDB/LLDB + Valgrind &bull; MIT License
+      </div>
+    </article>
+  </main>
+
+  <script>
+    function setMode(mode) {
+      const web = document.getElementById('web-view');
+      const pdf = document.getElementById('pdf-view');
+      const bWeb = document.getElementById('btn-web');
+      const bPdf = document.getElementById('btn-pdf');
+      if (mode === 'pdf') {
+        web.classList.add('hidden');
+        pdf.classList.add('active');
+        bWeb.classList.remove('active');
+        bPdf.classList.add('active');
+      } else {
+        pdf.classList.remove('active');
+        web.classList.remove('hidden');
+        bPdf.classList.remove('active');
+        bWeb.classList.add('active');
+      }
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+  </script>
+</body>
+</html>
