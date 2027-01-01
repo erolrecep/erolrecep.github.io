@@ -1,0 +1,1075 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>SciQR Live WASM App — ISO C17 QR Generator in Your Browser</title>
+  <meta name="description" content="Zero-server scientific QR Code Model 2 generator and ISO/IEC 18004 analyzer running the SciQR C17 engine natively in WebAssembly. Your files never leave your device." />
+  <style>
+    :root {
+      --bg: #f4f6f9;
+      --surface: #ffffff;
+      --border: #d5dce6;
+      --slate: #0f172a;
+      --text: #182230;
+      --muted: #5b6b7f;
+      --teal: #0f766e;
+      --teal-dark: #115e59;
+      --ok-bg: #f0fdfa;
+      --ok-border: #99f6e4;
+      --err-bg: #fef2f2;
+      --err-border: #fecaca;
+      --err-text: #991b1b;
+      --bar: #9fb4cc;
+      --mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    }
+
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: var(--sans);
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.45;
+    }
+
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: rgba(15, 23, 42, 0.96);
+      backdrop-filter: blur(8px);
+      color: #f8fafc;
+      border-bottom: 1px solid #1e293b;
+      padding: 11px 20px;
+    }
+    .topbar-inner {
+      max-width: 1240px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+      color: #fff;
+    }
+    .brand-mark {
+      width: 32px;
+      height: 32px;
+      background: var(--teal);
+      color: #fff;
+      font-family: var(--mono);
+      font-weight: 700;
+      font-size: 12px;
+      border-radius: 6px;
+      display: grid;
+      place-items: center;
+    }
+    .brand-title { font-size: 15px; font-weight: 700; }
+    .brand-sub { font-size: 11px; color: #94a3b8; font-family: var(--mono); }
+
+    .nav-links {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 14px;
+      font-size: 12.5px;
+    }
+    .nav-links a {
+      color: #cbd5e1;
+      text-decoration: none;
+      font-weight: 500;
+    }
+    .nav-links a:hover { color: #fff; }
+    .nav-links a.active { color: #5eead4; font-weight: 700; }
+    .engine-pill {
+      font-family: var(--mono);
+      font-size: 11px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: rgba(15, 118, 110, 0.25);
+      border: 1px solid #0f766e;
+      color: #99f6e4;
+    }
+
+    .intro-bar {
+      max-width: 1240px;
+      margin: 16px auto 0;
+      padding: 0 20px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      font-size: 12.5px;
+      color: var(--muted);
+    }
+    .privacy-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: var(--ok-bg);
+      color: #115e59;
+      border: 1px solid var(--ok-border);
+      border-radius: 999px;
+      padding: 3px 10px;
+      font-weight: 600;
+      font-size: 11.5px;
+    }
+    .cap-strip {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      font-family: var(--mono);
+      font-size: 11.5px;
+    }
+    .cap-strip strong { color: var(--text); }
+
+    .layout {
+      max-width: 1240px;
+      margin: 14px auto 34px;
+      padding: 0 20px;
+      display: grid;
+      grid-template-columns: minmax(340px, 1fr) minmax(360px, 1.15fr);
+      gap: 20px;
+    }
+    @media (max-width: 860px) {
+      .layout { grid-template-columns: 1fr; }
+    }
+
+    .panel {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 20px;
+      box-shadow: 0 1px 3px rgba(15, 23, 42, 0.04);
+    }
+    .panel h2 {
+      margin: 0 0 14px;
+      font-size: 13.5px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--muted);
+    }
+
+    .presets {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 10px;
+    }
+    .preset-btn {
+      font-size: 11px;
+      font-family: var(--mono);
+      padding: 4px 8px;
+      border-radius: 5px;
+      border: 1px solid var(--border);
+      background: #f8fafc;
+      color: var(--text);
+      cursor: pointer;
+    }
+    .preset-btn:hover { border-color: var(--teal); color: var(--teal); }
+
+    .field { margin-bottom: 12px; }
+    .field label {
+      display: block;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--muted);
+      margin-bottom: 5px;
+    }
+    textarea, select, input[type="number"] {
+      width: 100%;
+      padding: 9px 11px;
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      font-size: 13px;
+      font-family: inherit;
+      background: #fff;
+      color: var(--text);
+    }
+    textarea { font-family: var(--mono); resize: vertical; }
+
+    .divider {
+      display: flex;
+      align-items: center;
+      margin: 14px 0;
+      color: var(--muted);
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+    }
+    .divider::before, .divider::after {
+      content: "";
+      flex: 1;
+      border-bottom: 1px solid var(--border);
+    }
+    .divider span { padding: 0 10px; }
+
+    .dropzone {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      border: 1.5px dashed #9fb4cc;
+      background: #f9fbfd;
+      border-radius: 8px;
+      padding: 18px 14px;
+      cursor: pointer;
+      transition: border-color 0.15s, background 0.15s;
+    }
+    .dropzone:hover, .dropzone.dragover {
+      border-color: var(--teal);
+      background: var(--ok-bg);
+    }
+    .dropzone input[type="file"] {
+      position: absolute;
+      inset: 0;
+      opacity: 0;
+      cursor: pointer;
+    }
+    .dz-title { font-size: 13px; font-weight: 600; color: var(--text); }
+    .dz-hint { font-size: 11px; color: var(--muted); margin-top: 4px; }
+
+    .link-btn {
+      margin-top: 6px;
+      background: none;
+      border: none;
+      color: var(--teal);
+      font-size: 12px;
+      padding: 0;
+      cursor: pointer;
+      font-weight: 600;
+    }
+
+    .controls-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px 12px;
+      margin-top: 12px;
+    }
+    .color-field input[type="color"] {
+      width: 100%;
+      height: 36px;
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 2px;
+      background: #fff;
+      cursor: pointer;
+    }
+
+    .primary-btn {
+      width: 100%;
+      margin-top: 8px;
+      padding: 11px 16px;
+      border: none;
+      border-radius: 6px;
+      background: var(--teal);
+      color: #fff;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .primary-btn:hover { background: var(--teal-dark); }
+    .primary-btn:disabled { opacity: 0.6; cursor: wait; }
+
+    .secondary-btn {
+      display: inline-block;
+      padding: 7px 14px;
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      background: #fff;
+      color: var(--text);
+      font-size: 13px;
+      font-weight: 600;
+      text-decoration: none;
+    }
+    .secondary-btn:hover { background: #f4f6f9; }
+
+    .alert {
+      margin-top: 12px;
+      padding: 10px 12px;
+      border-radius: 6px;
+      font-size: 13px;
+    }
+    .alert.error { background: var(--err-bg); border: 1px solid var(--err-border); color: var(--err-text); }
+    .alert.info { background: var(--ok-bg); border: 1px solid var(--ok-border); color: #115e59; }
+
+    .qr-stage {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      background: #f9fbfd;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 18px;
+    }
+    .qr-stage img {
+      max-width: 100%;
+      max-height: 320px;
+      image-rendering: pixelated;
+      border: 1px solid #e5eaf1;
+      background: #fff;
+    }
+    .qr-actions {
+      margin-top: 12px;
+      display: flex;
+      gap: 10px;
+    }
+
+    .metrics-grid {
+      margin-top: 14px;
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 8px;
+    }
+    @media (max-width: 600px) {
+      .metrics-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+    .metric {
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 8px 10px;
+      background: #fcfdff;
+    }
+    .metric span {
+      display: block;
+      font-size: 10px;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--muted);
+    }
+    .metric strong { font-size: 13px; font-family: var(--mono); }
+
+    .detail-box {
+      margin-top: 14px;
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 10px 12px;
+      font-size: 12px;
+    }
+    .detail-row { margin-bottom: 8px; }
+    .detail-row:last-child { margin-bottom: 0; }
+    .detail-row span {
+      display: block;
+      font-size: 10px;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--muted);
+      margin-bottom: 2px;
+    }
+    .detail-row code { font-family: var(--mono); font-size: 11px; }
+    .mono-wrap { word-break: break-all; }
+    .detail-row pre {
+      margin: 0;
+      padding: 7px 9px;
+      background: #f4f6f9;
+      border-radius: 4px;
+      font-family: var(--mono);
+      font-size: 11px;
+      white-space: pre-wrap;
+      word-break: break-word;
+      max-height: 110px;
+      overflow: auto;
+    }
+
+    .penalty-section { margin-top: 16px; }
+    .penalty-section h3 {
+      margin: 0 0 8px;
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--muted);
+    }
+    .penalty-bars { display: flex; flex-direction: column; gap: 5px; }
+    .bar-row {
+      display: grid;
+      grid-template-columns: 28px 1fr 54px;
+      align-items: center;
+      gap: 8px;
+      font-family: var(--mono);
+      font-size: 11px;
+    }
+    .bar-track { height: 12px; background: #edf1f7; border-radius: 4px; overflow: hidden; }
+    .bar-fill { height: 100%; background: var(--bar); border-radius: 4px; }
+    .bar-row.chosen .bar-fill { background: var(--teal); }
+    .bar-row.chosen { font-weight: 700; color: var(--teal); }
+    .bar-val { text-align: right; }
+
+    .site-footer {
+      max-width: 1240px;
+      margin: 0 auto 30px;
+      padding: 0 20px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 8px;
+      font-size: 12px;
+      color: var(--muted);
+    }
+    .site-footer a { color: var(--teal); text-decoration: none; font-weight: 600; }
+    .site-footer a:hover { text-decoration: underline; }
+    .hidden { display: none !important; }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="../">
+        <span class="brand-mark">QR</span>
+        <div>
+          <div class="brand-title">SciQR Live Workbench</div>
+          <div class="brand-sub">ISO/IEC 18004 C17 &rarr; WebAssembly</div>
+        </div>
+      </a>
+      <nav class="nav-links" aria-label="Primary navigation">
+        <a href="../">&larr; Blog Story</a>
+        <a href="./" class="active">Live WASM App</a>
+        <a href="https://huggingface.co/spaces/erolrecep/sciqr" target="_blank" rel="noopener">Hugging Face Space &#8599;</a>
+        <a href="https://github.com/erolrecep/sciqr" target="_blank" rel="noopener">GitHub Repo &#8599;</a>
+        <span class="engine-pill" id="engine-status">Loading libsciqr.wasm&hellip;</span>
+      </nav>
+    </div>
+  </header>
+
+  <div class="intro-bar">
+    <span class="privacy-badge">100% Client-Side &middot; Files never leave your browser</span>
+    <div class="cap-strip">
+      <span>EC-L <strong id="cap-L">2953B</strong></span>
+      <span>EC-M <strong id="cap-M">2331B</strong></span>
+      <span>EC-Q <strong id="cap-Q">1663B</strong></span>
+      <span>EC-H <strong id="cap-H">1273B</strong></span>
+    </div>
+  </div>
+
+  <main class="layout">
+    <section class="panel">
+      <h2>1. Input Source</h2>
+      <div class="presets">
+        <button type="button" class="preset-btn" data-preset="url">Sample: DOI URL</button>
+        <button type="button" class="preset-btn" data-preset="notes">Sample: Lab Notes</button>
+        <button type="button" class="preset-btn" data-preset="json">Sample: JSON Metadata</button>
+      </div>
+
+      <form id="qr-form">
+        <div class="field">
+          <label for="text-input">URL, DOI, or Text Payload</label>
+          <textarea id="text-input" rows="4">https://erolrecep.github.io/sciqr/app/</textarea>
+        </div>
+
+        <div class="divider"><span>OR DROP ANY FILE</span></div>
+
+        <div class="field">
+          <label class="dropzone" for="file-input" id="dropzone">
+            <input id="file-input" type="file"
+              accept=".txt,.csv,.json,.md,.bib,.fasta,.tsv,.url,.webloc,.png,.jpg,.jpeg,.webp,.gif,.bmp,.svg,text/*,image/*" />
+            <span class="dz-title" id="dz-label">Click or drop a text file or image</span>
+            <span class="dz-hint">Supports .txt, .csv, .json, .fasta, .url, .webloc, .png, .jpg, .webp, .gif, .bmp, .svg</span>
+          </label>
+          <button type="button" class="link-btn hidden" id="clear-file-btn">Clear selected file</button>
+        </div>
+
+        <div class="controls-grid">
+          <div class="field">
+            <label for="ec-select">Error Correction</label>
+            <select id="ec-select">
+              <option value="0">L — Low (~7%)</option>
+              <option value="1" selected>M — Medium (~15%)</option>
+              <option value="2">Q — Quartile (~25%)</option>
+              <option value="3">H — High (~30%)</option>
+            </select>
+          </div>
+
+          <div class="field">
+            <label for="mask-select">Mask Pattern</label>
+            <select id="mask-select">
+              <option value="-1" selected>Auto-optimal</option>
+              <option value="0">Mask 0</option>
+              <option value="1">Mask 1</option>
+              <option value="2">Mask 2</option>
+              <option value="3">Mask 3</option>
+              <option value="4">Mask 4</option>
+              <option value="5">Mask 5</option>
+              <option value="6">Mask 6</option>
+              <option value="7">Mask 7</option>
+            </select>
+          </div>
+
+          <div class="field">
+            <label for="image-mode">Image Strategy</label>
+            <select id="image-mode">
+              <option value="inline" selected>Inline Data URI (Canvas compress)</option>
+              <option value="metadata">Provenance Metadata JSON</option>
+            </select>
+          </div>
+
+          <div class="field">
+            <label for="text-mode">Text File Strategy</label>
+            <select id="text-mode">
+              <option value="auto" selected>Exact / Auto</option>
+              <option value="metadata">Provenance Metadata JSON</option>
+              <option value="truncate">Truncate to Fit</option>
+            </select>
+          </div>
+
+          <div class="field">
+            <label for="scale-input">Module Scale (px)</label>
+            <input id="scale-input" type="number" min="2" max="32" value="10" />
+          </div>
+
+          <div class="field">
+            <label for="border-input">Quiet Zone (modules)</label>
+            <input id="border-input" type="number" min="0" max="12" value="4" />
+          </div>
+
+          <div class="field color-field">
+            <label for="fg-input">Foreground</label>
+            <input id="fg-input" type="color" value="#000000" />
+          </div>
+
+          <div class="field color-field">
+            <label for="bg-input">Background</label>
+            <input id="bg-input" type="color" value="#ffffff" />
+          </div>
+        </div>
+
+        <button type="submit" class="primary-btn" id="generate-btn" disabled>Initializing WASM&hellip;</button>
+      </form>
+
+      <div id="error-box" class="alert error hidden"></div>
+    </section>
+
+    <section class="panel">
+      <h2>2. Generated PNG &amp; Diagnostics</h2>
+
+      <div class="qr-stage">
+        <img id="qr-image" alt="Generated QR code PNG" />
+        <div class="qr-actions">
+          <a id="download-link" class="secondary-btn" href="#" download="sciqr_output.png">Download PNG</a>
+          <a id="open-link" class="secondary-btn" href="#" target="_blank" rel="noopener">Open PNG</a>
+        </div>
+      </div>
+
+      <div id="note-box" class="alert info hidden"></div>
+
+      <div class="metrics-grid">
+        <div class="metric"><span>Version / Size</span><strong id="m-version">&mdash;</strong></div>
+        <div class="metric"><span>EC / Mode</span><strong id="m-ecmode">&mdash;</strong></div>
+        <div class="metric"><span>Mask Pattern</span><strong id="m-mask">&mdash;</strong></div>
+        <div class="metric"><span>Codewords</span><strong id="m-cw">&mdash;</strong></div>
+        <div class="metric"><span>RS Blocks</span><strong id="m-blocks">&mdash;</strong></div>
+        <div class="metric"><span>Capacity Used</span><strong id="m-cap">&mdash;</strong></div>
+        <div class="metric"><span>Dark Ratio</span><strong id="m-dark">&mdash;</strong></div>
+        <div class="metric"><span>WASM Encode</span><strong id="m-time">&mdash;</strong></div>
+      </div>
+
+      <div class="detail-box">
+        <div class="detail-row"><span>Input Strategy</span><code id="d-strategy"></code></div>
+        <div class="detail-row"><span>SHA-256 (FIPS 180-4, C17 WASM)</span><code id="d-sha" class="mono-wrap"></code></div>
+        <div class="detail-row"><span>Encoded / Original</span><code id="d-bytes"></code></div>
+        <div class="detail-row"><span>Payload Preview</span><pre id="d-preview"></pre></div>
+      </div>
+
+      <div class="penalty-section">
+        <h3>ISO/IEC 18004 Mask Penalty Scores (lower is better)</h3>
+        <div class="penalty-bars" id="penalty-bars"></div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <span>SciQR &middot; Need server-side hosted full-res links? Try the <a href="https://huggingface.co/spaces/erolrecep/sciqr" target="_blank" rel="noopener">Hugging Face Spaces Flask + Docker edition</a>.</span>
+    <span><a href="../">&larr; Read the Story of QR Code</a> &middot; <a href="https://github.com/erolrecep/sciqr" target="_blank" rel="noopener">Source on GitHub</a></span>
+  </footer>
+
+  <script type="module">
+    import createSciQR from "./sciqr_wasm.js";
+
+    const EC_NAMES = ["L", "M", "Q", "H"];
+    const PRESETS = {
+      url: "https://doi.org/10.1038/s41586-020-2649-2",
+      notes: "Experiment #42\nSample: H2O-AuNP (20 nm)\nTemp: 298.15 K\nWavelength: 532 nm\nResult: SNR = 41.2 dB",
+      json: JSON.stringify({
+        project: "sciqr",
+        specimen: "LAB-2026-1231",
+        temp_c: 23.4,
+        ph: 7.42,
+        verified: true
+      }, null, 2)
+    };
+
+    const form = document.getElementById("qr-form");
+    const textInput = document.getElementById("text-input");
+    const fileInput = document.getElementById("file-input");
+    const dropzone = document.getElementById("dropzone");
+    const dzLabel = document.getElementById("dz-label");
+    const clearFileBtn = document.getElementById("clear-file-btn");
+    const generateBtn = document.getElementById("generate-btn");
+    const engineStatus = document.getElementById("engine-status");
+    const errorBox = document.getElementById("error-box");
+    const noteBox = document.getElementById("note-box");
+
+    let wasm = null;
+    let currentBlobUrl = null;
+    const textEnc = new TextEncoder();
+    const textDec = new TextDecoder("utf-8", { fatal: false });
+
+    function hexToRgbInt(hex) {
+      const clean = hex.replace("#", "");
+      return parseInt(clean, 16) >>> 0;
+    }
+
+    function sha256OfBytes(bytes) {
+      const ptr = wasm._sciqr_wasm_alloc(bytes.length);
+      wasm.HEAPU8.set(bytes, ptr);
+      const hex = wasm.UTF8ToString(wasm._sciqr_wasm_sha256_hex(ptr, bytes.length));
+      wasm._sciqr_wasm_free(ptr);
+      return hex;
+    }
+
+    function showError(msg) {
+      errorBox.textContent = msg;
+      errorBox.classList.remove("hidden");
+    }
+
+    function hideError() {
+      errorBox.classList.add("hidden");
+    }
+
+    function updateFileLabel() {
+      const f = fileInput.files && fileInput.files[0];
+      if (f) {
+        dzLabel.textContent = `Selected: ${f.name} (${f.size.toLocaleString()} bytes)`;
+        clearFileBtn.classList.remove("hidden");
+      } else {
+        dzLabel.textContent = "Click or drop a text file or image";
+        clearFileBtn.classList.add("hidden");
+      }
+    }
+
+    fileInput.addEventListener("change", updateFileLabel);
+    clearFileBtn.addEventListener("click", () => {
+      fileInput.value = "";
+      updateFileLabel();
+    });
+
+    ["dragenter", "dragover"].forEach((ev) => {
+      dropzone.addEventListener(ev, (e) => {
+        e.preventDefault();
+        dropzone.classList.add("dragover");
+      });
+    });
+    ["dragleave", "drop"].forEach((ev) => {
+      dropzone.addEventListener(ev, (e) => {
+        e.preventDefault();
+        dropzone.classList.remove("dragover");
+      });
+    });
+    dropzone.addEventListener("drop", (e) => {
+      if (e.dataTransfer?.files?.length) {
+        fileInput.files = e.dataTransfer.files;
+        updateFileLabel();
+      }
+    });
+
+    document.querySelectorAll(".preset-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        fileInput.value = "";
+        updateFileLabel();
+        textInput.value = PRESETS[btn.dataset.preset];
+        if (wasm) runGenerate();
+      });
+    });
+
+    function bytesToBase64(bytes) {
+      let binary = "";
+      const chunk = 0x8000;
+      for (let i = 0; i < bytes.length; i += chunk) {
+        binary += String.fromCharCode(...bytes.subarray(i, i + chunk));
+      }
+      return btoa(binary);
+    }
+
+    function isImageFile(file) {
+      return (file.type && file.type.startsWith("image/")) ||
+        /\.(png|jpe?g|webp|gif|bmp|svg)$/i.test(file.name);
+    }
+
+    function utf8SafeTruncate(bytes, maxBytes) {
+      const suffix = textEnc.encode("...[truncated]");
+      if (bytes.length <= maxBytes) return bytes;
+      const budget = Math.max(0, maxBytes - suffix.length);
+      let s = textDec.decode(bytes.subarray(0, budget));
+      while (textEnc.encode(s).length > budget && s.length > 0) {
+        s = s.slice(0, -1);
+      }
+      const head = textEnc.encode(s);
+      const out = new Uint8Array(head.length + suffix.length);
+      out.set(head, 0);
+      out.set(suffix, head.length);
+      return out;
+    }
+
+    function extractShortcutUrl(fileName, bytes) {
+      const text = textDec.decode(bytes);
+      if (/\.url$/i.test(fileName)) {
+        const m = text.match(/^URL=(.+)$/im);
+        return m ? m[1].trim() : null;
+      }
+      if (/\.webloc$/i.test(fileName)) {
+        const m = text.match(/<string>([^<]+)<\/string>/i);
+        return m ? m[1].trim() : null;
+      }
+      return null;
+    }
+
+    async function loadImageBitmapFromBytes(bytes, mime) {
+      const blob = new Blob([bytes], { type: mime || "image/png" });
+      const url = URL.createObjectURL(blob);
+      try {
+        const img = new Image();
+        await new Promise((resolve, reject) => {
+          img.onload = resolve;
+          img.onerror = reject;
+          img.src = url;
+        });
+        return img;
+      } finally {
+        URL.revokeObjectURL(url);
+      }
+    }
+
+    async function compressImageToDataUri(file, rawBytes, maxCap) {
+      const mime = file.type || "image/png";
+      const origUri = `data:${mime};base64,${bytesToBase64(rawBytes)}`;
+      const budget = Math.min(maxCap, 2200);
+
+      if (mime === "image/svg+xml") {
+        if (origUri.length <= maxCap) return { uri: origUri, w: null, h: null, compressed: false };
+        return { uri: null, w: null, h: null, compressed: false };
+      }
+
+      const img = await loadImageBitmapFromBytes(rawBytes, mime);
+      const origW = img.naturalWidth;
+      const origH = img.naturalHeight;
+
+      if (origUri.length <= budget) {
+        return { uri: origUri, w: origW, h: origH, compressed: false };
+      }
+
+      const dims = [128, 96, 80, 64, 56, 48, 40, 32, 24, 16];
+      const qualities = [0.75, 0.60, 0.45, 0.35, 0.25, 0.18, 0.12];
+      const formats = ["image/webp", "image/jpeg"];
+      const canvas = document.createElement("canvas");
+      const ctx = canvas.getContext("2d");
+
+      for (const targetBudget of [budget, maxCap]) {
+        for (const fmt of formats) {
+          for (const maxDim of dims) {
+            const ratio = Math.min(1, maxDim / Math.max(origW, origH, 1));
+            const w = Math.max(1, Math.round(origW * ratio));
+            const h = Math.max(1, Math.round(origH * ratio));
+            canvas.width = w;
+            canvas.height = h;
+            ctx.fillStyle = "#ffffff";
+            ctx.fillRect(0, 0, w, h);
+            ctx.drawImage(img, 0, 0, w, h);
+            for (const q of qualities) {
+              const uri = canvas.toDataURL(fmt, q);
+              if (uri.startsWith(`data:${fmt};base64,`) && uri.length <= targetBudget) {
+                return { uri, w: origW, h: origH, compressed: true };
+              }
+            }
+          }
+        }
+      }
+      return { uri: null, w: origW, h: origH, compressed: true };
+    }
+
+    function renderPenalties(penalties, chosen) {
+      const container = document.getElementById("penalty-bars");
+      container.innerHTML = "";
+      const maxP = Math.max(...penalties, 1);
+      penalties.forEach((p, idx) => {
+        const row = document.createElement("div");
+        row.className = "bar-row" + (idx === chosen ? " chosen" : "");
+
+        const label = document.createElement("span");
+        label.className = "bar-label";
+        label.textContent = "M" + idx;
+
+        const track = document.createElement("div");
+        track.className = "bar-track";
+        const fill = document.createElement("div");
+        fill.className = "bar-fill";
+        fill.style.width = ((p / maxP) * 100).toFixed(1) + "%";
+        track.appendChild(fill);
+
+        const val = document.createElement("span");
+        val.className = "bar-val";
+        val.textContent = String(p);
+
+        row.append(label, track, val);
+        container.appendChild(row);
+      });
+    }
+
+    async function preparePayload(ecLevel) {
+      const maxCap = wasm._sciqr_wasm_max_capacity(ecLevel);
+      const imageMode = document.getElementById("image-mode").value;
+      const textMode = document.getElementById("text-mode").value;
+      const file = fileInput.files && fileInput.files[0];
+
+      if (!file) {
+        const s = textInput.value.trim();
+        if (!s) throw new Error("Provide a URL/text string or drop a file.");
+        const bytes = textEnc.encode(s);
+        if (bytes.length > maxCap) {
+          throw new Error(`Input (${bytes.length} B) exceeds EC-${EC_NAMES[ecLevel]} max capacity (${maxCap} B).`);
+        }
+        const isUrl = /^(https?|ftp|mailto|doi):/i.test(s);
+        return {
+          bytes,
+          kind: isUrl ? "url" : "text",
+          strategy: "exact",
+          origSize: bytes.length,
+          sha: sha256OfBytes(bytes),
+          preview: s.slice(0, 600) + (s.length > 600 ? "..." : ""),
+          downloadName: "sciqr_output.png",
+          note: ""
+        };
+      }
+
+      const raw = new Uint8Array(await file.arrayBuffer());
+      if (raw.length === 0) throw new Error("Selected file is empty.");
+      const sha = sha256OfBytes(raw);
+      const stem = file.name.replace(/\.[^.]+$/, "") || "file";
+      const downloadName = `${stem}_qr.png`;
+
+      if (/\.(url|webloc)$/i.test(file.name)) {
+        const extracted = extractShortcutUrl(file.name, raw);
+        if (extracted) {
+          const bytes = textEnc.encode(extracted);
+          if (bytes.length <= maxCap) {
+            return {
+              bytes,
+              kind: "url",
+              strategy: "url-extracted",
+              origSize: raw.length,
+              sha,
+              preview: extracted,
+              downloadName,
+              note: ""
+            };
+          }
+        }
+      }
+
+      if (isImageFile(file)) {
+        const mime = file.type || "image/png";
+        if (imageMode === "metadata") {
+          let w = null, h = null;
+          if (mime !== "image/svg+xml") {
+            try {
+              const img = await loadImageBitmapFromBytes(raw, mime);
+              w = img.naturalWidth;
+              h = img.naturalHeight;
+            } catch (_) {}
+          }
+          const metaStr = JSON.stringify({
+            type: "image", file: file.name, mime, width: w, height: h, bytes: raw.length, sha256: sha
+          });
+          return {
+            bytes: textEnc.encode(metaStr),
+            kind: "image",
+            strategy: "metadata",
+            origSize: raw.length,
+            sha,
+            preview: metaStr,
+            downloadName,
+            note: "Encoded SHA-256 scientific provenance metadata JSON."
+          };
+        }
+
+        const res = await compressImageToDataUri(file, raw, maxCap);
+        if (res.uri) {
+          const bytes = textEnc.encode(res.uri);
+          return {
+            bytes,
+            kind: "image",
+            strategy: res.compressed ? "inline-compressed" : "inline-data-uri",
+            origSize: raw.length,
+            sha,
+            preview: res.uri.slice(0, 160) + (res.uri.length > 160 ? "..." : ""),
+            downloadName,
+            note: res.compressed
+              ? `Adaptively compressed ${res.w}×${res.h} image (${raw.length.toLocaleString()} B) into a scannable ${bytes.length.toLocaleString()} B Data URI in your browser.`
+              : "Embedded lossless original image as self-contained Data URI."
+          };
+        }
+
+        const metaStr = JSON.stringify({
+          type: "image", file: file.name, mime, width: res.w, height: res.h, bytes: raw.length, sha256: sha
+        });
+        return {
+          bytes: textEnc.encode(metaStr),
+          kind: "image",
+          strategy: "metadata-fallback",
+          origSize: raw.length,
+          sha,
+          preview: metaStr,
+          downloadName,
+          note: "Could not fit compressed Data URI in chosen EC budget; encoded SHA-256 provenance metadata JSON."
+        };
+      }
+
+      // Text file
+      if (textMode === "metadata") {
+        const text = textDec.decode(raw);
+        const lines = text ? text.split(/\r?\n/).length : 0;
+        const metaStr = JSON.stringify({
+          type: "file", file: file.name, bytes: raw.length, lines, sha256: sha,
+          excerpt: text.trim().slice(0, 120)
+        });
+        return {
+          bytes: textEnc.encode(metaStr),
+          kind: "text-file",
+          strategy: "metadata",
+          origSize: raw.length,
+          sha,
+          preview: metaStr,
+          downloadName,
+          note: ""
+        };
+      }
+
+      if (textMode === "truncate") {
+        const bytes = utf8SafeTruncate(raw, maxCap);
+        const truncated = bytes.length !== raw.length;
+        const prev = textDec.decode(bytes);
+        return {
+          bytes,
+          kind: "text-file",
+          strategy: truncated ? "truncated" : "exact",
+          origSize: raw.length,
+          sha,
+          preview: prev.slice(0, 600) + (prev.length > 600 ? "..." : ""),
+          downloadName,
+          note: truncated ? `Truncated from ${raw.length.toLocaleString()} B to fit EC-${EC_NAMES[ecLevel]} capacity.` : ""
+        };
+      }
+
+      if (raw.length > maxCap) {
+        throw new Error(
+          `File '${file.name}' (${raw.length.toLocaleString()} B) exceeds EC-${EC_NAMES[ecLevel]} max capacity (${maxCap} B). Switch Text Strategy to Metadata/Truncate or lower EC to L.`
+        );
+      }
+      const prev = textDec.decode(raw);
+      return {
+        bytes: raw,
+        kind: "text-file",
+        strategy: "exact",
+        origSize: raw.length,
+        sha,
+        preview: prev.slice(0, 600) + (prev.length > 600 ? "..." : ""),
+        downloadName,
+        note: ""
+      };
+    }
+
+    async function runGenerate() {
+      hideError();
+      const ecLevel = parseInt(document.getElementById("ec-select").value, 10);
+      const mask = parseInt(document.getElementById("mask-select").value, 10);
+      const scale = Math.max(2, Math.min(32, parseInt(document.getElementById("scale-input").value, 10) || 10));
+      const border = Math.max(0, Math.min(12, parseInt(document.getElementById("border-input").value, 10) || 4));
+      const fgRgb = hexToRgbInt(document.getElementById("fg-input").value);
+      const bgRgb = hexToRgbInt(document.getElementById("bg-input").value);
+
+      try {
+        const prep = await preparePayload(ecLevel);
+        const ptr = wasm._sciqr_wasm_alloc(prep.bytes.length);
+        wasm.HEAPU8.set(prep.bytes, ptr);
+        const rc = wasm._sciqr_wasm_encode(ptr, prep.bytes.length, ecLevel, mask, scale, border, fgRgb, bgRgb);
+        wasm._sciqr_wasm_free(ptr);
+        if (rc !== 0) {
+          throw new Error(`C17 encoder error code ${rc} (payload=${prep.bytes.length} B).`);
+        }
+
+        const report = JSON.parse(wasm.UTF8ToString(wasm._sciqr_wasm_report_json()));
+        const pngPtr = wasm._sciqr_wasm_png_ptr();
+        const pngLen = wasm._sciqr_wasm_png_len();
+        const pngBytes = wasm.HEAPU8.slice(pngPtr, pngPtr + pngLen);
+
+        if (currentBlobUrl) URL.revokeObjectURL(currentBlobUrl);
+        currentBlobUrl = URL.createObjectURL(new Blob([pngBytes], { type: "image/png" }));
+
+        document.getElementById("qr-image").src = currentBlobUrl;
+        const dl = document.getElementById("download-link");
+        dl.href = currentBlobUrl;
+        dl.download = prep.downloadName;
+        document.getElementById("open-link").href = currentBlobUrl;
+
+        if (prep.note) {
+          noteBox.textContent = prep.note;
+          noteBox.classList.remove("hidden");
+        } else {
+          noteBox.classList.add("hidden");
+        }
+
+        const capPct = report.capacity_bytes > 0 ? (report.data_bytes / report.capacity_bytes) * 100 : 0;
+        document.getElementById("m-version").textContent = `V${report.version} (${report.size}×${report.size})`;
+        document.getElementById("m-ecmode").textContent = `${report.ec_level} / ${report.mode}`;
+        document.getElementById("m-mask").textContent = String(report.mask);
+        document.getElementById("m-cw").textContent = `${report.data_codewords} + ${report.ec_codewords} = ${report.total_codewords}`;
+        document.getElementById("m-blocks").textContent = String(report.num_blocks);
+        document.getElementById("m-cap").textContent = `${capPct.toFixed(1)}%`;
+        document.getElementById("m-dark").textContent = `${(report.dark_ratio * 100).toFixed(1)}%`;
+        document.getElementById("m-time").textContent = `${report.encode_time_us.toFixed(1)} µs`;
+
+        document.getElementById("d-strategy").textContent = `${prep.kind} (${prep.strategy})`;
+        document.getElementById("d-sha").textContent = prep.sha;
+        document.getElementById("d-bytes").textContent = `${prep.bytes.length.toLocaleString()} B / ${prep.origSize.toLocaleString()} B`;
+        document.getElementById("d-preview").textContent = prep.preview;
+
+        renderPenalties(report.mask_penalties, report.mask);
+      } catch (err) {
+        showError(err.message || String(err));
+      }
+    }
+
+    form.addEventListener("submit", (e) => {
+      e.preventDefault();
+      if (wasm) runGenerate();
+    });
+
+    (async () => {
+      try {
+        wasm = await createSciQR();
+        const ver = wasm.UTF8ToString(wasm._sciqr_wasm_version());
+        engineStatus.textContent = `libsciqr v${ver} WASM ready`;
+        document.getElementById("cap-L").textContent = `${wasm._sciqr_wasm_max_capacity(0)}B`;
+        document.getElementById("cap-M").textContent = `${wasm._sciqr_wasm_max_capacity(1)}B`;
+        document.getElementById("cap-Q").textContent = `${wasm._sciqr_wasm_max_capacity(2)}B`;
+        document.getElementById("cap-H").textContent = `${wasm._sciqr_wasm_max_capacity(3)}B`;
+        generateBtn.disabled = false;
+        generateBtn.textContent = "Generate QR Code PNG";
+        await runGenerate();
+      } catch (err) {
+        engineStatus.textContent = "WASM load failed";
+        showError(`Failed to initialize libsciqr.wasm: ${err.message || err}`);
+      }
+    })();
+  </script>
+</body>
+</html>
